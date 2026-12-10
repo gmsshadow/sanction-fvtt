@@ -1,0 +1,19 @@
+{
+  "_id": "C60bZowm6iJ9L3Ix",
+  "name": "Gossip",
+  "type": "ability",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "resource": "willpower",
+    "negative": false,
+    "source": "Sage",
+    "description": ""
+  },
+  "folder": "JfFnlOQLyMZ7xdn6",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!items!C60bZowm6iJ9L3Ix"
+}

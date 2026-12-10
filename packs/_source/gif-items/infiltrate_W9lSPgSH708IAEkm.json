@@ -1,0 +1,19 @@
+{
+  "_id": "W9lSPgSH708IAEkm",
+  "name": "Infiltrate",
+  "type": "ability",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "resource": "physical",
+    "negative": false,
+    "source": "Unrequited Love",
+    "description": ""
+  },
+  "folder": "JfFnlOQLyMZ7xdn6",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!items!W9lSPgSH708IAEkm"
+}

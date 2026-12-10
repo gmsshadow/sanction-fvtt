@@ -1,0 +1,74 @@
+{
+  "_id": "nPBuSkWbjhmkp6E1",
+  "name": ".GIF: Specialty ♣",
+  "img": "icons/svg/d20-grey.svg",
+  "formula": "1d4",
+  "replacement": true,
+  "displayRoll": true,
+  "description": "Purpose within the team. Sets your Resources.",
+  "results": [
+    {
+      "_id": "K9If7EUn3nqHXqBa",
+      "type": "text",
+      "name": "Rogue",
+      "description": "Sneaking. Hiding. Stealing. You have an aptitude for crime. Simple as that.<br><em>Concealment, Devices, Sleight-of-Hand</em><br>PHY D8, MEN D6, WIL D4",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        1,
+        1
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!nPBuSkWbjhmkp6E1.K9If7EUn3nqHXqBa"
+    },
+    {
+      "_id": "feWWtdGUw3LACxSB",
+      "type": "text",
+      "name": "Chaplain",
+      "description": "Ministering to the living, the dead, and those who fall somewhere between.<br><em>Medium, Theology, Ward</em><br>PHY D6, MEN D4, WIL D8",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        2,
+        2
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!nPBuSkWbjhmkp6E1.feWWtdGUw3LACxSB"
+    },
+    {
+      "_id": "HqEA6bGvTbwq1Svl",
+      "type": "text",
+      "name": "Scholar",
+      "description": "Leveraging learning lawfully.<br><em>Blather, Cantrips, Languages</em><br>PHY D4, MEN D8, WIL D6",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        3,
+        3
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!nPBuSkWbjhmkp6E1.HqEA6bGvTbwq1Svl"
+    },
+    {
+      "_id": "eFTuJWLJOEeYbXWQ",
+      "type": "text",
+      "name": "Hireling",
+      "description": "They need you more than you need them.<br><em>Cookery, Mend, Scavenging</em><br>PHY D6, MEN D6, WIL D6",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        4,
+        4
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!nPBuSkWbjhmkp6E1.eFTuJWLJOEeYbXWQ"
+    }
+  ],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!tables!nPBuSkWbjhmkp6E1"
+}

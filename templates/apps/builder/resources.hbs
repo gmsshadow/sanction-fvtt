@@ -1,0 +1,44 @@
+<div class="b-card">
+  <h4>{{localize "SANCTION.Resources"}}</h4>
+  <table class="b-table">
+    <thead><tr><th>{{localize "SANCTION.Builder.Label"}}</th><th>{{localize "SANCTION.Builder.Abbr"}}</th><th>{{localize "SANCTION.Builder.Key"}}</th><th>{{localize "SANCTION.Description"}}</th><th></th></tr></thead>
+    <tbody>
+    {{#each d.resources as |r i|}}
+    <tr>
+      <td><input type="text" name="resources.{{i}}.label" value="{{r.label}}" data-rerender></td>
+      <td class="short"><input type="text" name="resources.{{i}}.abbr" value="{{r.abbr}}" maxlength="5"></td>
+      <td class="short"><input type="text" name="resources.{{i}}.key" value="{{r.key}}" data-key data-rerender></td>
+      <td><textarea name="resources.{{i}}.description" rows="2">{{r.description}}</textarea></td>
+      <td class="ctl">
+        <a data-action="move" data-path="resources" data-index="{{i}}" data-dir="-1"><i class="fa-solid fa-arrow-up"></i></a>
+        <a data-action="remove" data-path="resources" data-index="{{i}}"><i class="fa-solid fa-trash"></i></a>
+      </td>
+    </tr>
+    {{/each}}
+    </tbody>
+  </table>
+  <button type="button" class="pill" data-action="add" data-path="resources"><i class="fa-solid fa-plus"></i> {{localize "SANCTION.Builder.AddResource"}}</button>
+  <p class="hint">{{localize "SANCTION.Builder.ResourcesHint"}}</p>
+</div>
+<div class="b-card">
+  <h4>{{localize "SANCTION.Builder.Creation"}}</h4>
+  <label class="form-row">{{localize "SANCTION.Builder.Method"}}
+    <select name="creation.method" data-rerender>{{sanctionOptions methodOptions d.creation.method}}</select></label>
+  <p class="hint">{{localize (concat "SANCTION.Creation.MethodHint." d.creation.method)}}</p>
+  {{#unless (eq d.creation.method "lifepath")}}
+  <div class="form-row three">
+    <label>{{localize "SANCTION.Builder.BaseDie"}} <select name="creation.baseStep" data-dtype="Number">{{sanctionOptions stepOptionsNoNone d.creation.baseStep "value" "label"}}</select></label>
+    <label>{{#if hybrid}}{{localize "SANCTION.Builder.FreeSteps"}}{{else}}{{localize "SANCTION.Builder.Points"}}{{/if}} <input type="number" name="creation.points" value="{{d.creation.points}}" min="0"></label>
+    <label>{{localize "SANCTION.Builder.MaxStart"}} <select name="creation.maxStep" data-dtype="Number">{{sanctionOptions stepOptionsNoNone d.creation.maxStep "value" "label"}}</select></label>
+  </div>
+  {{/unless}}
+  {{#if lifepathSets}}
+  <label class="form-row">{{localize "SANCTION.Builder.ResourceTable"}}
+    <select name="creation.resourceTable">{{sanctionOptions tableOptions d.creation.resourceTable}}</select></label>
+  <p class="hint">{{localize "SANCTION.Builder.ResourceTableHint"}}</p>
+  {{/if}}
+  <div class="form-row two">
+    <label>{{localize "SANCTION.Builder.AbilityPicks"}} <input type="number" name="creation.abilityPicks" value="{{d.creation.abilityPicks}}" min="0"></label>
+    <label class="checkbox">{{localize "SANCTION.Builder.AllowRandom"}} <input type="checkbox" name="creation.allowRandom" {{checked d.creation.allowRandom}}></label>
+  </div>
+</div>

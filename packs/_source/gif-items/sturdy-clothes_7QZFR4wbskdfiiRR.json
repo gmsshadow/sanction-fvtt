@@ -1,0 +1,26 @@
+{
+  "_id": "7QZFR4wbskdfiiRR",
+  "name": "Sturdy clothes",
+  "type": "gear",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "quantity": 1,
+    "hasSupply": false,
+    "supply": 0,
+    "hasResistance": false,
+    "resistance": 0,
+    "weapon": false,
+    "damage": 1,
+    "piercing": 0,
+    "bonus": 0,
+    "equipped": true,
+    "description": "<p>Everyone in the Lesser Orders carries this.</p>"
+  },
+  "folder": "WgVmfl2e8NdCGh7y",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!items!7QZFR4wbskdfiiRR"
+}

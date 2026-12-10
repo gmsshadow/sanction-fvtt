@@ -1,0 +1,73 @@
+{
+  "_id": "jWn9GpOY1M4DXk5w",
+  "name": "Guard (Beat Cop)",
+  "type": "npc",
+  "img": "icons/svg/cowled.svg",
+  "system": {
+    "hits": {
+      "value": 3,
+      "max": 3
+    },
+    "potency": 0,
+    "potencyNote": "",
+    "resistance": -1,
+    "rating": 2,
+    "attacks": 1,
+    "disposition": {
+      "reaction": "Neutral",
+      "attitude": "Question",
+      "manner": "Proportionate"
+    },
+    "hitResolution": {
+      "formula": "1d8",
+      "rows": [
+        {
+          "min": 1,
+          "max": 2,
+          "suit": "hearts",
+          "action": "By the Book",
+          "effect": "Make Distance. PHY CH, F: Step Down next action; E: no further effect."
+        },
+        {
+          "min": 3,
+          "max": 4,
+          "suit": "clubs",
+          "action": "Stationary Cabinet",
+          "effect": "Blocks the way with furniture. Step Down PHY CH, F: the Guard gets another action or attack; E: Make Distance."
+        },
+        {
+          "min": 5,
+          "max": 6,
+          "suit": "diamonds",
+          "action": "Paying the Bills",
+          "effect": "1 Hit. If outnumbered more than 2 to 1, Make Distance or Network."
+        },
+        {
+          "min": 7,
+          "max": 8,
+          "suit": "spades",
+          "action": "Conflict Resolution",
+          "effect": "If Reaction is 7+, tries to talk things down; otherwise threatens retribution and inflicts 1 Hit."
+        }
+      ]
+    },
+    "description": "<p>Low-paid, moderately trained fodder employed to patrol and observe anything worth protecting.</p>",
+    "specials": "<p><strong>Network:</strong> Spends an Action on a short, innocent-seeming call for back-up, which arrives in 1d4+2 Moments.</p>",
+    "marks": ""
+  },
+  "prototypeToken": {
+    "name": "Guard (Beat Cop)",
+    "actorLink": false,
+    "disposition": -1,
+    "texture": {
+      "src": "icons/svg/cowled.svg"
+    }
+  },
+  "items": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!actors!jWn9GpOY1M4DXk5w"
+}

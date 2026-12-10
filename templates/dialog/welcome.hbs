@@ -1,0 +1,11 @@
+<div class="welcome">
+  <img class="welcome-cover" src="{{cover}}" alt="Sanction">
+  <p>{{localize "SANCTION.Welcome.Intro"}}</p>
+  <ol class="welcome-steps">
+    <li>{{{localize "SANCTION.Welcome.Step1"}}}</li>
+    <li>{{{localize "SANCTION.Welcome.Step2"}}}</li>
+    <li>{{{localize "SANCTION.Welcome.Step3"}}}</li>
+  </ol>
+  {{#if genre}}<p class="status active-genre"><i class="fa-solid fa-circle-check"></i> {{localize "SANCTION.Welcome.Current" name=genre}}</p>{{/if}}
+  <p class="hint">{{localize "SANCTION.Welcome.Credit"}}</p>
+</div>

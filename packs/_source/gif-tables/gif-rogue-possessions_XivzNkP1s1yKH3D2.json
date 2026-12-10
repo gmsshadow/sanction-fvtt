@@ -1,0 +1,102 @@
+{
+  "_id": "XivzNkP1s1yKH3D2",
+  "name": ".GIF: ♠ Rogue possessions",
+  "img": "icons/svg/d20-grey.svg",
+  "formula": "1d6",
+  "replacement": true,
+  "displayRoll": true,
+  "description": "",
+  "results": [
+    {
+      "_id": "qXqHPGkEFdbohEpc",
+      "type": "text",
+      "name": "Magnifier, small, brass-rimmed",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        1,
+        1
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!XivzNkP1s1yKH3D2.qXqHPGkEFdbohEpc"
+    },
+    {
+      "_id": "tXFHf5Q12aN4WTaX",
+      "type": "text",
+      "name": "Stick, hooked",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        2,
+        2
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!XivzNkP1s1yKH3D2.tXFHf5Q12aN4WTaX"
+    },
+    {
+      "_id": "ib8aVb2671yFmQFn",
+      "type": "text",
+      "name": "Flash bomb [SD D6]",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        3,
+        3
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!XivzNkP1s1yKH3D2.ib8aVb2671yFmQFn"
+    },
+    {
+      "_id": "DcBdkvPMFi70ApFN",
+      "type": "text",
+      "name": "Old keys, ring of",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        4,
+        4
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!XivzNkP1s1yKH3D2.DcBdkvPMFi70ApFN"
+    },
+    {
+      "_id": "Etom41tipYcPt7Fj",
+      "type": "text",
+      "name": "Iron spikes (3) and hammer, small",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        5,
+        5
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!XivzNkP1s1yKH3D2.Etom41tipYcPt7Fj"
+    },
+    {
+      "_id": "Pd7HrJx9cxQUwMqj",
+      "type": "text",
+      "name": "Pocket: [1] concealed, [2] spring-loaded, [3] deep",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        6,
+        6
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!XivzNkP1s1yKH3D2.Pd7HrJx9cxQUwMqj"
+    }
+  ],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!tables!XivzNkP1s1yKH3D2"
+}

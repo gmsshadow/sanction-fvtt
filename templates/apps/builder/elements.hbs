@@ -1,0 +1,101 @@
+<div class="b-card block-palette">
+  <h4>{{localize "SANCTION.Builder.Blocks"}}</h4>
+  <ul class="palette">
+    {{#each typeOptions as |t|}}<li><strong>{{t.label}}</strong> {{localize (concat "SANCTION.Element.TypeHint." t.key)}}</li>{{/each}}
+    <li><strong>{{localize "SANCTION.Element.Scope.party"}}</strong> {{localize "SANCTION.Element.TeamHint"}}</li>
+  </ul>
+</div>
+{{#each d.elements as |el i|}}
+<div class="b-card element-card type-{{el.type}}">
+  <div class="table-head">
+    <label>{{localize "SANCTION.Builder.Label"}} <input type="text" name="elements.{{i}}.label" value="{{el.label}}"></label>
+    <label class="short">{{localize "SANCTION.Builder.Key"}} <input type="text" name="elements.{{i}}.key" value="{{el.key}}" data-key data-rerender></label>
+    <label>{{localize "SANCTION.Builder.Block"}} <select name="elements.{{i}}.type" data-rerender>{{sanctionOptions @root.typeOptions el.type}}</select></label>
+    <label>{{localize "SANCTION.Builder.Scope"}} <select name="elements.{{i}}.scope">{{sanctionOptions @root.scopeOptions el.scope}}</select></label>
+    <span class="ctl">
+      <a data-action="move" data-path="elements" data-index="{{i}}" data-dir="-1"><i class="fa-solid fa-arrow-up"></i></a>
+      <a data-action="remove" data-path="elements" data-index="{{i}}"><i class="fa-solid fa-trash"></i></a>
+    </span>
+  </div>
+  <textarea name="elements.{{i}}.description" rows="2" placeholder="{{localize 'SANCTION.Builder.ElementDescription'}}">{{el.description}}</textarea>
+
+  {{#if (or (eq el.type "pool") (eq el.type "counter"))}}
+  <div class="form-row four">
+    <label>{{localize "SANCTION.Builder.Start"}} <input type="number" name="elements.{{i}}.start" value="{{el.start}}"></label>
+    <label>{{localize "SANCTION.Builder.Min"}} <input type="number" name="elements.{{i}}.min" value="{{el.min}}"></label>
+    <label>{{localize "SANCTION.Builder.MaxZero"}} <input type="number" name="elements.{{i}}.max" value="{{el.max}}" min="0"></label>
+    <label>{{localize "SANCTION.Builder.Refresh"}} <select name="elements.{{i}}.refresh">{{sanctionOptions @root.refreshOptions el.refresh}}</select></label>
+  </div>
+  {{#if (eq el.type "counter")}}
+  <label class="form-row checkbox">{{localize "SANCTION.Builder.RecastFalter"}} <input type="checkbox" name="elements.{{i}}.recastFalter" {{checked el.recastFalter}}></label>
+  {{/if}}
+  <h5>{{localize "SANCTION.Builder.Thresholds"}}</h5>
+  {{#each el.thresholds as |t ti|}}
+  <div class="form-row inline">
+    <input type="number" name="elements.{{i}}.thresholds.{{ti}}.value" value="{{t.value}}" class="short">
+    <input type="text" name="elements.{{i}}.thresholds.{{ti}}.effect" value="{{t.effect}}">
+    <a data-action="remove" data-path="elements.{{i}}.thresholds" data-index="{{ti}}"><i class="fa-solid fa-trash"></i></a>
+  </div>
+  {{/each}}
+  <button type="button" class="pill small" data-action="add" data-path="elements.{{i}}.thresholds" data-kind="thresholds"><i class="fa-solid fa-plus"></i> {{localize "SANCTION.Builder.AddThreshold"}}</button>
+  {{/if}}
+
+  {{#if (eq el.type "trackDie")}}
+  <div class="form-row four">
+    <label>{{localize "SANCTION.Builder.StartDie"}} <select name="elements.{{i}}.step" data-dtype="Number">{{sanctionOptions @root.stepOptionsNoNone el.step "value" "label"}}</select></label>
+    <label>{{localize "SANCTION.Builder.Refresh"}} <select name="elements.{{i}}.refresh">{{sanctionOptions @root.refreshOptions el.refresh}}</select></label>
+    <label>{{localize "SANCTION.Builder.Target"}} <input type="number" name="elements.{{i}}.target" value="{{el.target}}" min="3"></label>
+    <label>{{localize "SANCTION.Builder.TargetCounter"}} <select name="elements.{{i}}.targetCounter">{{sanctionOptions @root.counterOptions el.targetCounter}}</select></label>
+  </div>
+  <p class="hint">{{localize "SANCTION.Builder.TrackDieHint"}}</p>
+  {{/if}}
+
+  {{#if (eq el.type "powerList")}}
+  <div class="form-row three">
+    <label>{{localize "SANCTION.Power.UsesPerSession"}} <input type="number" name="elements.{{i}}.usesPerSession" value="{{el.usesPerSession}}" min="0"></label>
+    <label>{{localize "SANCTION.Formula"}} <input type="text" name="elements.{{i}}.formula" value="{{el.formula}}" placeholder="1d10"></label>
+    <label>{{localize "SANCTION.Builder.AbilityGate"}} <input type="text" name="elements.{{i}}.abilityGate" value="{{el.abilityGate}}"></label>
+  </div>
+  {{/if}}
+
+  {{#if (or (eq el.type "powerList") (eq el.type "trackDie"))}}
+  <h5>{{#if (eq el.type "powerList")}}{{localize "SANCTION.Builder.PowerTable"}}{{else}}{{localize "SANCTION.Builder.OutcomeTable"}}{{/if}}</h5>
+  <table class="b-table">
+    <tbody>
+    {{#each el.outcomes as |o oi|}}
+    <tr>
+      <td class="range"><input type="number" name="elements.{{i}}.outcomes.{{oi}}.min" value="{{o.min}}">–<input type="number" name="elements.{{i}}.outcomes.{{oi}}.max" value="{{o.max}}"></td>
+      <td><input type="text" name="elements.{{i}}.outcomes.{{oi}}.name" value="{{o.name}}" placeholder="{{localize 'SANCTION.Name'}}"></td>
+      <td><input type="text" name="elements.{{i}}.outcomes.{{oi}}.description" value="{{o.description}}" placeholder="{{localize 'SANCTION.Description'}}"></td>
+      <td class="ctl"><a data-action="remove" data-path="elements.{{i}}.outcomes" data-index="{{oi}}"><i class="fa-solid fa-trash"></i></a></td>
+    </tr>
+    {{/each}}
+    </tbody>
+  </table>
+  <button type="button" class="pill small" data-action="add" data-path="elements.{{i}}.outcomes" data-kind="outcomes"><i class="fa-solid fa-plus"></i> {{localize "SANCTION.NPC.AddRow"}}</button>
+  {{/if}}
+
+  {{#if (eq el.type "pairedTest")}}
+  <div class="form-row two">
+    <label>{{localize "SANCTION.Builder.PairTarget"}} <input type="number" name="elements.{{i}}.pairTarget" value="{{el.pairTarget}}"></label>
+    <label>{{localize "SANCTION.Builder.PairReset"}} <input type="number" name="elements.{{i}}.pairReset" value="{{el.pairReset}}"></label>
+  </div>
+  <table class="b-table">
+    <thead><tr><th>{{localize "SANCTION.Builder.PairDie"}}</th><th>{{localize "SANCTION.Builder.StartDie"}}</th><th>{{localize "SANCTION.Builder.PairAgainst"}}</th><th>{{localize "SANCTION.Builder.PairNote"}}</th><th></th></tr></thead>
+    <tbody>
+    {{#each el.pairs as |p pi|}}
+    <tr>
+      <td><input type="text" name="elements.{{i}}.pairs.{{pi}}.name" value="{{p.name}}"></td>
+      <td class="short"><select name="elements.{{i}}.pairs.{{pi}}.step" data-dtype="Number">{{sanctionOptions @root.stepOptionsNoNone p.step "value" "label"}}</select></td>
+      <td><input type="text" name="elements.{{i}}.pairs.{{pi}}.pairName" value="{{p.pairName}}"></td>
+      <td><input type="text" name="elements.{{i}}.pairs.{{pi}}.note" value="{{p.note}}"></td>
+      <td class="ctl"><a data-action="remove" data-path="elements.{{i}}.pairs" data-index="{{pi}}"><i class="fa-solid fa-trash"></i></a></td>
+    </tr>
+    {{/each}}
+    </tbody>
+  </table>
+  <button type="button" class="pill small" data-action="add" data-path="elements.{{i}}.pairs" data-kind="pairs"><i class="fa-solid fa-plus"></i> {{localize "SANCTION.Builder.AddPair"}}</button>
+  {{/if}}
+</div>
+{{/each}}
+<button type="button" class="pill accent" data-action="add" data-path="elements"><i class="fa-solid fa-plus"></i> {{localize "SANCTION.Builder.AddElement"}}</button>

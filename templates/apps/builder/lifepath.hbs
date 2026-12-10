@@ -1,0 +1,52 @@
+{{#each d.lifepath.tables as |t ti|}}
+<div class="b-card lifepath-table">
+  <div class="table-head">
+    <label>{{localize "SANCTION.Builder.Label"}} <input type="text" name="lifepath.tables.{{ti}}.label" value="{{t.label}}"></label>
+    <label class="short">{{localize "SANCTION.Builder.Key"}} <input type="text" name="lifepath.tables.{{ti}}.key" value="{{t.key}}" data-key data-rerender></label>
+    <label class="short">{{localize "SANCTION.Builder.Suit"}} <select name="lifepath.tables.{{ti}}.suit">{{sanctionOptions @root.suitOptions t.suit}}</select></label>
+    <label class="short">{{localize "SANCTION.Formula"}} <input type="text" name="lifepath.tables.{{ti}}.formula" value="{{t.formula}}"></label>
+    <span class="ctl">
+      <a data-action="move" data-path="lifepath.tables" data-index="{{ti}}" data-dir="-1"><i class="fa-solid fa-arrow-up"></i></a>
+      <a data-action="remove" data-path="lifepath.tables" data-index="{{ti}}"><i class="fa-solid fa-trash"></i></a>
+    </span>
+  </div>
+  <input type="text" name="lifepath.tables.{{ti}}.description" value="{{t.description}}" placeholder="{{localize 'SANCTION.Builder.TableDescription'}}">
+  <table class="b-table entries">
+    <thead><tr>
+      <th>{{localize "SANCTION.Builder.Range"}}</th><th>{{localize "SANCTION.Name"}}</th><th>{{localize "SANCTION.Description"}}</th>
+      <th>{{localize "SANCTION.Abilities"}}</th>
+      {{#if (and @root.lifepathSets (eq t.key @root.d.creation.resourceTable))}}{{#each @root.resourceDefs as |r|}}<th class="short">{{r.abbr}}</th>{{/each}}{{/if}}
+      {{#if @root.hybrid}}{{#unless (eq t.key @root.d.creation.resourceTable)}}<th>{{localize "SANCTION.Builder.StepUps"}}</th>{{/unless}}{{/if}}
+      <th class="short">{{@root.d.identity.terms.hits}}</th><th>{{@root.d.identity.terms.gear}}</th><th></th>
+    </tr></thead>
+    <tbody>
+    {{#each t.entries as |e ei|}}
+    <tr>
+      <td class="range"><input type="number" name="lifepath.tables.{{ti}}.entries.{{ei}}.min" value="{{e.min}}">–<input type="number" name="lifepath.tables.{{ti}}.entries.{{ei}}.max" value="{{e.max}}"></td>
+      <td><input type="text" name="lifepath.tables.{{ti}}.entries.{{ei}}.name" value="{{e.name}}"></td>
+      <td><textarea name="lifepath.tables.{{ti}}.entries.{{ei}}.description" rows="2">{{e.description}}</textarea></td>
+      <td><textarea name="lifepath.tables.{{ti}}.entries.{{ei}}.abilities" data-dtype="List" rows="2" placeholder="{{localize 'SANCTION.Builder.CommaList'}}">{{sanctionJoin e.abilities ", "}}</textarea></td>
+      {{#if (and @root.lifepathSets (eq t.key @root.d.creation.resourceTable))}}
+      {{#each @root.resourceDefs as |r|}}
+      <td class="short"><select name="lifepath.tables.{{ti}}.entries.{{ei}}.resources.{{r.key}}" data-dtype="StepOrBlank">
+        <option value=""></option>{{sanctionOptions @root.stepOptionsNoNone (sanctionLookupStep e.resources r.key) "value" "label"}}</select></td>
+      {{/each}}
+      {{/if}}
+      {{#if @root.hybrid}}{{#unless (eq t.key @root.d.creation.resourceTable)}}
+      <td class="stepups">{{#each @root.resourceDefs as |r|}}<label>{{r.abbr}} <input type="number" name="lifepath.tables.{{ti}}.entries.{{ei}}.resources.{{r.key}}" value="{{sanctionLookupStep e.resources r.key}}" min="0" max="4" data-dtype="StepOrBlank"></label>{{/each}}</td>
+      {{/unless}}{{/if}}
+      <td class="short"><input type="number" name="lifepath.tables.{{ti}}.entries.{{ei}}.hits" value="{{e.hits}}"></td>
+      <td><input type="text" name="lifepath.tables.{{ti}}.entries.{{ei}}.gear" value="{{e.gear}}"></td>
+      <td class="ctl">
+        <a data-action="move" data-path="lifepath.tables.{{ti}}.entries" data-index="{{ei}}" data-dir="-1"><i class="fa-solid fa-arrow-up"></i></a>
+        <a data-action="remove" data-path="lifepath.tables.{{ti}}.entries" data-index="{{ei}}"><i class="fa-solid fa-trash"></i></a>
+      </td>
+    </tr>
+    {{/each}}
+    </tbody>
+  </table>
+  <button type="button" class="pill" data-action="add" data-path="lifepath.tables.{{ti}}.entries" data-kind="entries"><i class="fa-solid fa-plus"></i> {{localize "SANCTION.Builder.AddEntry"}}</button>
+</div>
+{{/each}}
+<button type="button" class="pill" data-action="add" data-path="lifepath.tables"><i class="fa-solid fa-plus"></i> {{localize "SANCTION.Builder.AddTable"}}</button>
+<p class="hint">{{localize "SANCTION.Builder.LifepathHint"}}</p>

@@ -1,0 +1,73 @@
+{
+  "_id": "KDaVmIPNQAt5jxCb",
+  "name": "Dog, Guard",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "hits": {
+      "value": 2,
+      "max": 2
+    },
+    "potency": 0,
+    "potencyNote": "",
+    "resistance": -1,
+    "rating": 1,
+    "attacks": 1,
+    "disposition": {
+      "reaction": "Neutral",
+      "attitude": "Question",
+      "manner": "Proportionate"
+    },
+    "hitResolution": {
+      "formula": "1d8",
+      "rows": [
+        {
+          "min": 1,
+          "max": 2,
+          "suit": "hearts",
+          "action": "Tail Off",
+          "effect": "If already hurt, Make Distance and escape; otherwise snaps and bites."
+        },
+        {
+          "min": 3,
+          "max": 4,
+          "suit": "clubs",
+          "action": "Hang Dog",
+          "effect": "Immobile until a PHY CH or help; inflicts another Immobile each Moment without help."
+        },
+        {
+          "min": 5,
+          "max": 6,
+          "suit": "diamonds",
+          "action": "Dirty Dog",
+          "effect": "Bleeding. On a 6 the wound is infected: after 24 hours [d6: 1-3] Feverish or [4-6] Nauseated, repeating daily unless a Step Down PHY CH succeeds."
+        },
+        {
+          "min": 7,
+          "max": 8,
+          "suit": "spades",
+          "action": "Fierce Bite",
+          "effect": "1 Hit"
+        }
+      ]
+    },
+    "description": "<p>A dog expects fewer breaks and asks fewer questions than a guard, but it can be distracted with food or swayed with affection.</p>",
+    "specials": "<p><strong>Tracking:</strong> A powerful sense of smell: Potency 2 in Challenges to avoid it.</p>",
+    "marks": ""
+  },
+  "prototypeToken": {
+    "name": "Dog, Guard",
+    "actorLink": false,
+    "disposition": -1,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "items": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!actors!KDaVmIPNQAt5jxCb"
+}

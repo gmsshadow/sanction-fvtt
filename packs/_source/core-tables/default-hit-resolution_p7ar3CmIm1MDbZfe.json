@@ -1,0 +1,74 @@
+{
+  "_id": "p7ar3CmIm1MDbZfe",
+  "name": "Default Hit Resolution",
+  "img": "icons/svg/d20-grey.svg",
+  "formula": "1d8",
+  "replacement": true,
+  "displayRoll": true,
+  "description": "For an average humanoid opponent (core p 26).",
+  "results": [
+    {
+      "_id": "CyiBajDv20E7bzO8",
+      "type": "text",
+      "name": "♥ Back Off",
+      "description": "Make Distance",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        1,
+        2
+      ],
+      "weight": 2,
+      "drawn": false,
+      "_key": "!tables.results!p7ar3CmIm1MDbZfe.CyiBajDv20E7bzO8"
+    },
+    {
+      "_id": "O6Vnit497Rq4w4wB",
+      "type": "text",
+      "name": "♣ Jab",
+      "description": "Bruised",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        3,
+        4
+      ],
+      "weight": 2,
+      "drawn": false,
+      "_key": "!tables.results!p7ar3CmIm1MDbZfe.O6Vnit497Rq4w4wB"
+    },
+    {
+      "_id": "vpkW1NsCnmfUWST8",
+      "type": "text",
+      "name": "♦ Graze",
+      "description": "Bloody",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        5,
+        6
+      ],
+      "weight": 2,
+      "drawn": false,
+      "_key": "!tables.results!p7ar3CmIm1MDbZfe.vpkW1NsCnmfUWST8"
+    },
+    {
+      "_id": "uyw6G8e634vYES8R",
+      "type": "text",
+      "name": "♠ Strike",
+      "description": "1 Hit",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        7,
+        8
+      ],
+      "weight": 2,
+      "drawn": false,
+      "_key": "!tables.results!p7ar3CmIm1MDbZfe.uyw6G8e634vYES8R"
+    }
+  ],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!tables!p7ar3CmIm1MDbZfe"
+}

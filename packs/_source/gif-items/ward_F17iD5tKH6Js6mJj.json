@@ -1,0 +1,19 @@
+{
+  "_id": "F17iD5tKH6Js6mJj",
+  "name": "Ward",
+  "type": "ability",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "resource": "willpower",
+    "negative": false,
+    "source": "Chaplain",
+    "description": ""
+  },
+  "folder": "JfFnlOQLyMZ7xdn6",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!items!F17iD5tKH6Js6mJj"
+}

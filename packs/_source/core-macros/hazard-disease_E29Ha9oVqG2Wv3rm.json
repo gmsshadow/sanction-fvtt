@@ -1,0 +1,15 @@
+{
+  "_id": "E29Ha9oVqG2Wv3rm",
+  "name": "Hazard: Disease",
+  "type": "script",
+  "img": "icons/svg/poison.svg",
+  "command": "game.sanction.rollHazard('disease');",
+  "scope": "global",
+  "author": null,
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!macros!E29Ha9oVqG2Wv3rm"
+}

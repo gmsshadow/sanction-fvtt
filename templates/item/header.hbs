@@ -1,0 +1,8 @@
+<header class="sheet-header sanction-header item-header">
+  <img class="portrait small" src="{{item.img}}" data-action="editImage" data-edit="img" alt="{{item.name}}">
+  <div class="identity">
+    <input class="name" type="text" name="name" value="{{item.name}}" {{disabled (not editable)}}>
+    <div class="rule"><span class="ring"><i></i><i></i><i></i></span></div>
+    <div class="type-label">{{typeLabel}}</div>
+  </div>
+</header>

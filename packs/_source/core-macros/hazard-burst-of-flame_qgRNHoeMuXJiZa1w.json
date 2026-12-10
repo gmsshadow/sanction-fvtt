@@ -1,0 +1,15 @@
+{
+  "_id": "qgRNHoeMuXJiZa1w",
+  "name": "Hazard: Burst of Flame",
+  "type": "script",
+  "img": "icons/svg/explosion.svg",
+  "command": "game.sanction.rollHazard('burst');",
+  "scope": "global",
+  "author": null,
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!macros!qgRNHoeMuXJiZa1w"
+}

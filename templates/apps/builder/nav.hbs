@@ -1,0 +1,15 @@
+<nav class="builder-nav">
+  <div class="builder-brand"><span class="ring"><i></i><i></i><i></i></span> {{item.name}}</div>
+  <ol>
+    {{#each steps as |s|}}
+    <li class="{{#if s.active}}active{{/if}} {{#if s.done}}done{{/if}}">
+      <a data-action="goto" data-step="{{@index}}"><span class="n">{{s.n}}</span> {{s.label}}</a>
+    </li>
+    {{/each}}
+  </ol>
+  <div class="nav-tools">
+    <button type="button" class="pill" data-action="importJSON"><i class="fa-solid fa-file-import"></i> {{localize "SANCTION.Builder.Import"}}</button>
+    <button type="button" class="pill" data-action="exportJSON"><i class="fa-solid fa-file-export"></i> {{localize "SANCTION.Builder.Export"}}</button>
+    <button type="button" class="pill subtle" data-action="resetCore"><i class="fa-solid fa-rotate-left"></i> {{localize "SANCTION.Builder.ResetCore"}}</button>
+  </div>
+</nav>

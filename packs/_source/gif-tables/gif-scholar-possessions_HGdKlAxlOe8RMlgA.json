@@ -1,0 +1,102 @@
+{
+  "_id": "HGdKlAxlOe8RMlgA",
+  "name": ".GIF: ♦ Scholar possessions",
+  "img": "icons/svg/d20-grey.svg",
+  "formula": "1d6",
+  "replacement": true,
+  "displayRoll": true,
+  "description": "",
+  "results": [
+    {
+      "_id": "acom5jebBAfsX4Us",
+      "type": "text",
+      "name": "Robes, heavy leather",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        1,
+        1
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!HGdKlAxlOe8RMlgA.acom5jebBAfsX4Us"
+    },
+    {
+      "_id": "YBdjrW2khNqXsUz1",
+      "type": "text",
+      "name": "Skull, engraved",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        2,
+        2
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!HGdKlAxlOe8RMlgA.YBdjrW2khNqXsUz1"
+    },
+    {
+      "_id": "xmRoxT3WCAn2kFvh",
+      "type": "text",
+      "name": "Mirror, obsidian",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        3,
+        3
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!HGdKlAxlOe8RMlgA.xmRoxT3WCAn2kFvh"
+    },
+    {
+      "_id": "JIkuDBNdJTWIaXU2",
+      "type": "text",
+      "name": "Book: [1] History, [2] Journal, [3] Languages",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        4,
+        4
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!HGdKlAxlOe8RMlgA.JIkuDBNdJTWIaXU2"
+    },
+    {
+      "_id": "QOWuIwtfYSO4lK6Y",
+      "type": "text",
+      "name": "Wax, hardened, cube",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        5,
+        5
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!HGdKlAxlOe8RMlgA.QOWuIwtfYSO4lK6Y"
+    },
+    {
+      "_id": "GOllbyESSxcHiIwx",
+      "type": "text",
+      "name": "Wand of Cleanliness [SD D6]",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        6,
+        6
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!HGdKlAxlOe8RMlgA.GOllbyESSxcHiIwx"
+    }
+  ],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!tables!HGdKlAxlOe8RMlgA"
+}

@@ -1,0 +1,20 @@
+<div class="b-grid">
+  <div class="b-card">
+    <h4>{{localize "SANCTION.Builder.Summary"}}</h4>
+    <dl class="summary">{{#each review.stats as |s|}}<dt>{{s.label}}</dt><dd>{{s.value}}</dd>{{/each}}</dl>
+  </div>
+  <div class="b-card">
+    <h4>{{localize "SANCTION.Builder.Checks"}}</h4>
+    {{#if review.problems.length}}
+    <ul class="problems">{{#each review.problems as |p|}}<li><i class="fa-solid fa-triangle-exclamation"></i> {{p}}</li>{{/each}}</ul>
+    {{else}}
+    <p class="ok"><i class="fa-solid fa-circle-check"></i> {{localize "SANCTION.Builder.AllGood"}}</p>
+    {{/if}}
+  </div>
+</div>
+<div class="b-card">
+  <h4>{{localize "SANCTION.Builder.Generate"}}</h4>
+  <p>{{localize "SANCTION.Builder.GenerateHint"}}</p>
+  {{#if isActive}}<p class="status active-genre"><i class="fa-solid fa-circle-check"></i> {{localize "SANCTION.Genre.IsActive"}}</p>{{/if}}
+  <p class="hint">{{localize "SANCTION.Builder.ExportHint"}}</p>
+</div>

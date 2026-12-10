@@ -1,0 +1,73 @@
+{
+  "_id": "JmvYMZMc3FPPEvrw",
+  "name": "Spider, Giant",
+  "type": "npc",
+  "img": "icons/svg/net.svg",
+  "system": {
+    "hits": {
+      "value": 4,
+      "max": 4
+    },
+    "potency": -1,
+    "potencyNote": "",
+    "resistance": 0,
+    "rating": 3,
+    "attacks": 1,
+    "disposition": {
+      "reaction": "Neutral",
+      "attitude": "Question",
+      "manner": "Proportionate"
+    },
+    "hitResolution": {
+      "formula": "1d8",
+      "rows": [
+        {
+          "min": 1,
+          "max": 2,
+          "suit": "hearts",
+          "action": "Climb",
+          "effect": "Until its next Moment, actions against the spider are Stepped Down 1."
+        },
+        {
+          "min": 3,
+          "max": 4,
+          "suit": "clubs",
+          "action": "Catch & Throw",
+          "effect": "PHY CH, F: 1 Hit plus Restrained; E: Restrained."
+        },
+        {
+          "min": 5,
+          "max": 6,
+          "suit": "diamonds",
+          "action": "Impale",
+          "effect": "1 Hit"
+        },
+        {
+          "min": 7,
+          "max": 8,
+          "suit": "spades",
+          "action": "Poison Bite",
+          "effect": "1 Hit, Bleeding, and Greater Venom (Poison hazard)."
+        }
+      ]
+    },
+    "description": "<p>Monstrous scavengers whose spinnerets make silk to trap, store, climb and build.</p>",
+    "specials": "<p><strong>Catch &amp; Throw:</strong> Webs a character and hurls them, bound, at a hard surface. Restrained constricts breathing; the only action is to struggle free (PHY CH).</p><p><strong>Bind:</strong> Three Restrained = Immobile: the character can no longer act. Each further pair of Restrained = 1 Hit from crushing.</p>",
+    "marks": ""
+  },
+  "prototypeToken": {
+    "name": "Spider, Giant",
+    "actorLink": false,
+    "disposition": -1,
+    "texture": {
+      "src": "icons/svg/net.svg"
+    }
+  },
+  "items": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!actors!JmvYMZMc3FPPEvrw"
+}

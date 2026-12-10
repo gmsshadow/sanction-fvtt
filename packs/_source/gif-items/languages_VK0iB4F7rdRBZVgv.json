@@ -1,0 +1,19 @@
+{
+  "_id": "VK0iB4F7rdRBZVgv",
+  "name": "Languages",
+  "type": "ability",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "resource": "mental",
+    "negative": false,
+    "source": "Scholar",
+    "description": ""
+  },
+  "folder": "JfFnlOQLyMZ7xdn6",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!items!VK0iB4F7rdRBZVgv"
+}

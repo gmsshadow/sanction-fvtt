@@ -1,0 +1,34 @@
+<section class="tab gear {{tab.cssClass}}" data-group="primary" data-tab="gear">
+  <div class="block">
+    <h3 class="block-title">{{terms.gear}}
+      {{#if editable}}<button type="button" class="icon" data-action="itemCreate" data-type="gear" data-tooltip="SANCTION.Gear.Add"><i class="fa-solid fa-plus"></i></button>{{/if}}
+    </h3>
+    <ol class="item-list gear-list">
+      <li class="item-header">
+        <span class="name">{{localize "SANCTION.Name"}}</span>
+        <span class="qty">{{localize "SANCTION.Gear.Qty"}}</span>
+        <span class="die-col" data-tooltip="SANCTION.Gear.SupplyDie">SD</span>
+        <span class="die-col" data-tooltip="SANCTION.Gear.Resistance">{{localize "SANCTION.Gear.ResShort"}}</span>
+        <span class="controls"></span>
+      </li>
+      {{#each gear as |g|}}
+      <li class="item {{#if g.depleted}}depleted{{/if}}" data-item-id="{{g.id}}" data-drag="true">
+        <img src="{{g.img}}" alt="">
+        <a class="name" data-action="itemUse">{{g.name}}{{#if g.weapon}} <em class="tag">{{g.damage}} {{@root.terms.hits}}</em>{{/if}}{{#if g.bonus}} <em class="tag">{{numberFormat g.bonus sign=true}}</em>{{/if}}</a>
+        <span class="qty">{{g.quantity}}</span>
+        <span class="die-col">{{#if g.supply}}<span class="mini-die {{#if g.depleted}}empty{{/if}}">{{g.supply}}</span>{{/if}}</span>
+        <span class="die-col">{{#if g.resistance}}<span class="mini-die shield">{{g.resistance}}</span>{{/if}}</span>
+        <span class="controls">
+          <a data-action="itemEdit"><i class="fa-solid fa-pen"></i></a>
+          {{#if @root.editable}}<a data-action="itemDelete"><i class="fa-solid fa-trash"></i></a>{{/if}}
+        </span>
+      </li>
+      {{else}}
+      <li class="empty">{{localize "SANCTION.Gear.None"}}</li>
+      {{/each}}
+    </ol>
+    {{#if commonGear}}
+    <div class="common-gear"><strong>{{localize "SANCTION.Gear.Common"}}:</strong> {{commonGear}}</div>
+    {{/if}}
+  </div>
+</section>

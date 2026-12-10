@@ -1,0 +1,15 @@
+{
+  "_id": "33LJJHqBJkeKmhMP",
+  "name": "Hazard: Source of Ignition",
+  "type": "script",
+  "img": "icons/svg/fire.svg",
+  "command": "game.sanction.rollHazard('ignition');",
+  "scope": "global",
+  "author": null,
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!macros!33LJJHqBJkeKmhMP"
+}

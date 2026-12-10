@@ -1,0 +1,42 @@
+<div class="b-grid">
+  <div class="b-card">
+    <h4>{{localize "SANCTION.Builder.Step.advancement"}}</h4>
+    <div class="form-row two">
+      <label>{{localize "SANCTION.Builder.Label"}} <input type="text" name="advancement.name" value="{{d.advancement.name}}"></label>
+      <label>{{localize "SANCTION.Builder.Abbr"}} <input type="text" name="advancement.abbr" value="{{d.advancement.abbr}}"></label>
+    </div>
+    <div class="form-row two">
+      <label>{{localize "SANCTION.Builder.Award"}} <input type="number" name="advancement.award" value="{{d.advancement.award}}" min="0"></label>
+      <label>{{localize "SANCTION.Builder.AbilityCost"}} <input type="number" name="advancement.abilityCost" value="{{d.advancement.abilityCost}}" min="0"></label>
+    </div>
+    <div class="form-row two">
+      <label>{{localize "SANCTION.Builder.ResourceCost"}} <input type="number" name="advancement.resourceCost" value="{{d.advancement.resourceCost}}" min="0"></label>
+      <label>{{localize "SANCTION.Builder.HitsMultiplier"}} <input type="number" name="advancement.hitsMultiplier" value="{{d.advancement.hitsMultiplier}}" min="1"></label>
+    </div>
+    <p class="hint">{{localize "SANCTION.Builder.AdvancementHint"}}</p>
+  </div>
+  <div class="b-card">
+    <h4>{{localize "SANCTION.Fortune.Fortune"}}</h4>
+    <label class="form-row checkbox">{{localize "SANCTION.Builder.FortuneEnabled"}} <input type="checkbox" name="fortune.enabled" {{checked d.fortune.enabled}} data-rerender></label>
+    {{#if d.fortune.enabled}}
+    <div class="form-row two">
+      <label>{{localize "SANCTION.Builder.Label"}} <input type="text" name="fortune.name" value="{{d.fortune.name}}"></label>
+      <label>{{localize "SANCTION.Builder.FortuneMode"}} <select name="fortune.mode" data-rerender>
+        <option value="pool" {{#if (eq d.fortune.mode "pool")}}selected{{/if}}>{{localize "SANCTION.Fortune.Mode.pool"}}</option>
+        <option value="tally" {{#if (eq d.fortune.mode "tally")}}selected{{/if}}>{{localize "SANCTION.Fortune.Mode.tally"}}</option></select></label>
+    </div>
+    <div class="form-row three">
+      {{#if (eq d.fortune.mode "tally")}}<label>{{localize "SANCTION.Builder.TallyStart"}} <input type="number" name="fortune.tally" value="{{d.fortune.tally}}" min="0"></label>{{/if}}
+      <label>{{localize "SANCTION.Builder.MaxZero"}} <input type="number" name="fortune.max" value="{{d.fortune.max}}" min="0"></label>
+      <label>{{localize "SANCTION.Builder.Refresh"}} <select name="fortune.refresh">
+        <option value="adventure" {{#if (eq d.fortune.refresh "adventure")}}selected{{/if}}>{{localize "SANCTION.Refresh.Option.adventure"}}</option>
+        <option value="session" {{#if (eq d.fortune.refresh "session")}}selected{{/if}}>{{localize "SANCTION.Refresh.Option.session"}}</option></select></label>
+    </div>
+    <div class="form-row two">
+      <label>{{localize "SANCTION.Builder.FortuneCost"}} <input type="number" name="advancement.fortuneCost" value="{{d.advancement.fortuneCost}}" min="0"></label>
+      <label>{{localize "SANCTION.Builder.FortuneAmount"}} <input type="number" name="advancement.fortuneAmount" value="{{d.advancement.fortuneAmount}}" min="0"></label>
+    </div>
+    {{/if}}
+    <p class="hint">{{localize "SANCTION.Builder.FortuneHint"}}</p>
+  </div>
+</div>

@@ -1,0 +1,44 @@
+<section class="tab notes {{tab.cssClass}}" data-group="primary" data-tab="notes">
+  <div class="grid-2">
+    <div class="block">
+      <h3 class="block-title">{{xp.name}}</h3>
+      <div class="xp-row">
+        <span class="big-number">{{xp.value}}</span> <span>{{xp.abbr}}</span>
+        <span class="hint">{{localize "SANCTION.XP.EarnedSpent" earned=xp.earned spent=xp.spent}}</span>
+      </div>
+      {{#if editMode}}
+      <div class="form-row two">
+        <label>{{localize "SANCTION.XP.Earned"}} <input type="number" name="system.experience.earned" value="{{system.experience.earned}}" min="0"></label>
+        <label>{{localize "SANCTION.XP.Spent"}} <input type="number" name="system.experience.spent" value="{{system.experience.spent}}" min="0"></label>
+      </div>
+      {{/if}}
+      {{#if editable}}
+      <ul class="xp-spends">
+        {{#if isGM}}<li><button type="button" class="pill" data-action="spendXP" data-kind="award"><i class="fa-solid fa-award"></i> {{localize "SANCTION.XP.Award" abbr=xp.abbr}}</button></li>{{/if}}
+        <li><button type="button" class="pill" data-action="spendXP" data-kind="ability">{{localize "SANCTION.XP.NewAbility" term=terms.ability}} <em>{{xp.abilityCost}}</em></button>
+          {{#if offeredAbilities.length}}<div class="offered">{{#each offeredAbilities as |a|}}<a class="chip small" data-action="spendXP" data-kind="ability" data-name="{{a.name}}" data-source="{{a.source}}">{{a.name}}</a>{{/each}}</div>{{/if}}</li>
+        <li><button type="button" class="pill" data-action="spendXP" data-kind="hit">{{localize "SANCTION.XP.NewHit" term=terms.hits}} <em>{{xp.hitCost}}</em></button></li>
+        <li>{{localize "SANCTION.XP.StepUp"}} <em>{{xp.resourceCost}}</em>:
+          {{#each resources as |r|}}<button type="button" class="chip small" data-action="spendXP" data-kind="resource" data-key="{{r.key}}">{{r.label}}</button>{{/each}}</li>
+        {{#if xp.fortuneEnabled}}<li><button type="button" class="pill" data-action="spendXP" data-kind="fortune">{{localize "SANCTION.XP.BuyFortune" amount=xp.fortuneAmount name=genre.fortune.name}} <em>{{xp.fortuneCost}}</em></button></li>{{/if}}
+      </ul>
+      {{/if}}
+    </div>
+    <div class="block">
+      <h3 class="block-title">{{localize "SANCTION.Details"}}</h3>
+      <label class="form-row">{{localize "SANCTION.Age"}} <input type="text" name="system.details.age" value="{{system.details.age}}" {{disabled (not editable)}}></label>
+      <label class="form-row">{{localize "SANCTION.Look"}} <input type="text" name="system.details.look" value="{{system.details.look}}" {{disabled (not editable)}}></label>
+      {{#if editMode}}
+      <button type="button" class="pill" data-action="openCreator"><i class="fa-solid fa-wand-magic-sparkles"></i> {{localize "SANCTION.Creator.Open"}}</button>
+      {{/if}}
+    </div>
+  </div>
+  <div class="block">
+    <h3 class="block-title">{{localize "SANCTION.Biography"}}</h3>
+    <prose-mirror name="system.details.biography" value="{{system.details.biography}}" {{#unless editable}}disabled{{/unless}} toggled>{{{biographyHTML}}}</prose-mirror>
+  </div>
+  <div class="block">
+    <h3 class="block-title">{{localize "SANCTION.Notes"}}</h3>
+    <prose-mirror name="system.details.notes" value="{{system.details.notes}}" {{#unless editable}}disabled{{/unless}} toggled>{{{notesHTML}}}</prose-mirror>
+  </div>
+</section>

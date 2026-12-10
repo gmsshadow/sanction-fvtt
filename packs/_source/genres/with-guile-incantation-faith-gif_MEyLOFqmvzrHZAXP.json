@@ -1,0 +1,852 @@
+{
+  "_id": "MEyLOFqmvzrHZAXP",
+  "name": "With Guile, Incantation & Faith (.GIF)",
+  "type": "genre",
+  "img": "systems/sanction/assets/sanction-cover-thumb.webp",
+  "system": {
+    "identity": {
+      "pitch": "<p>Low fantasy in the Shattered Dominion. The Warriors of the Grand Guild rage through dungeons in a blood-fuelled frenzy; you are the Lesser Orders who follow in their wake: rogues, scholars, chaplains and hired help. Find the clues, disarm the traps, uncover what the hero missed, and grab the treasure before the Warrior loses interest.</p>",
+      "cover": "systems/sanction/assets/sanction-cover.webp",
+      "landing": "",
+      "colors": {
+        "primary": "#5c2d14",
+        "accent": "#e3c36f",
+        "ink": "#241a12",
+        "paper": "#fbf7ef"
+      },
+      "terms": {
+        "character": "Character",
+        "characters": "Lesser Orders",
+        "gm": "GM",
+        "ability": "Ability",
+        "abilities": "Abilities",
+        "gear": "Possessions",
+        "hits": "Hits",
+        "consequences": "Consequences",
+        "party": "Entourage",
+        "lifepath": "Lifepath"
+      }
+    },
+    "resources": [
+      {
+        "key": "physical",
+        "label": "Physical",
+        "abbr": "PHY",
+        "description": "Concerns of the body: force, endurance, coordination, speed, shrugging off toxins and sickness."
+      },
+      {
+        "key": "mental",
+        "label": "Mental",
+        "abbr": "MEN",
+        "description": "Structured knowledge, clarity of thought, memory, cause and effect, lore and puzzles."
+      },
+      {
+        "key": "willpower",
+        "label": "Willpower",
+        "abbr": "WIL",
+        "description": "Strength of persona, gut instinct, and sensitivity to the magical and supernatural."
+      }
+    ],
+    "creation": {
+      "method": "lifepath",
+      "baseStep": 0,
+      "points": 0,
+      "maxStep": 3,
+      "resourceTable": "specialty",
+      "abilityPicks": 3,
+      "allowRandom": true
+    },
+    "harm": {
+      "hits": 3,
+      "hitsCap": 2,
+      "resistance": true,
+      "falterConsequence": "Derision",
+      "consequences": [
+        {
+          "name": "Bleeding",
+          "lethal": true,
+          "lingering": false,
+          "noHits": false,
+          "description": "Needs bandages and stitches to stop."
+        },
+        {
+          "name": "Bruised",
+          "lethal": true,
+          "lingering": false,
+          "noHits": false,
+          "description": ""
+        },
+        {
+          "name": "Bloody",
+          "lethal": true,
+          "lingering": false,
+          "noHits": false,
+          "description": ""
+        },
+        {
+          "name": "Crushed",
+          "lethal": true,
+          "lingering": true,
+          "noHits": false,
+          "description": "Lingers until treated properly."
+        },
+        {
+          "name": "Burnt",
+          "lethal": true,
+          "lingering": false,
+          "noHits": false,
+          "description": ""
+        },
+        {
+          "name": "Poisoned",
+          "lethal": true,
+          "lingering": true,
+          "noHits": false,
+          "description": "Until neutralised it saps focus and endurance."
+        },
+        {
+          "name": "Restrained",
+          "lethal": false,
+          "lingering": false,
+          "noHits": false,
+          "description": "Non-lethal."
+        },
+        {
+          "name": "Dazed",
+          "lethal": false,
+          "lingering": false,
+          "noHits": false,
+          "description": "Non-lethal."
+        },
+        {
+          "name": "Fallen",
+          "lethal": false,
+          "lingering": false,
+          "noHits": true,
+          "description": "A Moment to get back up ends it."
+        },
+        {
+          "name": "Derision",
+          "lethal": false,
+          "lingering": false,
+          "noHits": true,
+          "description": "Recorded on every Falter. It never costs Hits but counts against Reputation in the same way. Clears at the end of each adventure."
+        }
+      ],
+      "hitResolution": {
+        "formula": "1d8",
+        "rows": [
+          {
+            "min": 1,
+            "max": 2,
+            "suit": "hearts",
+            "action": "Back Off",
+            "effect": "Make Distance"
+          },
+          {
+            "min": 3,
+            "max": 4,
+            "suit": "clubs",
+            "action": "Jab",
+            "effect": "Bruised"
+          },
+          {
+            "min": 5,
+            "max": 6,
+            "suit": "diamonds",
+            "action": "Graze",
+            "effect": "Bloody"
+          },
+          {
+            "min": 7,
+            "max": 8,
+            "suit": "spades",
+            "action": "Strike",
+            "effect": "1 Hit"
+          }
+        ]
+      }
+    },
+    "lifepath": {
+      "tables": [
+        {
+          "key": "specialty",
+          "label": "Specialty",
+          "suit": "clubs",
+          "formula": "1d4",
+          "description": "Your current focus and purpose within the team. It sets your Resources.",
+          "entries": [
+            {
+              "id": "RjvuNVYXlCIPGMFt",
+              "name": "Rogue",
+              "min": 1,
+              "max": 1,
+              "description": "Sneaking. Hiding. Stealing. You have an aptitude for crime. Simple as that.",
+              "abilities": [
+                "Concealment",
+                "Devices",
+                "Sleight-of-Hand"
+              ],
+              "resources": {
+                "physical": 2,
+                "mental": 1,
+                "willpower": 0
+              },
+              "hits": 0,
+              "gear": ""
+            },
+            {
+              "id": "8ybcIMtDDfPcohTf",
+              "name": "Chaplain",
+              "min": 2,
+              "max": 2,
+              "description": "Ministering to the living, the dead, and those who fall somewhere between.",
+              "abilities": [
+                "Medium",
+                "Theology",
+                "Ward"
+              ],
+              "resources": {
+                "physical": 1,
+                "mental": 0,
+                "willpower": 2
+              },
+              "hits": 0,
+              "gear": ""
+            },
+            {
+              "id": "ElprtuHNxOp1NnB4",
+              "name": "Scholar",
+              "min": 3,
+              "max": 3,
+              "description": "Leveraging learning lawfully.",
+              "abilities": [
+                "Blather",
+                "Cantrips",
+                "Languages"
+              ],
+              "resources": {
+                "physical": 0,
+                "mental": 2,
+                "willpower": 1
+              },
+              "hits": 0,
+              "gear": ""
+            },
+            {
+              "id": "bMAX2yj2ZNRyYOPr",
+              "name": "Hireling",
+              "min": 4,
+              "max": 4,
+              "description": "They need you more than you need them.",
+              "abilities": [
+                "Cookery",
+                "Mend",
+                "Scavenging"
+              ],
+              "resources": {
+                "physical": 1,
+                "mental": 1,
+                "willpower": 1
+              },
+              "hits": 0,
+              "gear": ""
+            }
+          ]
+        },
+        {
+          "key": "diversion",
+          "label": "Diversion",
+          "suit": "hearts",
+          "formula": "1d4",
+          "description": "Why you have taken this unusual path.",
+          "entries": [
+            {
+              "id": "nfSXpuA1v06zk3tr",
+              "name": "In Debt",
+              "min": 1,
+              "max": 1,
+              "description": "You got in over your head, buoyed up by reputation and notoriety. Now you work just to keep up with the interest.",
+              "abilities": [
+                "Appraise",
+                "Carousing",
+                "Deception"
+              ],
+              "resources": {},
+              "hits": 0,
+              "gear": ""
+            },
+            {
+              "id": "qbMbc1upTJBUnG78",
+              "name": "Petty Crime",
+              "min": 2,
+              "max": 2,
+              "description": "Your fame got you in with the wrong crowd, people who led you astray and then hung you out to dry.",
+              "abilities": [
+                "Burglary",
+                "Parkour",
+                "Streetwise"
+              ],
+              "resources": {},
+              "hits": 0,
+              "gear": ""
+            },
+            {
+              "id": "E33HrDjJqT5FyRNo",
+              "name": "Unrequited Love",
+              "min": 3,
+              "max": 3,
+              "description": "Your heart overruled your head, putting you in a difficult place. Now you seek escape as eagerly as you sought love.",
+              "abilities": [
+                "Athletics",
+                "Infiltrate",
+                "Search (Tracking)"
+              ],
+              "resources": {},
+              "hits": 0,
+              "gear": ""
+            },
+            {
+              "id": "GlEaga0Xgi686uDb",
+              "name": "Job Seeking",
+              "min": 4,
+              "max": 4,
+              "description": "You desperately needed the work.",
+              "abilities": [
+                "Acting",
+                "Begging",
+                "Labouring"
+              ],
+              "resources": {},
+              "hits": 0,
+              "gear": ""
+            }
+          ]
+        },
+        {
+          "key": "influence",
+          "label": "Influence",
+          "suit": "diamonds",
+          "formula": "1d4",
+          "description": "The long-term goal you have started to advance toward.",
+          "entries": [
+            {
+              "id": "Y7OUzDllFkj14yYz",
+              "name": "Bard",
+              "min": 1,
+              "max": 1,
+              "description": "Telling tales of your successful ventures.",
+              "abilities": [
+                "Acrobatics",
+                "Perform (type)"
+              ],
+              "resources": {},
+              "hits": 0,
+              "gear": ""
+            },
+            {
+              "id": "YzXlzR2ltBSWLycI",
+              "name": "Shop Keeper",
+              "min": 2,
+              "max": 2,
+              "description": "Selling high quality branded wares from one successful adventurer to the many.",
+              "abilities": [
+                "Alchemy",
+                "Bluff"
+              ],
+              "resources": {},
+              "hits": 0,
+              "gear": ""
+            },
+            {
+              "id": "kh7kydJVKvnNgkrx",
+              "name": "Artisan",
+              "min": 3,
+              "max": 3,
+              "description": "Crafting adventuring gear for the many demands of the questing generation.",
+              "abilities": [
+                "Construction",
+                "Craft (type)"
+              ],
+              "resources": {},
+              "hits": 0,
+              "gear": ""
+            },
+            {
+              "id": "YlRYFgEkmi8XrBBq",
+              "name": "Sage",
+              "min": 4,
+              "max": 4,
+              "description": "Wisdom from the source to those with the coin to afford it.",
+              "abilities": [
+                "Folklore",
+                "Gossip"
+              ],
+              "resources": {},
+              "hits": 0,
+              "gear": ""
+            }
+          ]
+        }
+      ],
+      "abilityResources": {
+        "Acrobatics": "physical",
+        "Athletics": "physical",
+        "Begging": "physical",
+        "Burglary": "physical",
+        "Carousing": "physical",
+        "Concealment": "physical",
+        "Construction": "physical",
+        "Craft (type)": "physical",
+        "Infiltrate": "physical",
+        "Labouring": "physical",
+        "Mend": "physical",
+        "Parkour": "physical",
+        "Alchemy": "mental",
+        "Appraise": "mental",
+        "Cantrips": "mental",
+        "Devices": "mental",
+        "Folklore": "mental",
+        "Languages": "mental",
+        "Search (Tracking)": "mental",
+        "Theology": "mental",
+        "Acting": "willpower",
+        "Blather": "willpower",
+        "Bluff": "willpower",
+        "Cookery": "willpower",
+        "Deception": "willpower",
+        "Gossip": "willpower",
+        "Medium": "willpower",
+        "Perform (type)": "willpower",
+        "Scavenging": "willpower",
+        "Sleight-of-Hand": "willpower",
+        "Streetwise": "willpower",
+        "Ward": "willpower"
+      }
+    },
+    "elements": [
+      {
+        "key": "reputation",
+        "label": "Reputation",
+        "type": "counter",
+        "scope": "character",
+        "description": "You're the support act, but in a life or death struggle you can grab the narrative reins: raise your Reputation by 1 to recast a Falter as a success. Reputation carries over between adventures, and fame is hard to hide.",
+        "start": 0,
+        "min": 0,
+        "max": 0,
+        "refresh": "none",
+        "step": 0,
+        "target": 3,
+        "targetCounter": "",
+        "recastFalter": true,
+        "abilityGate": "",
+        "usesPerSession": 1,
+        "formula": "",
+        "thresholds": [],
+        "outcomes": [],
+        "pairs": [],
+        "pairTarget": 4,
+        "pairReset": 3
+      },
+      {
+        "key": "ego",
+        "label": "The Warrior's Ego",
+        "type": "trackDie",
+        "scope": "party",
+        "description": "Your Fighter starts with an Ego of D12. At the close of each adventure roll it against the highest Reputation in the party: roll lower and it Steps Down. If Ego ever falls below D4, the next adventure is the party's last.",
+        "start": 0,
+        "min": 0,
+        "max": 0,
+        "refresh": "none",
+        "step": 4,
+        "target": 3,
+        "targetCounter": "reputation",
+        "recastFalter": false,
+        "abilityGate": "",
+        "usesPerSession": 1,
+        "formula": "",
+        "thresholds": [],
+        "outcomes": [],
+        "pairs": [],
+        "pairTarget": 4,
+        "pairReset": 3
+      },
+      {
+        "key": "cantrips",
+        "label": "Cantrips",
+        "type": "powerList",
+        "scope": "character",
+        "description": "Characters with the Cantrips Ability roll here to find the nature of their incantation, and may learn another as they advance. A minor effect on a target in line of sight, lasting a Moment over a small area. Used as an Action with a moment of concentration. Describe the outcome like a Goal; the GM rules on the effect. Think small, but meaningful.",
+        "start": 0,
+        "min": 0,
+        "max": 0,
+        "refresh": "none",
+        "step": 0,
+        "target": 3,
+        "targetCounter": "",
+        "recastFalter": false,
+        "abilityGate": "Cantrips",
+        "usesPerSession": 0,
+        "formula": "1d20",
+        "thresholds": [],
+        "outcomes": [
+          {
+            "min": 1,
+            "max": 1,
+            "name": "Corrode",
+            "description": ""
+          },
+          {
+            "min": 2,
+            "max": 2,
+            "name": "Chill",
+            "description": ""
+          },
+          {
+            "min": 3,
+            "max": 3,
+            "name": "Glow",
+            "description": ""
+          },
+          {
+            "min": 4,
+            "max": 4,
+            "name": "Whisper",
+            "description": ""
+          },
+          {
+            "min": 5,
+            "max": 5,
+            "name": "Extinguish",
+            "description": ""
+          },
+          {
+            "min": 6,
+            "max": 6,
+            "name": "Drag",
+            "description": ""
+          },
+          {
+            "min": 7,
+            "max": 7,
+            "name": "Distract",
+            "description": ""
+          },
+          {
+            "min": 8,
+            "max": 8,
+            "name": "Open",
+            "description": ""
+          },
+          {
+            "min": 9,
+            "max": 9,
+            "name": "Direct",
+            "description": ""
+          },
+          {
+            "min": 10,
+            "max": 10,
+            "name": "Right",
+            "description": ""
+          },
+          {
+            "min": 11,
+            "max": 11,
+            "name": "Mend",
+            "description": ""
+          },
+          {
+            "min": 12,
+            "max": 12,
+            "name": "Warm",
+            "description": ""
+          },
+          {
+            "min": 13,
+            "max": 13,
+            "name": "Shadow",
+            "description": ""
+          },
+          {
+            "min": 14,
+            "max": 14,
+            "name": "Wail",
+            "description": ""
+          },
+          {
+            "min": 15,
+            "max": 15,
+            "name": "Ignite",
+            "description": ""
+          },
+          {
+            "min": 16,
+            "max": 16,
+            "name": "Drop",
+            "description": ""
+          },
+          {
+            "min": 17,
+            "max": 17,
+            "name": "Focus",
+            "description": ""
+          },
+          {
+            "min": 18,
+            "max": 18,
+            "name": "Shut",
+            "description": ""
+          },
+          {
+            "min": 19,
+            "max": 19,
+            "name": "Convoluted",
+            "description": ""
+          },
+          {
+            "min": 20,
+            "max": 20,
+            "name": "Wrong",
+            "description": ""
+          }
+        ],
+        "pairs": [],
+        "pairTarget": 4,
+        "pairReset": 3
+      }
+    ],
+    "gear": {
+      "tableKey": "specialty",
+      "tables": [
+        {
+          "entry": "Rogue",
+          "label": "♠ Rogue possessions",
+          "formula": "1d6",
+          "rows": [
+            {
+              "min": 1,
+              "max": 1,
+              "name": "Magnifier, small, brass-rimmed",
+              "supply": -1,
+              "quantity": 1
+            },
+            {
+              "min": 2,
+              "max": 2,
+              "name": "Stick, hooked",
+              "supply": -1,
+              "quantity": 1
+            },
+            {
+              "min": 3,
+              "max": 3,
+              "name": "Flash bomb",
+              "supply": 1,
+              "quantity": 1
+            },
+            {
+              "min": 4,
+              "max": 4,
+              "name": "Old keys, ring of",
+              "supply": -1,
+              "quantity": 1
+            },
+            {
+              "min": 5,
+              "max": 5,
+              "name": "Iron spikes (3) and hammer, small",
+              "supply": -1,
+              "quantity": 1
+            },
+            {
+              "min": 6,
+              "max": 6,
+              "name": "Pocket: [1] concealed, [2] spring-loaded, [3] deep",
+              "supply": -1,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "entry": "Scholar",
+          "label": "♦ Scholar possessions",
+          "formula": "1d6",
+          "rows": [
+            {
+              "min": 1,
+              "max": 1,
+              "name": "Robes, heavy leather",
+              "supply": -1,
+              "quantity": 1
+            },
+            {
+              "min": 2,
+              "max": 2,
+              "name": "Skull, engraved",
+              "supply": -1,
+              "quantity": 1
+            },
+            {
+              "min": 3,
+              "max": 3,
+              "name": "Mirror, obsidian",
+              "supply": -1,
+              "quantity": 1
+            },
+            {
+              "min": 4,
+              "max": 4,
+              "name": "Book: [1] History, [2] Journal, [3] Languages",
+              "supply": -1,
+              "quantity": 1
+            },
+            {
+              "min": 5,
+              "max": 5,
+              "name": "Wax, hardened, cube",
+              "supply": -1,
+              "quantity": 1
+            },
+            {
+              "min": 6,
+              "max": 6,
+              "name": "Wand of Cleanliness",
+              "supply": 1,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "entry": "Chaplain",
+          "label": "♣ Chaplain possessions",
+          "formula": "1d6",
+          "rows": [
+            {
+              "min": 1,
+              "max": 1,
+              "name": "Censer, ceramic, and incense",
+              "supply": -1,
+              "quantity": 1
+            },
+            {
+              "min": 2,
+              "max": 2,
+              "name": "Sacred bone: [1] Knuckle, [2] Toe, [3] Shin",
+              "supply": -1,
+              "quantity": 1
+            },
+            {
+              "min": 3,
+              "max": 3,
+              "name": "Pouch: [1] Wolfsbane, [2] Garlic bulbs, [3] Salt",
+              "supply": -1,
+              "quantity": 1
+            },
+            {
+              "min": 4,
+              "max": 4,
+              "name": "Flask: [1] Oil, [2] Wine, [3] Holy Water",
+              "supply": -1,
+              "quantity": 1
+            },
+            {
+              "min": 5,
+              "max": 5,
+              "name": "Holy Symbol",
+              "supply": -1,
+              "quantity": 1
+            },
+            {
+              "min": 6,
+              "max": 6,
+              "name": "Instrument: [1] whistle, [2] bell, [3] lyre",
+              "supply": -1,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "entry": "Hireling",
+          "label": "♥ Hireling possessions",
+          "formula": "1d6",
+          "rows": [
+            {
+              "min": 1,
+              "max": 1,
+              "name": "Marbles, bag: [1] glass, [2] steel, [3] clay",
+              "supply": 2,
+              "quantity": 1
+            },
+            {
+              "min": 2,
+              "max": 2,
+              "name": "Skillet, cast iron",
+              "supply": -1,
+              "quantity": 1
+            },
+            {
+              "min": 3,
+              "max": 3,
+              "name": "Mugs, pewter (d4)",
+              "supply": -1,
+              "quantity": 1
+            },
+            {
+              "min": 4,
+              "max": 4,
+              "name": "Cask, small: [1] Dried fruit, [2] Salted meat, [3] Hard tack",
+              "supply": 1,
+              "quantity": 1
+            },
+            {
+              "min": 5,
+              "max": 5,
+              "name": "Rope, coil, silk (4d6 feet)",
+              "supply": -1,
+              "quantity": 1
+            },
+            {
+              "min": 6,
+              "max": 6,
+              "name": "Lantern: [1-2] Standard, [3] Bullseye",
+              "supply": -1,
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "common": "Ordinary 1-handed weapon, Lamp, Flint & steel, Food for one day, Sturdy clothes, Boots, Bed roll, Backpack"
+    },
+    "advancement": {
+      "name": "Experience",
+      "abbr": "EP",
+      "award": 1,
+      "abilityCost": 3,
+      "resourceCost": 5,
+      "hitsMultiplier": 1,
+      "fortuneCost": 1,
+      "fortuneAmount": 2
+    },
+    "fortune": {
+      "enabled": true,
+      "name": "Fortune",
+      "mode": "pool",
+      "tally": 2,
+      "max": 0,
+      "refresh": "adventure"
+    },
+    "hazards": "<p>Disease in .GIF means throwing caution to the Fates and hoping the local temple has someone in favour with the God of Healing.</p>"
+  },
+  "flags": {
+    "sanction": {
+      "genreId": "gif"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!items!MEyLOFqmvzrHZAXP"
+}

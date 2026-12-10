@@ -1,0 +1,15 @@
+{
+  "_id": "oniLqbfTmyElvhFh",
+  "name": "Challenge (selected token)",
+  "type": "script",
+  "img": "icons/svg/d20-highlight.svg",
+  "command": "const actor = canvas.tokens?.controlled[0]?.actor ?? game.user.character ?? null;\nif (!actor) return ui.notifications.warn(\"Select a token or assign a character.\");\ngame.sanction.rollChallenge(actor);",
+  "scope": "global",
+  "author": null,
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!macros!oniLqbfTmyElvhFh"
+}

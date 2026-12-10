@@ -1,0 +1,36 @@
+<div class="b-grid">
+  <div class="b-card">
+    <h4>{{localize "SANCTION.Builder.Pitch"}}</h4>
+    <textarea name="identity.pitch" rows="5">{{d.identity.pitch}}</textarea>
+    <p class="hint">{{localize "SANCTION.Builder.PitchHint"}}</p>
+  </div>
+  <div class="b-card">
+    <h4>{{localize "SANCTION.Builder.Images"}}</h4>
+    <label class="form-row">{{localize "SANCTION.Builder.Cover"}}
+      <input type="text" name="identity.cover" value="{{d.identity.cover}}">
+      <button type="button" class="icon" data-action="pickImage" data-path="identity.cover"><i class="fa-solid fa-file-image"></i></button></label>
+    <label class="form-row">{{localize "SANCTION.Builder.Landing"}}
+      <input type="text" name="identity.landing" value="{{d.identity.landing}}">
+      <button type="button" class="icon" data-action="pickImage" data-path="identity.landing"><i class="fa-solid fa-file-image"></i></button></label>
+    {{#if d.identity.cover}}<img class="cover-preview" src="{{d.identity.cover}}" alt="">{{/if}}
+  </div>
+  <div class="b-card">
+    <h4>{{localize "SANCTION.Builder.Colours"}}</h4>
+    <div class="colour-row">
+      <label>{{localize "SANCTION.Builder.Colour.primary"}} <input type="color" name="identity.colors.primary" value="{{d.identity.colors.primary}}"></label>
+      <label>{{localize "SANCTION.Builder.Colour.accent"}} <input type="color" name="identity.colors.accent" value="{{d.identity.colors.accent}}"></label>
+      <label>{{localize "SANCTION.Builder.Colour.ink"}} <input type="color" name="identity.colors.ink" value="{{d.identity.colors.ink}}"></label>
+      <label>{{localize "SANCTION.Builder.Colour.paper"}} <input type="color" name="identity.colors.paper" value="{{d.identity.colors.paper}}"></label>
+    </div>
+    <p class="hint">{{localize "SANCTION.Builder.ColoursHint"}}</p>
+  </div>
+  <div class="b-card">
+    <h4>{{localize "SANCTION.Builder.Terms"}}</h4>
+    <p class="hint">{{localize "SANCTION.Builder.TermsHint"}}</p>
+    <div class="terms-grid">
+      {{#each d.identity.terms as |v k|}}
+      <label>{{localize (concat "SANCTION.Term." k)}} <input type="text" name="identity.terms.{{k}}" value="{{v}}"></label>
+      {{/each}}
+    </div>
+  </div>
+</div>

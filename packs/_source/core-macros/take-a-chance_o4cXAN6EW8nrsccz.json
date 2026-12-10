@@ -1,0 +1,15 @@
+{
+  "_id": "o4cXAN6EW8nrsccz",
+  "name": "Take a Chance",
+  "type": "script",
+  "img": "icons/svg/coins.svg",
+  "command": "const actor = canvas.tokens?.controlled[0]?.actor ?? game.user.character ?? null;\ngame.sanction.takeAChance(actor);",
+  "scope": "global",
+  "author": null,
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!macros!o4cXAN6EW8nrsccz"
+}

@@ -1,0 +1,91 @@
+<div class="party-wrapper">
+  <header class="sheet-header sanction-header">
+    <img class="portrait" src="{{actor.img}}" data-action="editImage" data-edit="img" alt="{{actor.name}}">
+    <div class="identity">
+      <div class="title-row">
+        <input class="name" type="text" name="name" value="{{actor.name}}" {{disabled (not editable)}}>
+      </div>
+      <div class="rule"><span class="ring"><i></i><i></i><i></i></span></div>
+      <div class="moment-bar">
+        <span class="moment-label">{{localize "SANCTION.Moment.Moment"}} <strong>{{#if moment}}{{moment}}{{else}}&ndash;{{/if}}</strong></span>
+        <ol class="phases">{{#each phases as |p|}}<li class="{{#if p.active}}active{{/if}} {{#unless @root.moment}}idle{{/unless}}"><span>{{p.n}}</span> {{p.label}}</li>{{/each}}</ol>
+        {{#if isGM}}
+        <div class="moment-controls">
+          <button type="button" class="icon" data-action="moment" data-dir="prev"><i class="fa-solid fa-backward-step"></i></button>
+          <button type="button" class="icon" data-action="moment" data-dir="next"><i class="fa-solid fa-forward-step"></i></button>
+          <button type="button" class="icon" data-action="moment" data-dir="reset" data-tooltip="SANCTION.Moment.End"><i class="fa-solid fa-stop"></i></button>
+        </div>
+        {{/if}}
+      </div>
+    </div>
+  </header>
+
+  <div class="party-body">
+    <div class="block">
+      <h3 class="block-title">{{terms.characters}}</h3>
+      <ol class="members">
+        {{#each members as |m|}}
+        <li class="member {{#if m.ooa}}ooa{{/if}} {{#if m.dead}}dead{{/if}}" data-uuid="{{m.uuid}}">
+          <img src="{{m.img}}" alt="" data-action="openMember">
+          <div class="member-info">
+            <a class="name" data-action="openMember">{{m.name}}</a>
+            <div class="hint">{{m.resources}}</div>
+            {{#if m.consequences}}<div class="member-cons">{{m.consequences}}</div>{{/if}}
+          </div>
+          <div class="member-hits"><span class="big-number small">{{m.hits}}</span>/<span>{{m.maxHits}}</span> <small>{{@root.terms.hits}}</small></div>
+          {{#if @root.editable}}<a class="remove" data-action="removeMember"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+        </li>
+        {{else}}
+        <li class="empty">{{localize "SANCTION.Party.DropHint"}}</li>
+        {{/each}}
+      </ol>
+    </div>
+
+    <div class="grid-2">
+      {{#if fortune.enabled}}
+      <div class="block">
+        <h3 class="block-title">{{fortune.name}} <small>{{localize "SANCTION.Fortune.Pool"}}</small></h3>
+        <div class="counter-row">
+          {{#if editable}}<button type="button" class="icon" data-action="fortuneStep" data-delta="-1"><i class="fa-solid fa-minus"></i></button>{{/if}}
+          <span class="big-number">{{fortune.value}}</span>
+          {{#if editable}}<button type="button" class="icon" data-action="fortuneStep" data-delta="1"><i class="fa-solid fa-plus"></i></button>{{/if}}
+          {{#if isGM}}<button type="button" class="pill" data-action="fortuneReset" data-tooltip="SANCTION.Fortune.ResetHint"><i class="fa-solid fa-rotate"></i></button>{{/if}}
+        </div>
+      </div>
+      {{/if}}
+
+      {{#each elements as |el|}}
+      <div class="block element" data-element="{{el.key}}">
+        <h3 class="block-title">{{el.label}}</h3>
+        {{#if el.description}}<p class="hint">{{el.description}}</p>{{/if}}
+        {{#if (eq el.type "trackDie")}}
+        <div class="counter-row">
+          <button type="button" class="die-circle small" data-action="rollTrack"><span class="die">{{el.die}}</span></button>
+          {{#if @root.isGM}}<div class="steppers"><button type="button" data-action="elementDie" data-delta="-1"><i class="fa-solid fa-caret-down"></i></button><button type="button" data-action="elementDie" data-delta="1"><i class="fa-solid fa-caret-up"></i></button></div>{{/if}}
+          {{#if (or el.targetCounter (gt el.target 3))}}<span class="hint">{{localize "SANCTION.Element.TargetLine" target=el.target}}</span>{{/if}}
+        </div>
+        {{else}}
+        <div class="counter-row">
+          {{#if @root.editable}}<button type="button" class="icon" data-action="elementValue" data-delta="-1"><i class="fa-solid fa-minus"></i></button>{{/if}}
+          <span class="big-number">{{el.state.value}}</span>
+          {{#if @root.editable}}<button type="button" class="icon" data-action="elementValue" data-delta="1"><i class="fa-solid fa-plus"></i></button>{{/if}}
+        </div>
+        {{/if}}
+      </div>
+      {{/each}}
+    </div>
+
+    {{#if isGM}}
+    <div class="row-buttons">
+      <button type="button" class="pill" data-action="awardAll"><i class="fa-solid fa-award"></i> {{localize "SANCTION.XP.AwardAll"}}</button>
+      <button type="button" class="pill" data-action="refreshAll" data-cadence="session"><i class="fa-solid fa-rotate"></i> {{localize "SANCTION.Refresh.session"}}</button>
+      <button type="button" class="pill" data-action="refreshAll" data-cadence="adventure"><i class="fa-solid fa-flag-checkered"></i> {{localize "SANCTION.Refresh.adventure"}}</button>
+    </div>
+    {{/if}}
+
+    <div class="block">
+      <h3 class="block-title">{{localize "SANCTION.Notes"}}</h3>
+      <prose-mirror name="system.notes" value="{{system.notes}}" {{#unless editable}}disabled{{/unless}} toggled>{{{notesHTML}}}</prose-mirror>
+    </div>
+  </div>
+</div>

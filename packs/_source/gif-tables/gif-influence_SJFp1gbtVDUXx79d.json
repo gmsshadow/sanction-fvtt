@@ -1,0 +1,74 @@
+{
+  "_id": "SJFp1gbtVDUXx79d",
+  "name": ".GIF: Influence ♦",
+  "img": "icons/svg/d20-grey.svg",
+  "formula": "1d4",
+  "replacement": true,
+  "displayRoll": true,
+  "description": "What you aspire to.",
+  "results": [
+    {
+      "_id": "MHOCDibeTVEbfsLr",
+      "type": "text",
+      "name": "Bard",
+      "description": "Telling tales of your successful ventures.<br><em>Acrobatics, Perform (type)</em>",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        1,
+        1
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!SJFp1gbtVDUXx79d.MHOCDibeTVEbfsLr"
+    },
+    {
+      "_id": "1HYxhJAVDTZYJ1eZ",
+      "type": "text",
+      "name": "Shop Keeper",
+      "description": "Selling high quality branded wares from one successful adventurer to the many.<br><em>Alchemy, Bluff</em>",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        2,
+        2
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!SJFp1gbtVDUXx79d.1HYxhJAVDTZYJ1eZ"
+    },
+    {
+      "_id": "uCoClOctU65DFbFB",
+      "type": "text",
+      "name": "Artisan",
+      "description": "Crafting adventuring gear for the many demands of the questing generation.<br><em>Construction, Craft (type)</em>",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        3,
+        3
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!SJFp1gbtVDUXx79d.uCoClOctU65DFbFB"
+    },
+    {
+      "_id": "TB9IygLFNRGSC8pH",
+      "type": "text",
+      "name": "Sage",
+      "description": "Wisdom from the source to those with the coin to afford it.<br><em>Folklore, Gossip</em>",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        4,
+        4
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!SJFp1gbtVDUXx79d.TB9IygLFNRGSC8pH"
+    }
+  ],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!tables!SJFp1gbtVDUXx79d"
+}

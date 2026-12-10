@@ -1,0 +1,33 @@
+<div class="b-card">
+  <label class="form-row">{{localize "SANCTION.Builder.GearTableKey"}}
+    <select name="gear.tableKey" data-rerender>{{sanctionOptions tableOptions d.gear.tableKey}}</select></label>
+  <p class="hint">{{localize "SANCTION.Builder.GearTableKeyHint"}}</p>
+  <label class="form-row">{{localize "SANCTION.Gear.Common"}} <textarea name="gear.common" rows="2">{{d.gear.common}}</textarea></label>
+</div>
+{{#each d.gear.tables as |t ti|}}
+<div class="b-card">
+  <div class="table-head">
+    <label>{{localize "SANCTION.Builder.Label"}} <input type="text" name="gear.tables.{{ti}}.label" value="{{t.label}}"></label>
+    <label>{{localize "SANCTION.Builder.ForEntry"}} <select name="gear.tables.{{ti}}.entry">{{sanctionOptions @root.gearEntryOptions t.entry}}</select></label>
+    <label class="short">{{localize "SANCTION.Formula"}} <input type="text" name="gear.tables.{{ti}}.formula" value="{{t.formula}}"></label>
+    <span class="ctl"><a data-action="remove" data-path="gear.tables" data-index="{{ti}}"><i class="fa-solid fa-trash"></i></a></span>
+  </div>
+  <table class="b-table">
+    <thead><tr><th>{{localize "SANCTION.Builder.Range"}}</th><th>{{localize "SANCTION.Name"}}</th><th>SD</th><th>{{localize "SANCTION.Gear.Qty"}}</th><th></th></tr></thead>
+    <tbody>
+    {{#each t.rows as |r ri|}}
+    <tr>
+      <td class="range"><input type="number" name="gear.tables.{{ti}}.rows.{{ri}}.min" value="{{r.min}}">–<input type="number" name="gear.tables.{{ti}}.rows.{{ri}}.max" value="{{r.max}}"></td>
+      <td><input type="text" name="gear.tables.{{ti}}.rows.{{ri}}.name" value="{{r.name}}"></td>
+      <td class="short"><select name="gear.tables.{{ti}}.rows.{{ri}}.supply" data-dtype="Number">{{sanctionOptions @root.stepOptions r.supply "value" "label"}}</select></td>
+      <td class="short"><input type="number" name="gear.tables.{{ti}}.rows.{{ri}}.quantity" value="{{r.quantity}}" min="0"></td>
+      <td class="ctl"><a data-action="remove" data-path="gear.tables.{{ti}}.rows" data-index="{{ri}}"><i class="fa-solid fa-trash"></i></a></td>
+    </tr>
+    {{/each}}
+    </tbody>
+  </table>
+  <button type="button" class="pill small" data-action="add" data-path="gear.tables.{{ti}}.rows" data-kind="rows"><i class="fa-solid fa-plus"></i> {{localize "SANCTION.NPC.AddRow"}}</button>
+</div>
+{{/each}}
+<button type="button" class="pill" data-action="add" data-path="gear.tables"><i class="fa-solid fa-plus"></i> {{localize "SANCTION.Builder.AddGearTable"}}</button>
+<p class="hint">{{localize "SANCTION.Builder.GearHint"}}</p>
