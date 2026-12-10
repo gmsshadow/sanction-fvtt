@@ -102,7 +102,7 @@ export async function showWelcome() {
   return DialogV2.wait({
     window: { title: game.i18n.localize("SANCTION.Welcome.Title"), icon: "fa-solid fa-circle-nodes" },
     classes: ["sanction", "sanction-welcome"],
-    position: { width: 560 },
+    position: { width: modules.length ? 760 : 560 },
     content,
     buttons: [
       ...moduleButtons,
