@@ -79,3 +79,19 @@ test("Hit cost equals current Hits", () => {
   assert.equal(S.hitCost(3), 3);
   assert.equal(S.hitCost(4, 2), 8);
 });
+
+test("track die outcome formula can use the die before it Stepped Down (Shades Decorum)", () => {
+  assert.equal(S.dieFormula("1@die", 3), "1d10");
+  assert.equal(S.dieFormula("1@die", 0), "1d4");
+  assert.equal(S.dieFormula("1d6", 3), "1d6");
+  assert.equal(S.dieFormula("", 3), null);
+  assert.equal(S.dieFormula("1@die", -1), null);
+});
+
+test("lapses: first is free, then under the count on the check is the worst (Shades p 11)", () => {
+  assert.deepEqual(S.exhaustOutcome(0), { count: 1, needsCheck: false, worst: null });
+  assert.equal(S.exhaustOutcome(1, 1).worst, true);
+  assert.equal(S.exhaustOutcome(1, 2).worst, false);
+  assert.equal(S.exhaustOutcome(2, 2).worst, true);
+  assert.equal(S.exhaustOutcome(2, 3).worst, false);
+});

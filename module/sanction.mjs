@@ -19,7 +19,7 @@ import * as steps from "./helpers/steps.mjs";
 import { RollDialog } from "./apps/roll-dialog.mjs";
 import { GenreBuilder } from "./apps/genre-builder.mjs";
 import { CharacterCreator } from "./apps/character-creator.mjs";
-import { onReady as landingOnReady, showWelcome, createLandingScene } from "./landing.mjs";
+import { onReady as landingOnReady, showWelcome, createLandingScene, importGenreFromPack, findModuleGenres } from "./landing.mjs";
 import { generateGenreContent } from "./helpers/genre-content.mjs";
 
 Hooks.once("init", () => {
@@ -63,6 +63,8 @@ Hooks.once("init", () => {
     generateGenreContent,
     createLandingScene,
     showWelcome,
+    importGenreFromPack,
+    findModuleGenres,
     apps: { RollDialog, GenreBuilder, CharacterCreator },
     /** Macro helpers. */
     takeAChance: (actor = null) => rolls.takeAChance({ actor }),

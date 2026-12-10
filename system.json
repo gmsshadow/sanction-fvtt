@@ -2,7 +2,7 @@
   "id": "sanction",
   "title": "Sanction",
   "description": "Universal rules for challenge-driven games. A modular Foundry VTT system for Sanction by Just Crunch Games: build your own Genre Setup in a step-by-step builder, then play.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371"
@@ -62,7 +62,7 @@
   "primaryTokenAttribute": "hits",
   "url": "https://github.com/gmsshadow/sanction-fvtt",
   "manifest": "https://github.com/gmsshadow/sanction-fvtt/releases/latest/download/system.json",
-  "download": "https://github.com/gmsshadow/sanction-fvtt/releases/download/v0.1.0/sanction.zip",
+  "download": "https://github.com/gmsshadow/sanction-fvtt/releases/download/v0.2.0/sanction.zip",
   "license": "LICENSE.md",
   "readme": "README.md",
   "flags": {}

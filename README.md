@@ -36,11 +36,13 @@ Sanction is modular, so this system ships the core mechanics as code and puts ev
 |---|---|---|
 | Pool | Spendable tokens with start, maximum and refresh | Luck (Order 666), Ha'penny (Shades) |
 | Counter track | A number with effects at thresholds; can let players recast a Falter as a success | Burn Track (The Agency), Taint, Reputation (.GIF) |
-| Track die | A die rolled like a Challenge that Steps Down on a Falter, with an optional outcome table, or rolled against the party's highest counter | Unravelling (Dee), Decorum (Shades), Ego (.GIF) |
+| Track die | A die rolled like a Challenge that Steps Down on a Falter, with an optional outcome table (looked up by the roll, or by its own roll such as `1@die`, the die before it Stepped Down), or rolled against the party's highest counter. Falling below D4 can add to a counter and roll a check against it | Unravelling (Dee), Decorum and lapses (Shades), Ego (.GIF) |
 | Power list | Powers rolled from a table, used a set number of times a session, optionally gated by an Ability | Favours (Dee), Cantrips (.GIF), Psionics |
 | Paired dice test | A die rolled to beat a rising target that resets and Steps the die Down | Virtue and Sin (Order 666) |
 
 Any block can belong to the **Party** instead of each character (a *Team resource*).
+
+The Lifepath step can also name **restricted Abilities**: a set a character may hold only a few of, enforced at creation and when learning with experience (Shades allows one supernatural Ability).
 
 ## Playing
 
@@ -61,6 +63,8 @@ node tools/genre-to-module.mjs sanction-genre-my-genre.json ../my-genre-module
 ```
 
 That writes a `module.json` that depends on this system and a compiled `genres` pack. Put the module in its own repository, add NPCs or journals to `packs/_source`, and rebuild with the Foundry CLI.
+
+When a genre module is active, the welcome dialog offers it alongside .GIF (`game.sanction.findModuleGenres()` lists them, `game.sanction.importGenreFromPack(genreId, packId)` imports one). Generating its content reuses any Ability Items the module ships, so their descriptions carry over. See [sanction-fvtt-shades](https://github.com/gmsshadow/sanction-fvtt-shades) for a complete genre module.
 
 ## Development
 

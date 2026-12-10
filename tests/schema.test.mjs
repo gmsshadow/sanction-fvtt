@@ -58,6 +58,7 @@ test("genre schema builds with core defaults", () => {
   assert.equal(init.advancement.abilityCost, 3);
   assert.equal(init.advancement.resourceCost, 5);
   assert.equal(init.fortune.tally, 2);
+  assert.deepEqual(init.lifepath.restricted, { label: "", max: 0, abilities: [] }, "no restricted Abilities by default");
   assert.ok(walk(schema, "system", []).length > 50);
 });
 
@@ -78,4 +79,14 @@ test("system.json document types match the data models", async () => {
   for (const type of [...Object.keys(manifest.documentTypes.Actor), ...Object.keys(manifest.documentTypes.Item)]) {
     assert.ok(new RegExp(`\\b${type}: \\w+Data\\b`).test(src), `${type} registered`);
   }
+});
+
+test("restricted Abilities are matched by name, case-insensitively", () => {
+  const g = Object.create(genre.GenreData.prototype);
+  g.lifepath = { restricted: { label: "Supernatural", max: 1, abilities: ["Visions", "Spirit"] } };
+  assert.equal(g.isRestricted("visions"), true);
+  assert.equal(g.isRestricted("Gossip"), false);
+  assert.equal(g.restrictedCount(["Visions", "Gossip", "Spirit"]), 2);
+  g.lifepath.restricted.max = 0;
+  assert.equal(g.isRestricted("Visions"), false, "max 0 turns the limit off");
 });

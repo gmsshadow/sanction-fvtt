@@ -262,6 +262,10 @@ export class CharacterSheet extends SanctionActorSheet {
         rejectClose: false
       });
       if (!name) return;
+      const r = genre.lifepath.restricted;
+      if (genre.isRestricted(name) && genre.restrictedCount(actor.items.filter(i => i.type === "ability").map(i => i.name)) >= r.max) {
+        return ui.notifications.warn(game.i18n.format("SANCTION.Creator.RestrictedLimit", { n: r.max, label: r.label || game.i18n.localize("SANCTION.Builder.Restricted") }));
+      }
       if (!(await actor.spendExperience(adv.abilityCost))) return;
       return actor.createEmbeddedDocuments("Item", [{ name, type: "ability", system: { source: target.dataset.source ?? "" } }]);
     }

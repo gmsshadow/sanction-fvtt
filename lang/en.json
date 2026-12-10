@@ -171,7 +171,16 @@
         "gear": "Random gear tables keyed to a Lifepath entry, plus kit everyone carries.",
         "advancement": "What experience is called and costs, and how Fortune works.",
         "review": "Check the genre, then generate its world content and make it active."
-      }
+      },
+      "Restricted": "Restricted Abilities",
+      "RestrictedHint": "Optional. Name a set of Abilities a character may hold only a few of, at creation or through experience (Shades: one supernatural Ability).",
+      "RestrictedPlaceholder": "Supernatural",
+      "RestrictedMax": "Most a character may hold (0 = no limit)",
+      "FalterFormula": "On a Falter, roll",
+      "ExhaustCounter": "Below D4 adds 1 to",
+      "ExhaustCheck": "Then roll",
+      "ExhaustNote": "If under the count",
+      "TrackDieExtraHint": "Optional. On a Falter, roll this formula on the outcome table instead of using the track roll; 1@die means the die before it Stepped Down (Shades' Decorum rolls a Reaction this way). When the die falls below D4 it can add 1 to a counter and, from the second time, roll the check: under the count, the note applies (Shades' lapses in Decorum)."
     },
     "Consequence": {
       "Added": "{name} now ×{count}.",
@@ -230,7 +239,9 @@
         "abilities": "Abilities",
         "gear": "Gear",
         "details": "Hits and details"
-      }
+      },
+      "RestrictedLimit": "A character can hold only {n} {label} Ability.",
+      "RestrictedHint": "Marked Abilities are {label}: you may hold only {n}."
     },
     "Element": {
       "AtMax": "{name} is at its maximum.",
@@ -263,7 +274,12 @@
         "trackDie": "A die rolled like a Challenge that Steps Down on a Falter (Unravelling, Decorum, Ego).",
         "powerList": "Powers rolled from a table, used a set number of times a session (Favours, Cantrips).",
         "pairedTest": "A die rolled to beat a rising target (Virtue against Sin)."
-      }
+      },
+      "OutcomeRoll": "Outcome roll {formula}: {total}.",
+      "ExhaustCount": "{name}: {n}.",
+      "ExhaustCheck": "Rolled {formula}: {total} against {n}.",
+      "ExhaustWorst": "The worst happens.",
+      "ExhaustSpared": "Spared, this time."
     },
     "Fortune": {
       "Fortune": "Fortune",
@@ -495,7 +511,9 @@
       "Step2": "<strong>Build it.</strong> The Genre Builder walks you through Resources, Harm, Lifepath, unique elements, gear and advancement.",
       "Step3": "<strong>Play.</strong> Create characters with the creation wizard, add them to a Party, and roll Challenges from the sheet.",
       "Current": "Active genre: {name}",
-      "Credit": "Sanction is by Paul Baldowski, published by Just Crunch Games. This system is an unofficial fan implementation."
+      "Credit": "Sanction is by Paul Baldowski, published by Just Crunch Games. This system is an unofficial fan implementation.",
+      "UseGenre": "Use {name}",
+      "ModuleGenres": "Genre modules installed: pick one to import and make active."
     },
     "XP": {
       "Award": "Award session {abbr}",

@@ -134,7 +134,13 @@ export class GenreData extends foundry.abstract.TypeDataModel {
           ]
         }),
         /** Optional: the Resource an Ability usually goes with, by Ability name. */
-        abilityResources: new f.ObjectField()
+        abilityResources: new f.ObjectField(),
+        /** Optional: a set of Abilities a character may only hold a few of (e.g. Shades' supernatural Abilities, max 1). */
+        restricted: new f.SchemaField({
+          label: str(""),
+          max: int(0, { min: 0 }),
+          abilities: new f.ArrayField(str(""))
+        })
       }),
 
       elements: new f.ArrayField(new f.SchemaField({
@@ -165,7 +171,11 @@ export class GenreData extends foundry.abstract.TypeDataModel {
           note: str("")
         })),
         pairTarget: int(4),
-        pairReset: int(3)
+        pairReset: int(3),
+        /** Track die: when it falls below D4, add 1 to this counter and, if it was already above 0, roll exhaustCheck under it. */
+        exhaustCounter: str(""),
+        exhaustCheck: str(""),
+        exhaustNote: str("")
       })),
 
       gear: new f.SchemaField({
@@ -237,6 +247,21 @@ export class GenreData extends foundry.abstract.TypeDataModel {
       }
     }
     return [...set.values()];
+  }
+
+  /** Is this Ability one of the genre's restricted set? */
+  isRestricted(name) {
+    const r = this.lifepath.restricted;
+    if (!r?.max || !r.abilities.length) return false;
+    const n = String(name ?? "").trim().toLowerCase();
+    return r.abilities.some(a => a.trim().toLowerCase() === n);
+  }
+
+  /** How many restricted Abilities are in a list of names. */
+  restrictedCount(names) {
+    let n = 0;
+    for (const name of names) if (this.isRestricted(name)) n += 1;
+    return n;
   }
 
   /** Suggested Consequence definition by name, case-insensitive. */

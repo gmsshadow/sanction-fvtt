@@ -6,6 +6,7 @@
     <li>{{{localize "SANCTION.Welcome.Step2"}}}</li>
     <li>{{{localize "SANCTION.Welcome.Step3"}}}</li>
   </ol>
+  {{#if modules.length}}<p class="hint module-genres">{{localize "SANCTION.Welcome.ModuleGenres"}} <strong>{{sanctionJoin modules ", "}}</strong></p>{{/if}}
   {{#if genre}}<p class="status active-genre"><i class="fa-solid fa-circle-check"></i> {{localize "SANCTION.Welcome.Current" name=genre}}</p>{{/if}}
   <p class="hint">{{localize "SANCTION.Welcome.Credit"}}</p>
 </div>

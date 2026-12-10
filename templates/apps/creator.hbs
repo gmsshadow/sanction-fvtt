@@ -58,9 +58,10 @@
     {{#if (eq stepId "abilities")}}
     <header class="step-header"><h2>{{terms.abilities}}</h2><p class="hint">{{localize "SANCTION.Creator.AbilitiesHint" n=abilityPicks term=terms.abilities}}</p></header>
     <p class="points-left">{{abilitiesChosen}} / {{abilityPicks}}</p>
+    {{#if restricted}}<p class="hint restricted-hint"><i class="fa-solid fa-eye"></i> {{localize "SANCTION.Creator.RestrictedHint" n=restricted.max label=restricted.label}}</p>{{/if}}
     <div class="ability-chips large">
       {{#each abilities as |a|}}
-      <a class="chip {{#if a.checked}}selected{{/if}}" data-action="toggleAbility" data-name="{{a.name}}" data-tooltip="{{a.table}}: {{a.source}}">{{a.name}}</a>
+      <a class="chip {{#if a.checked}}selected{{/if}} {{#if a.restricted}}restricted{{/if}}" data-action="toggleAbility" data-name="{{a.name}}" data-tooltip="{{a.table}}: {{a.source}}">{{#if a.restricted}}<i class="fa-solid fa-eye"></i> {{/if}}{{a.name}}</a>
       {{else}}<p class="empty">{{localize "SANCTION.Creator.PickLifepathFirst"}}</p>{{/each}}
     </div>
     {{/if}}

@@ -35,9 +35,12 @@ export async function generateGenreContent(genreItem) {
   // Abilities
   const abilityFolder = await ensureFolder(`${label}: ${g.identity.terms.abilities}`, "Item", color);
   const existing = new Set(game.items.filter(i => i.type === "ability" && i.folder?.id === abilityFolder.id).map(i => i.name));
-  const toCreate = g.allAbilities.filter(a => !existing.has(a.name)).map(a => ({
-    name: a.name, type: "ability", folder: abilityFolder.id, system: { source: a.entry, resource: g.lifepath.abilityResources?.[a.name] ?? "" }
-  }));
+  const shipped = await packageAbilities(genreItem);
+  const toCreate = g.allAbilities.filter(a => !existing.has(a.name)).map(a => {
+    const data = shipped.get(a.name.toLowerCase());
+    if (data) return { ...data, folder: abilityFolder.id };
+    return { name: a.name, type: "ability", folder: abilityFolder.id, system: { source: a.entry, resource: g.lifepath.abilityResources?.[a.name] ?? "" } };
+  });
   if (toCreate.length) await Item.createDocuments(toCreate);
 
   // RollTables
@@ -78,6 +81,29 @@ export async function generateGenreContent(genreItem) {
   const old = game.journal.find(j => j.name === name && j.folder?.id === journalFolder.id);
   if (old) await old.delete();
   await JournalEntry.create({ name, folder: journalFolder.id, pages: genreJournalPages(genreItem) });
+}
+
+/**
+ * Ability Items shipped in the same package (a genre module) as the genre was imported from, keyed by lower-case name,
+ * so generated Abilities keep the module's descriptions.
+ */
+async function packageAbilities(genreItem) {
+  const out = new Map();
+  const source = genreItem._stats?.compendiumSource ?? genreItem.flags?.core?.sourceId ?? "";
+  const pkg = /^Compendium\.([^.]+)\./.exec(source)?.[1];
+  if (!pkg) return out;
+  for (const pack of game.packs) {
+    if (pack.metadata.packageName !== pkg || pack.documentName !== "Item") continue;
+    const docs = await pack.getDocuments({ type: "ability" }).catch(() => []);
+    for (const doc of docs) {
+      const data = doc.toObject();
+      delete data._id;
+      delete data.folder;
+      delete data.sort;
+      out.set(doc.name.toLowerCase(), data);
+    }
+  }
+  return out;
 }
 
 /** Journal pages describing a genre. Also used when building the bundled packs. */
