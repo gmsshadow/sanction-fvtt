@@ -1,6 +1,6 @@
 {
   "name": "sanction-fvtt",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Sanction game system for Foundry VTT",
   "private": true,
   "type": "module",
