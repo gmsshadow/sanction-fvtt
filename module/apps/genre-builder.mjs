@@ -87,7 +87,7 @@ export class GenreBuilder extends HandlebarsApplicationMixin(ApplicationV2) {
       steps: BUILDER_STEPS.map((id, i) => ({ id, n: i + 1, label: game.i18n.localize(`SANCTION.Builder.Step.${id}`), active: i === this.step, done: i < this.step })),
       stepId: this.stepId,
       stepPartial: `${TEMPLATES}/apps/builder/${this.stepId}.hbs`,
-      stepLabel: game.i18n.localize(`SANCTION.Builder.Step.${this.stepId}`),
+      stepTitle: game.i18n.localize(`SANCTION.Builder.Step.${this.stepId}`),
       stepHint: game.i18n.localize(`SANCTION.Builder.Hint.${this.stepId}`),
       isFirst: this.step === 0,
       isLast: this.step === BUILDER_STEPS.length - 1,

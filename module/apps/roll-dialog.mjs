@@ -14,7 +14,7 @@ export class RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     super(options);
     this.actor = actor;
     const genre = getGenre();
-    this.state = {
+    this.draft = {
       resourceKey: resourceKey ?? genre.resources[0]?.key,
       kind: "challenge",
       situation: 0,
@@ -25,8 +25,8 @@ export class RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     const targets = [...(game.user.targets ?? [])].map(t => t.actor).filter(a => a?.type === "npc");
     this.target = targets.length === 1 ? targets[0] : null;
     if (this.target) {
-      this.state.kind = "attack";
-      if (this.target.system.potency) this.state.checked.add("potency");
+      this.draft.kind = "attack";
+      if (this.target.system.potency) this.draft.checked.add("potency");
     }
   }
 
@@ -64,27 +64,27 @@ export class RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     if (this.target) {
       sources.push({ id: "potency", group: game.i18n.localize("SANCTION.NPC.Threat"), label: game.i18n.format("SANCTION.Roll.PotencyOf", { name: this.target.name }), steps: this.target.system.potency, hint: this.target.system.potencyNote });
     }
-    return sources.map(s => ({ ...s, checked: this.state.checked.has(s.id), stepText: s.steps > 0 ? `+${s.steps}` : `${s.steps}` }));
+    return sources.map(s => ({ ...s, checked: this.draft.checked.has(s.id), stepText: s.steps > 0 ? `+${s.steps}` : `${s.steps}` }));
   }
 
   _modifiers() {
     const mods = this._sources().filter(s => s.checked).map(s => ({ label: s.label, steps: s.steps }));
-    if (this.state.situation) mods.push({ label: game.i18n.localize("SANCTION.Roll.Situation"), steps: this.state.situation });
+    if (this.draft.situation) mods.push({ label: game.i18n.localize("SANCTION.Roll.Situation"), steps: this.draft.situation });
     return mods;
   }
 
   async _prepareContext() {
     const genre = getGenre();
-    const base = this.actor.resourceStep(this.state.resourceKey);
+    const base = this.actor.resourceStep(this.draft.resourceKey);
     const resolved = resolveSteps(base, this._modifiers().map(m => m.steps));
     const sources = this._sources();
     const groups = {};
     for (const s of sources) (groups[s.group] ??= []).push(s);
     return {
-      resources: genre.resources.map(r => ({ ...r, die: stepLabel(this.actor.resourceStep(r.key)), selected: r.key === this.state.resourceKey })),
-      kinds: ["challenge", "attack", "defend"].map(k => ({ key: k, label: game.i18n.localize(`SANCTION.Roll.Kind.${k}`), selected: k === this.state.kind })),
+      resources: genre.resources.map(r => ({ ...r, die: stepLabel(this.actor.resourceStep(r.key)), selected: r.key === this.draft.resourceKey })),
+      kinds: ["challenge", "attack", "defend"].map(k => ({ key: k, label: game.i18n.localize(`SANCTION.Roll.Kind.${k}`), selected: k === this.draft.kind })),
       groups: Object.entries(groups).map(([label, items]) => ({ label, items })),
-      state: this.state,
+      state: this.draft,
       target: this.target,
       baseDie: stepLabel(base),
       finalDie: resolved.callToFail ? game.i18n.localize("SANCTION.Roll.BelowD4") : stepLabel(resolved.step),
@@ -99,31 +99,31 @@ export class RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
   _onChangeForm(formConfig, event) {
     super._onChangeForm?.(formConfig, event);
     const el = event.target;
-    if (el.name === "resourceKey") this.state.resourceKey = el.value;
-    else if (el.name === "kind") this.state.kind = el.value;
-    else if (el.name === "situation") this.state.situation = Number(el.value) || 0;
-    else if (el.name === "consequence") this.state.consequence = el.value;
+    if (el.name === "resourceKey") this.draft.resourceKey = el.value;
+    else if (el.name === "kind") this.draft.kind = el.value;
+    else if (el.name === "situation") this.draft.situation = Number(el.value) || 0;
+    else if (el.name === "consequence") this.draft.consequence = el.value;
     else if (el.dataset.source) {
-      if (el.checked) this.state.checked.add(el.dataset.source);
-      else this.state.checked.delete(el.dataset.source);
+      if (el.checked) this.draft.checked.add(el.dataset.source);
+      else this.draft.checked.delete(el.dataset.source);
     }
     if (el.name !== "consequence") this.render();
   }
 
   static async #onSubmit(event, form, formData) {
     const data = formData.object;
-    this.state.consequence = data.consequence ?? this.state.consequence;
+    this.draft.consequence = data.consequence ?? this.draft.consequence;
     const genre = getGenre();
-    const res = genre.resourceMap[this.state.resourceKey];
+    const res = genre.resourceMap[this.draft.resourceKey];
     await rollChallenge({
       actor: this.actor,
-      label: this.state.label ?? res?.label ?? this.state.resourceKey,
-      resourceKey: this.state.resourceKey,
-      baseStep: this.actor.resourceStep(this.state.resourceKey),
+      label: this.draft.label ?? res?.label ?? this.draft.resourceKey,
+      resourceKey: this.draft.resourceKey,
+      baseStep: this.actor.resourceStep(this.draft.resourceKey),
       modifiers: this._modifiers(),
-      consequence: this.state.consequence,
+      consequence: this.draft.consequence,
       targetUuid: this.target?.uuid ?? "",
-      kind: this.state.kind
+      kind: this.draft.kind
     });
   }
 }
