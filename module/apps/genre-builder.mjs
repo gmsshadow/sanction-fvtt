@@ -21,7 +21,8 @@ const BLANKS = {
   elements: rows => ({
     key: `element${rows.length + 1}`, label: "", type: "pool", scope: "character", description: "", start: 0, min: 0, max: 0,
     refresh: "none", step: 0, target: 3, targetCounter: "", recastFalter: false, abilityGate: "", usesPerSession: 1, formula: "",
-    thresholds: [], outcomes: [], pairs: [], pairTarget: 4, pairReset: 3
+    thresholds: [], outcomes: [], pairs: [], pairTarget: 4, pairReset: 3,
+    exhaustCounter: "", exhaustCheck: "", exhaustNote: ""
   }),
   thresholds: () => ({ value: 0, effect: "" }),
   outcomes: rows => { const n = (rows.at(-1)?.max ?? 0) + 1; return { min: n, max: n, name: "", description: "" }; },

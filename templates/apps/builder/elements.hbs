@@ -48,6 +48,13 @@
     <label>{{localize "SANCTION.Builder.TargetCounter"}} <select name="elements.{{i}}.targetCounter">{{sanctionOptions @root.counterOptions el.targetCounter}}</select></label>
   </div>
   <p class="hint">{{localize "SANCTION.Builder.TrackDieHint"}}</p>
+  <div class="form-row four">
+    <label>{{localize "SANCTION.Builder.FalterFormula"}} <input type="text" name="elements.{{i}}.formula" value="{{el.formula}}" placeholder="1@die"></label>
+    <label>{{localize "SANCTION.Builder.ExhaustCounter"}} <select name="elements.{{i}}.exhaustCounter">{{sanctionOptions @root.counterOptions el.exhaustCounter}}</select></label>
+    <label>{{localize "SANCTION.Builder.ExhaustCheck"}} <input type="text" name="elements.{{i}}.exhaustCheck" value="{{el.exhaustCheck}}" placeholder="1d6"></label>
+    <label>{{localize "SANCTION.Builder.ExhaustNote"}} <input type="text" name="elements.{{i}}.exhaustNote" value="{{el.exhaustNote}}"></label>
+  </div>
+  <p class="hint">{{localize "SANCTION.Builder.TrackDieExtraHint"}}</p>
   {{/if}}
 
   {{#if (eq el.type "powerList")}}

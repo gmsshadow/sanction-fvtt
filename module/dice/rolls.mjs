@@ -6,7 +6,7 @@
 import { SANCTION, SYSTEM_ID, TEMPLATES } from "../config.mjs";
 import {
   stepFormula, stepLabel, resolveSteps, isFalter, takeAChanceSucceeds, stepAfterUsage,
-  pairedTestOutcome, findRow
+  pairedTestOutcome, findRow, dieFormula, exhaustOutcome
 } from "../helpers/steps.mjs";
 import { getGenre } from "../helpers/genre.mjs";
 
@@ -29,16 +29,17 @@ export class SanctionRoll extends Roll {
 /**
  * Post a Sanction chat card.
  * @param {object} card     Template data: title, subtitle, die, total, outcome, sources, consequence, lines, buttons
- * @param {object} options  { actor, roll, flags, whisper }
+ * @param {object} options  { actor, roll, rolls, flags, whisper }
  */
-export async function postCard(card, { actor = null, roll = null, flags = {}, whisper = null, speaker = null } = {}) {
+export async function postCard(card, { actor = null, roll = null, rolls = null, flags = {}, whisper = null, speaker = null } = {}) {
   const content = await renderTemplate(`${TEMPLATES}/chat/card.hbs`, { ...card, suits: SANCTION.suits });
   const data = {
     content,
     speaker: speaker ?? ChatMessage.getSpeaker({ actor }),
     flags: { [SYSTEM_ID]: flags }
   };
-  if (roll) data.rolls = [roll];
+  if (rolls?.length) data.rolls = rolls;
+  else if (roll) data.rolls = [roll];
   if (whisper) data.whisper = whisper;
   try {
     ChatMessage.applyMode(data);
@@ -243,12 +244,44 @@ export async function rollTrackDie({ actor, element, step, target = 3, path }) {
   // Against a counter (e.g. Ego vs highest Reputation) the counter is the threshold; otherwise the Falter principle applies.
   const falter = element.targetCounter ? roll.total < target : roll.total < Math.max(3, target);
   const next = falter ? Math.max(-1, step - 1) : step;
-  if (path) await actor.update({ [path]: next });
-  const outcomeRow = falter ? findRow(element.outcomes, roll.total) : null;
+  const updates = path ? { [path]: next } : {};
   const lines = [];
+  const rolls = [roll];
   if (element.targetCounter || target > 3) lines.push(game.i18n.format("SANCTION.Element.TargetLine", { target }));
   if (falter) lines.push(next < 0 ? game.i18n.format("SANCTION.Element.FellBelow", { name: element.label }) : game.i18n.format("SANCTION.Element.SteppedDown", { die: stepLabel(next) }));
+
+  // The outcome table: looked up by the track roll, or by its own roll on a Falter ("1@die" uses the die before it Stepped Down).
+  let outcomeRow = null;
+  if (falter && element.outcomes?.length) {
+    const formula = dieFormula(element.formula, step);
+    if (formula) {
+      const extra = await new Roll(formula).evaluate();
+      rolls.push(extra);
+      outcomeRow = findRow(element.outcomes, extra.total);
+      lines.push(game.i18n.format("SANCTION.Element.OutcomeRoll", { formula, total: extra.total }));
+    } else outcomeRow = findRow(element.outcomes, roll.total);
+  }
   if (outcomeRow) lines.push(`<strong>${outcomeRow.name}</strong> ${outcomeRow.description}`);
+
+  // Falling below D4 can count against a counter of past exhaustions (Shades' lapses in Decorum).
+  if (falter && next < 0 && element.exhaustCounter && actor) {
+    const counter = getGenre().elements.find(e => e.key === element.exhaustCounter);
+    const previous = Number(actor.system.elements?.[element.exhaustCounter]?.value ?? counter?.start ?? 0);
+    let check = null;
+    if (previous > 0 && element.exhaustCheck) {
+      check = await new Roll(element.exhaustCheck).evaluate();
+      rolls.push(check);
+    }
+    const out = exhaustOutcome(previous, check?.total ?? null);
+    updates[`system.elements.${element.exhaustCounter}.value`] = out.count;
+    lines.push(game.i18n.format("SANCTION.Element.ExhaustCount", { name: counter?.label ?? element.exhaustCounter, n: out.count }));
+    if (check) {
+      lines.push(game.i18n.format("SANCTION.Element.ExhaustCheck", { formula: element.exhaustCheck, total: check.total, n: out.count }));
+      if (out.worst) lines.push(`<strong>${element.exhaustNote || game.i18n.localize("SANCTION.Element.ExhaustWorst")}</strong>`);
+      else lines.push(game.i18n.localize("SANCTION.Element.ExhaustSpared"));
+    }
+  }
+  if (actor && Object.keys(updates).length) await actor.update(updates);
   return postCard({
     title: element.label,
     subtitle: actor?.name,
@@ -257,7 +290,7 @@ export async function rollTrackDie({ actor, element, step, target = 3, path }) {
     outcome: falter ? "falter" : "success",
     outcomeLabel: outcomeLabel(falter),
     lines
-  }, { actor, roll, flags: { type: "track", element: element.key } });
+  }, { actor, rolls, flags: { type: "track", element: element.key } });
 }
 
 /** Paired dice test, e.g. Virtue against Sin. */

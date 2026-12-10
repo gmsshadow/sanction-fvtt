@@ -106,7 +106,7 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
       for (const name of entry.abilities) {
         if (seen.has(name)) continue;
         seen.add(name);
-        out.push({ name, source: entry.name, table: table.label, checked: this.draft.abilities.has(name) });
+        out.push({ name, source: entry.name, table: table.label, checked: this.draft.abilities.has(name), restricted: getGenre().isRestricted(name) });
       }
     }
     return out;
@@ -157,6 +157,7 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
       abilities: this.offeredAbilities(),
       abilityPicks: picks,
       abilitiesChosen: this.draft.abilities.size,
+      restricted: genre.lifepath.restricted.max && genre.lifepath.restricted.abilities.length ? genre.lifepath.restricted : null,
       gearTable: this.gearTableFor(),
       gear: this.draft.gear,
       entryGear: this.pickedEntries().map(p => p.entry?.gear).filter(Boolean),
@@ -261,10 +262,15 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
 
   static #onToggleAbility(event, target) {
     const name = target.dataset.name;
-    const max = getGenre().creation.abilityPicks;
+    const genre = getGenre();
+    const max = genre.creation.abilityPicks;
+    const r = genre.lifepath.restricted;
     if (this.draft.abilities.has(name)) this.draft.abilities.delete(name);
-    else if (this.draft.abilities.size < max) this.draft.abilities.add(name);
-    else ui.notifications.warn(game.i18n.format("SANCTION.Creator.TooMany", { n: max }));
+    else if (this.draft.abilities.size >= max) ui.notifications.warn(game.i18n.format("SANCTION.Creator.TooMany", { n: max }));
+    else if (genre.isRestricted(name) && genre.restrictedCount(this.draft.abilities) >= r.max) {
+      ui.notifications.warn(game.i18n.format("SANCTION.Creator.RestrictedLimit", { n: r.max, label: r.label || game.i18n.localize("SANCTION.Builder.Restricted") }));
+    }
+    else this.draft.abilities.add(name);
     this.render();
   }
 

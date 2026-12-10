@@ -133,3 +133,27 @@ export function findRow(rows, total) {
 export function hitCost(currentHits, multiplier = 1) {
   return Math.max(0, Math.trunc(Number(currentHits) || 0)) * (Number(multiplier) || 1);
 }
+
+/**
+ * A formula that may name the die a track die was before it Stepped Down: "1@die" with a D10 becomes "1d10".
+ * Returns null for a blank formula or a die below D4.
+ */
+export function dieFormula(formula, step) {
+  const text = String(formula ?? "").trim();
+  if (!text) return null;
+  if (!text.includes("@die")) return text;
+  const faces = stepFaces(step);
+  return faces ? text.replaceAll("@die", `d${faces}`) : null;
+}
+
+/**
+ * Exhausting a track die (it falls below D4) with a counter of past exhaustions, e.g. Shades' lapses in Decorum.
+ * The first time there is no check. After that, roll the check: under the number of exhaustions to date
+ * (this one included) means the worst happens.
+ * @returns {{ count:number, needsCheck:boolean, worst:(boolean|null) }}
+ */
+export function exhaustOutcome(previous, checkTotal = null) {
+  const count = previous + 1;
+  const needsCheck = previous > 0;
+  return { count, needsCheck, worst: needsCheck && checkTotal !== null ? checkTotal < count : null };
+}

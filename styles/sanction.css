@@ -319,6 +319,8 @@
 .sanction .chip .chip-ctl { opacity: 0.6; font-size: 0.7rem; }
 .sanction .ability-chips.large .chip { background: #fff; border-color: var(--sanction-line); color: var(--sanction-ink); font-size: 0.95rem; padding: 0.35rem 0.9rem; }
 .sanction .ability-chips.large .chip.selected { background: var(--sanction-accent); border-color: var(--sanction-accent-deep); color: var(--sanction-primary-dark); }
+.sanction .ability-chips.large .chip.restricted { border-style: dashed; border-color: var(--sanction-primary); }
+.sanction .restricted-hint { color: var(--sanction-primary); }
 
 /* Item lists */
 .sanction .item-list { list-style: none; margin: 0; padding: 0; }

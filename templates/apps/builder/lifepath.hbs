@@ -50,3 +50,12 @@
 {{/each}}
 <button type="button" class="pill" data-action="add" data-path="lifepath.tables"><i class="fa-solid fa-plus"></i> {{localize "SANCTION.Builder.AddTable"}}</button>
 <p class="hint">{{localize "SANCTION.Builder.LifepathHint"}}</p>
+<div class="b-card restricted-abilities">
+  <h4>{{localize "SANCTION.Builder.Restricted"}}</h4>
+  <p class="hint">{{localize "SANCTION.Builder.RestrictedHint"}}</p>
+  <div class="form-row two">
+    <label>{{localize "SANCTION.Builder.Label"}} <input type="text" name="lifepath.restricted.label" value="{{d.lifepath.restricted.label}}" placeholder="{{localize 'SANCTION.Builder.RestrictedPlaceholder'}}"></label>
+    <label>{{localize "SANCTION.Builder.RestrictedMax"}} <input type="number" name="lifepath.restricted.max" value="{{d.lifepath.restricted.max}}" min="0"></label>
+  </div>
+  <textarea name="lifepath.restricted.abilities" data-dtype="List" rows="2" placeholder="{{localize 'SANCTION.Builder.CommaList'}}">{{sanctionJoin d.lifepath.restricted.abilities ", "}}</textarea>
+</div>
