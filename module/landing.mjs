@@ -14,6 +14,7 @@ export async function onReady() {
   const firstGM = game.users.find(u => u.isGM && u.active);
   if (firstGM && firstGM !== game.user) return;
   if (!game.settings.get(SYSTEM_ID, "landingCreated")) {
+    await afterCoreWelcomeScene();
     await createLandingScene();
     await game.settings.set(SYSTEM_ID, "landingCreated", true);
   }
@@ -47,8 +48,31 @@ export async function createLandingScene({ activate = true } = {}) {
   } else {
     scene = await Scene.create(data);
   }
-  if (activate && scene && !scene.active) await scene.activate();
+  if (activate && scene && !scene.active) {
+    // Scene#view refuses to switch while the canvas is still loading (as it can be during the ready hook).
+    await canvasIdle();
+    await scene.activate();
+  }
   return scene;
+}
+
+/**
+ * On a brand-new world, core's welcome tour creates and activates its own default Scene during ready.
+ * Wait for that to happen so the landing Scene is activated after it rather than being replaced by it.
+ */
+async function afterCoreWelcomeScene() {
+  const tour = game.tours?.get("core.welcome");
+  if (tour?.status !== foundry.nue.Tour.STATUS.UNSTARTED) return;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const start = Date.now();
+  while (!game.scenes.get("NUEDEFAULTSCENE0") && (Date.now() - start < 10000)) await sleep(200);
+  await sleep(2500); // let the tour finish panning to its Scene
+}
+
+/** Resolve once the canvas has finished loading its current Scene (or after 15 seconds). */
+async function canvasIdle(timeout = 15000) {
+  const start = Date.now();
+  while (canvas?.loading && (Date.now() - start < timeout)) await new Promise(r => setTimeout(r, 100));
 }
 
 export async function showWelcome() {

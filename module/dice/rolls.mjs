@@ -41,7 +41,7 @@ export async function postCard(card, { actor = null, roll = null, flags = {}, wh
   if (roll) data.rolls = [roll];
   if (whisper) data.whisper = whisper;
   try {
-    ChatMessage.applyRollMode(data, game.settings.get("core", "rollMode"));
+    ChatMessage.applyMode(data);
   } catch (err) {
     // Roll modes moved or renamed: post publicly rather than fail.
   }

@@ -18,7 +18,7 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
     this.actor = actor;
     const genre = getGenre();
     this.step = 0;
-    this.state = {
+    this.draft = {
       picks: Object.fromEntries(genre.lifepath.tables.map(t => [t.key, ""])),
       rolled: {},
       points: Object.fromEntries(genre.resources.map(r => [r.key, 0])),
@@ -64,7 +64,7 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
 
   pickedEntries() {
     const genre = getGenre();
-    return genre.lifepath.tables.map(t => ({ table: t, entry: t.entries.find(e => e.id === this.state.picks[t.key]) ?? null }));
+    return genre.lifepath.tables.map(t => ({ table: t, entry: t.entries.find(e => e.id === this.draft.picks[t.key]) ?? null }));
   }
 
   /** Resource steps as they stand from the method, Lifepath and assigned points. */
@@ -86,7 +86,7 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
           step += Number(p.entry.resources?.[r.key] ?? 0);
         }
       }
-      if (c.method !== "lifepath") step += this.state.points[r.key] ?? 0;
+      if (c.method !== "lifepath") step += this.draft.points[r.key] ?? 0;
       out[r.key] = clampStep(step);
     }
     return out;
@@ -95,7 +95,7 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
   pointsLeft() {
     const c = getGenre().creation;
     if (c.method === "lifepath") return 0;
-    return c.points - Object.values(this.state.points).reduce((a, b) => a + b, 0);
+    return c.points - Object.values(this.draft.points).reduce((a, b) => a + b, 0);
   }
 
   offeredAbilities() {
@@ -106,7 +106,7 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
       for (const name of entry.abilities) {
         if (seen.has(name)) continue;
         seen.add(name);
-        out.push({ name, source: entry.name, table: table.label, checked: this.state.abilities.has(name) });
+        out.push({ name, source: entry.name, table: table.label, checked: this.draft.abilities.has(name) });
       }
     }
     return out;
@@ -137,32 +137,32 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
       isLast: this.step === CREATOR_STEPS.length - 1,
       allowRandom: genre.creation.allowRandom,
       tables: genre.lifepath.tables.map(t => {
-        const picked = t.entries.find(e => e.id === this.state.picks[t.key]);
+        const picked = t.entries.find(e => e.id === this.draft.picks[t.key]);
         return {
           ...t,
-          rolled: this.state.rolled[t.key],
+          rolled: this.draft.rolled[t.key],
           picked,
-          entries: t.entries.map(e => ({ ...e, selected: e.id === this.state.picks[t.key], range: e.min === e.max ? `${e.min}` : `${e.min}–${e.max}` }))
+          entries: t.entries.map(e => ({ ...e, selected: e.id === this.draft.picks[t.key], range: e.min === e.max ? `${e.min}` : `${e.min}–${e.max}` }))
         };
       }),
       method: genre.creation.method,
       methodHint: game.i18n.localize(`SANCTION.Creation.MethodHint.${genre.creation.method}`),
       resources: genre.resources.map(r => ({
-        ...r, step: steps[r.key], die: stepLabel(steps[r.key]), points: this.state.points[r.key] ?? 0,
+        ...r, step: steps[r.key], die: stepLabel(steps[r.key]), points: this.draft.points[r.key] ?? 0,
         canUp: genre.creation.method !== "lifepath" && this.pointsLeft() > 0 && steps[r.key] < genre.creation.maxStep,
-        canDown: (this.state.points[r.key] ?? 0) > 0
+        canDown: (this.draft.points[r.key] ?? 0) > 0
       })),
       pointsLeft: this.pointsLeft(),
       usesPoints: genre.creation.method !== "lifepath" && genre.creation.points > 0,
       abilities: this.offeredAbilities(),
       abilityPicks: picks,
-      abilitiesChosen: this.state.abilities.size,
+      abilitiesChosen: this.draft.abilities.size,
       gearTable: this.gearTableFor(),
-      gear: this.state.gear,
+      gear: this.draft.gear,
       entryGear: this.pickedEntries().map(p => p.entry?.gear).filter(Boolean),
       commonGear: genre.gear.common,
       hits: this.hits(),
-      state: this.state,
+      state: this.draft,
       problems: this.#problems()
     };
   }
@@ -174,7 +174,7 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
     if (this.pointsLeft() > 0) p.push(game.i18n.format("SANCTION.Creator.PointsLeft", { n: this.pointsLeft() }));
     const offered = this.offeredAbilities().length;
     const need = Math.min(genre.creation.abilityPicks, offered);
-    if (this.state.abilities.size !== need) p.push(game.i18n.format("SANCTION.Creator.PickAbilities", { n: need, term: genre.identity.terms.abilities }));
+    if (this.draft.abilities.size !== need) p.push(game.i18n.format("SANCTION.Creator.PickAbilities", { n: need, term: genre.identity.terms.abilities }));
     return p;
   }
 
@@ -182,7 +182,7 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
     await super._onRender?.(context, options);
     for (const input of this.element.querySelectorAll("[data-field]")) {
       input.addEventListener("change", ev => {
-        this.state[ev.currentTarget.dataset.field] = ev.currentTarget.value;
+        this.draft[ev.currentTarget.dataset.field] = ev.currentTarget.value;
       });
     }
   }
@@ -197,21 +197,21 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
 
   static #onPick(event, target) {
     const table = target.dataset.table;
-    this.state.picks[table] = target.dataset.entry;
-    delete this.state.rolled[table];
+    this.draft.picks[table] = target.dataset.entry;
+    delete this.draft.rolled[table];
     this.#pruneAbilities();
     this.render();
   }
 
   #pruneAbilities() {
     const offered = new Set(this.offeredAbilities().map(a => a.name));
-    for (const a of [...this.state.abilities]) if (!offered.has(a)) this.state.abilities.delete(a);
+    for (const a of [...this.draft.abilities]) if (!offered.has(a)) this.draft.abilities.delete(a);
     // Points can't exceed the cap if the Lifepath raised a die.
     const genre = getGenre();
     const steps = this.resourceSteps();
     for (const r of genre.resources) {
-      while (this.state.points[r.key] > 0 && steps[r.key] > genre.creation.maxStep) {
-        this.state.points[r.key] -= 1;
+      while (this.draft.points[r.key] > 0 && steps[r.key] > genre.creation.maxStep) {
+        this.draft.points[r.key] -= 1;
         steps[r.key] -= 1;
       }
     }
@@ -221,8 +221,8 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
     const roll = await new SanctionRoll(table.formula || `1d${table.entries.length}`).evaluate();
     const entry = findRow(table.entries, roll.total);
     if (entry) {
-      this.state.picks[table.key] = entry.id;
-      this.state.rolled[table.key] = roll.total;
+      this.draft.picks[table.key] = entry.id;
+      this.draft.rolled[table.key] = roll.total;
     }
     return { roll, entry };
   }
@@ -254,16 +254,16 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
     const genre = getGenre();
     const steps = this.resourceSteps();
     if (delta > 0 && (this.pointsLeft() <= 0 || steps[key] >= genre.creation.maxStep)) return;
-    if (delta < 0 && (this.state.points[key] ?? 0) <= 0) return;
-    this.state.points[key] = (this.state.points[key] ?? 0) + delta;
+    if (delta < 0 && (this.draft.points[key] ?? 0) <= 0) return;
+    this.draft.points[key] = (this.draft.points[key] ?? 0) + delta;
     this.render();
   }
 
   static #onToggleAbility(event, target) {
     const name = target.dataset.name;
     const max = getGenre().creation.abilityPicks;
-    if (this.state.abilities.has(name)) this.state.abilities.delete(name);
-    else if (this.state.abilities.size < max) this.state.abilities.add(name);
+    if (this.draft.abilities.has(name)) this.draft.abilities.delete(name);
+    else if (this.draft.abilities.size < max) this.draft.abilities.add(name);
     else ui.notifications.warn(game.i18n.format("SANCTION.Creator.TooMany", { n: max }));
     this.render();
   }
@@ -284,7 +284,7 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
       const prefix = name.slice(0, variants[0].index).replace(/[:\s]+$/, "");
       name = `${prefix}${prefix ? ": " : ""}${v[3].trim().replace(/[,;]$/, "")}`;
     }
-    this.state.gear.push({ name, supply: row.supply, quantity: row.quantity });
+    this.draft.gear.push({ name, supply: row.supply, quantity: row.quantity });
     await postCard({
       title: `${this.actor.name}: ${table.label || this.actor.name}`, die: (table.formula || "1d6").toUpperCase(), total: roll.total, outcome: "info",
       outcomeLabel: name, note: subRoll ? `1d3 = ${subRoll.total}` : ""
@@ -293,7 +293,7 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
   }
 
   static #onRemoveGear(event, target) {
-    this.state.gear.splice(Number(target.dataset.index), 1);
+    this.draft.gear.splice(Number(target.dataset.index), 1);
     this.render();
   }
 
@@ -323,12 +323,12 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
     if (old.length) await actor.deleteEmbeddedDocuments("Item", old);
 
     await actor.update({
-      name: this.state.name || actor.name,
+      name: this.draft.name || actor.name,
       "system.resources": Object.fromEntries(genre.resources.map(r => [r.key, { step: steps[r.key], max: steps[r.key] }])),
       "system.hits": { value: hits, max: hits },
       "system.lifepath": picked.filter(p => p.entry).map(p => ({ table: p.table.key, entry: p.entry.id, name: p.entry.name, notes: "" })),
-      "system.details.pronouns": this.state.pronouns ?? "",
-      "system.details.player": this.state.player ?? "",
+      "system.details.pronouns": this.draft.pronouns ?? "",
+      "system.details.player": this.draft.player ?? "",
       "system.elements": initialElementState(genre.elementsFor("character")),
       "system.fortune.value": genre.fortune.mode === "tally" ? genre.fortune.tally : actor.system.fortune.value,
       "system.created": true
@@ -336,7 +336,7 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
 
     const flags = { [SYSTEM_ID]: { fromCreator: true } };
     const items = [];
-    for (const name of this.state.abilities) {
+    for (const name of this.draft.abilities) {
       const source = this.offeredAbilities().find(a => a.name === name)?.source ?? "";
       const fromWorld = game.items.find(i => i.type === "ability" && i.name === name);
       const data = fromWorld ? fromWorld.toObject() : { name, type: "ability", system: { source, resource: genre.lifepath.abilityResources?.[name] ?? "" } };
@@ -345,7 +345,7 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
       items.push(data);
     }
     const gearNames = [
-      ...this.state.gear,
+      ...this.draft.gear,
       ...picked.flatMap(p => splitList(p.entry?.gear).map(name => ({ name, supply: -1, quantity: 1 }))),
       ...splitList(genre.gear.common).map(name => ({ name, supply: -1, quantity: 1 }))
     ];
