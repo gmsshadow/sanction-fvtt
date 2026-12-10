@@ -346,7 +346,7 @@
 .sanction .xp-row { display: flex; align-items: baseline; gap: 0.4rem; }
 .sanction .xp-spends { list-style: none; padding: 0; margin: 0.5rem 0 0; display: flex; flex-direction: column; gap: 0.4rem; }
 .sanction .xp-spends .offered { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
-.sanction prose-mirror { min-height: 6rem; display: block; }
+.sanction prose-mirror { min-height: 6rem; display: flex; flex-direction: column; }
 
 /* --------------------------------------------------------------------------
    NPC
@@ -471,6 +471,7 @@
 .sanction .b-card { background: #fff; border: 1px solid var(--sanction-line); border-radius: var(--sanction-radius); padding: 0.7rem 0.9rem; margin-bottom: 0.8rem; }
 .sanction .b-card h5 { font-family: var(--sanction-heading); text-transform: uppercase; letter-spacing: 0.08em; color: var(--sanction-muted); margin: 0.6rem 0 0.3rem; font-size: 0.8rem; border: none; }
 .sanction .b-card textarea { width: 100%; resize: vertical; }
+.sanction .b-card prose-mirror.pitch-editor { height: 12rem; min-height: 0; background: #fff; border: 1px solid var(--sanction-line); border-radius: 4px; color: var(--sanction-ink); }
 .sanction table.b-table { width: 100%; border-collapse: collapse; margin: 0.3rem 0; }
 .sanction table.b-table th { font-family: var(--sanction-heading); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.7rem; color: var(--sanction-muted); text-align: left; padding: 0.2rem; }
 .sanction table.b-table td { padding: 0.2rem; vertical-align: top; }

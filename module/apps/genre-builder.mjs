@@ -201,6 +201,26 @@ export class GenreBuilder extends HandlebarsApplicationMixin(ApplicationV2) {
     if (el.dataset.rerender !== undefined) this.render({ parts: ["step"] });
   }
 
+  /**
+   * Rich-text editors only fire "change" when their own Save is used, so copy any unsaved
+   * editor text into the working copy before the step is re-rendered, saved or closed.
+   */
+  #flushEditors() {
+    for (const el of this.element?.querySelectorAll("prose-mirror[name]") ?? []) {
+      const value = el.value;
+      if (value === el._value) continue;
+      el._setValue(value);
+      foundry.utils.setProperty(this.data, el.name, value);
+      this.#markDirty();
+    }
+  }
+
+  /** @override */
+  async _preRender(context, options) {
+    this.#flushEditors();
+    return super._preRender(context, options);
+  }
+
   #markDirty() {
     if (this.dirty) return;
     this.dirty = true;
@@ -284,6 +304,7 @@ export class GenreBuilder extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /** Strip helper flags and write the working copy back to the Item. */
   async save() {
+    this.#flushEditors();
     const clean = foundry.utils.deepClone(this.data);
     for (const r of clean.resources) delete r._autoKey;
     for (const e of clean.elements) delete e._autoKey;
@@ -291,6 +312,7 @@ export class GenreBuilder extends HandlebarsApplicationMixin(ApplicationV2) {
     await this.item.update({ system: clean }, { diff: false, recursive: false });
     this.data = this.item.system.toObject();
     this.dirty = false;
+    this.element?.classList.remove("dirty");
     refreshGenre();
     ui.notifications.info(game.i18n.format("SANCTION.Builder.Saved", { name: this.item.name }));
   }
@@ -335,6 +357,7 @@ export class GenreBuilder extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   async close(options = {}) {
+    this.#flushEditors();
     if (this.dirty && !options.force) {
       const choice = await DialogV2.wait({
         window: { title: game.i18n.localize("SANCTION.Builder.Unsaved") },
