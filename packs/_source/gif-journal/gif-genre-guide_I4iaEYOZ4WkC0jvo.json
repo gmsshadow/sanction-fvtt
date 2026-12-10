@@ -1,0 +1,87 @@
+{
+  "_id": "I4iaEYOZ4WkC0jvo",
+  "name": ".GIF: Genre Guide",
+  "pages": [
+    {
+      "_id": "Rt9wPRi4oAnNjjgj",
+      "name": "With Guile, Incantation & Faith",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Low fantasy in the Shattered Dominion. The Warriors of the Grand Guild rage through dungeons in a blood-fuelled frenzy; you are the Lesser Orders who follow in their wake: rogues, scholars, chaplains and hired help. Find the clues, disarm the traps, uncover what the hero missed, and grab the treasure before the Warrior loses interest.</p>\n<h2>Who are you?</h2><p>The stereotypical party of old-school adventurers, which in the Shattered Dominion makes you a second-rate hanger-on to a Weirding Warrior. You are the clean-up crew.</p>\n<h2>Getting started</h2><ol><li>Make this genre active (the welcome dialog's <em>Use .GIF example</em> does it).</li><li>Create characters: the creation wizard rolls or picks Specialty, Diversion and Influence, sets Resources from the Specialty, and rolls possessions.</li><li>Create a Party (the Entourage). It tracks the Fortune Pool and the Warrior's Ego.</li></ol>\n<h2>Adventures</h2><p>The dungeon has been, broadly, cleared. Pick a published dungeon, imagine the Warrior bulldozing through it, and ask what remains: puzzles, traps, alarms, hidden treasure, aggrieved revenants, and the odd survivor.</p>"
+      },
+      "sort": 100000,
+      "_key": "!journal.pages!I4iaEYOZ4WkC0jvo.Rt9wPRi4oAnNjjgj"
+    },
+    {
+      "_id": "M5fxgow0N3NXZh09",
+      "name": "Lifepath",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<h2>♣ Specialty <small>1d4</small></h2><p>Your current focus and purpose within the team. It sets your Resources.</p><table><thead><tr><th>1d4</th><th>Entry</th><th>Description</th><th>Abilities</th></tr></thead><tbody><tr><td>1</td><td><strong>Rogue</strong><br><em>PHY D8, MEN D6, WIL D4</em></td><td>Sneaking. Hiding. Stealing. You have an aptitude for crime. Simple as that.</td><td>Concealment, Devices, Sleight-of-Hand</td></tr><tr><td>2</td><td><strong>Chaplain</strong><br><em>PHY D6, MEN D4, WIL D8</em></td><td>Ministering to the living, the dead, and those who fall somewhere between.</td><td>Medium, Theology, Ward</td></tr><tr><td>3</td><td><strong>Scholar</strong><br><em>PHY D4, MEN D8, WIL D6</em></td><td>Leveraging learning lawfully.</td><td>Blather, Cantrips, Languages</td></tr><tr><td>4</td><td><strong>Hireling</strong><br><em>PHY D6, MEN D6, WIL D6</em></td><td>They need you more than you need them.</td><td>Cookery, Mend, Scavenging</td></tr></tbody></table><h2>♥ Diversion <small>1d4</small></h2><p>Why you have taken this unusual path.</p><table><thead><tr><th>1d4</th><th>Entry</th><th>Description</th><th>Abilities</th></tr></thead><tbody><tr><td>1</td><td><strong>In Debt</strong></td><td>You got in over your head, buoyed up by reputation and notoriety. Now you work just to keep up with the interest.</td><td>Appraise, Carousing, Deception</td></tr><tr><td>2</td><td><strong>Petty Crime</strong></td><td>Your fame got you in with the wrong crowd, people who led you astray and then hung you out to dry.</td><td>Burglary, Parkour, Streetwise</td></tr><tr><td>3</td><td><strong>Unrequited Love</strong></td><td>Your heart overruled your head, putting you in a difficult place. Now you seek escape as eagerly as you sought love.</td><td>Athletics, Infiltrate, Search (Tracking)</td></tr><tr><td>4</td><td><strong>Job Seeking</strong></td><td>You desperately needed the work.</td><td>Acting, Begging, Labouring</td></tr></tbody></table><h2>♦ Influence <small>1d4</small></h2><p>The long-term goal you have started to advance toward.</p><table><thead><tr><th>1d4</th><th>Entry</th><th>Description</th><th>Abilities</th></tr></thead><tbody><tr><td>1</td><td><strong>Bard</strong></td><td>Telling tales of your successful ventures.</td><td>Acrobatics, Perform (type)</td></tr><tr><td>2</td><td><strong>Shop Keeper</strong></td><td>Selling high quality branded wares from one successful adventurer to the many.</td><td>Alchemy, Bluff</td></tr><tr><td>3</td><td><strong>Artisan</strong></td><td>Crafting adventuring gear for the many demands of the questing generation.</td><td>Construction, Craft (type)</td></tr><tr><td>4</td><td><strong>Sage</strong></td><td>Wisdom from the source to those with the coin to afford it.</td><td>Folklore, Gossip</td></tr></tbody></table><p>Pick three of the eight Abilities your Lifepath offers, from any mix of tables. Experience can add the others later.</p>"
+      },
+      "sort": 200000,
+      "_key": "!journal.pages!I4iaEYOZ4WkC0jvo.M5fxgow0N3NXZh09"
+    },
+    {
+      "_id": "YskBXdB14Ce2ukr9",
+      "name": "Possessions",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Roll 1d6 on your Specialty's table (and 1d3 where options are listed), then take the common kit.</p><h3>♠ Rogue possessions</h3><ol><li>Magnifier, small, brass-rimmed</li><li>Stick, hooked</li><li>Flash bomb [SD D6]</li><li>Old keys, ring of</li><li>Iron spikes (3) and hammer, small</li><li>Pocket: [1] concealed, [2] spring-loaded, [3] deep</li></ol><h3>♦ Scholar possessions</h3><ol><li>Robes, heavy leather</li><li>Skull, engraved</li><li>Mirror, obsidian</li><li>Book: [1] History, [2] Journal, [3] Languages</li><li>Wax, hardened, cube</li><li>Wand of Cleanliness [SD D6]</li></ol><h3>♣ Chaplain possessions</h3><ol><li>Censer, ceramic, and incense</li><li>Sacred bone: [1] Knuckle, [2] Toe, [3] Shin</li><li>Pouch: [1] Wolfsbane, [2] Garlic bulbs, [3] Salt</li><li>Flask: [1] Oil, [2] Wine, [3] Holy Water</li><li>Holy Symbol</li><li>Instrument: [1] whistle, [2] bell, [3] lyre</li></ol><h3>♥ Hireling possessions</h3><ol><li>Marbles, bag: [1] glass, [2] steel, [3] clay [SD D8]</li><li>Skillet, cast iron</li><li>Mugs, pewter (d4)</li><li>Cask, small: [1] Dried fruit, [2] Salted meat, [3] Hard tack [SD D6]</li><li>Rope, coil, silk (4d6 feet)</li><li>Lantern: [1-2] Standard, [3] Bullseye</li></ol><p><strong>Plus:</strong> Ordinary 1-handed weapon, Lamp, Flint &amp; steel, Food for one day, Sturdy clothes, Boots, Bed roll, Backpack.</p>"
+      },
+      "sort": 300000,
+      "_key": "!journal.pages!I4iaEYOZ4WkC0jvo.YskBXdB14Ce2ukr9"
+    },
+    {
+      "_id": "8zDGtPUKNmbwF5p6",
+      "name": "Cantrips",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>A minor effect on a target in line of sight, lasting a Moment over a small area. Used as an Action with a moment of concentration. Describe the outcome like a Goal; the GM rules on the effect. Think small, but meaningful.</p><p>Roll 1d20 (or 1d6 for the column and 1d10 for the row) when a character takes the Cantrips Ability; a new Cantrip can be learned with experience.</p><table><thead><tr><th>1d10</th><th>1-3</th><th>4-6</th></tr></thead><tbody><tr><td>1</td><td>Corrode</td><td>Mend</td></tr><tr><td>2</td><td>Chill</td><td>Warm</td></tr><tr><td>3</td><td>Glow</td><td>Shadow</td></tr><tr><td>4</td><td>Whisper</td><td>Wail</td></tr><tr><td>5</td><td>Extinguish</td><td>Ignite</td></tr><tr><td>6</td><td>Drag</td><td>Drop</td></tr><tr><td>7</td><td>Distract</td><td>Focus</td></tr><tr><td>8</td><td>Open</td><td>Shut</td></tr><tr><td>9</td><td>Direct</td><td>Convoluted</td></tr><tr><td>10</td><td>Right</td><td>Wrong</td></tr></tbody></table><p>Corrode might not eat through a leather strap, but it weakens it enough that a Falter will snap it. Extinguish won't drown a bonfire, but it will snuff a candle.</p>"
+      },
+      "sort": 400000,
+      "_key": "!journal.pages!I4iaEYOZ4WkC0jvo.8zDGtPUKNmbwF5p6"
+    },
+    {
+      "_id": "eP0x9Wt8H33KI4GP",
+      "name": "Reputation, Derision and Ego",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Reputation:</strong> any player can recast a Falter as a success by raising their Reputation by 1. The chat card has a button for it. Reputation carries over between adventures.</p>\n<p><strong>Derision:</strong> whenever a character Falters, record a Derision Consequence (also a chat card button). It never costs Hits, but counts against Reputation in the same way, and clears at the end of each adventure.</p>\n<p><strong>Ego:</strong> the party's Warrior starts at D12. At the close of each adventure, roll it from the Party sheet against the highest Reputation among the characters. Roll lower and Ego Steps Down. If Ego falls below D4, the next adventure is the party's last.</p>"
+      },
+      "sort": 500000,
+      "_key": "!journal.pages!I4iaEYOZ4WkC0jvo.eP0x9Wt8H33KI4GP"
+    }
+  ],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!journal!I4iaEYOZ4WkC0jvo"
+}

@@ -1,0 +1,99 @@
+<section class="tab main {{tab.cssClass}}" data-group="primary" data-tab="main">
+  <div class="grid-2">
+    <div class="block resources-block">
+      <h3 class="block-title">{{localize "SANCTION.Resources"}}</h3>
+      <div class="resource-ring">
+        {{#each resources as |r|}}
+        <div class="resource {{#if r.reduced}}reduced{{/if}} {{#if r.dead}}dead{{/if}}" data-key="{{r.key}}">
+          <button type="button" class="die-circle" data-action="rollResource" data-key="{{r.key}}" data-tooltip="{{r.description}}">
+            <span class="die">{{r.die}}</span>
+          </button>
+          <span class="res-label">{{r.label}}</span>
+          {{#if r.reduced}}<span class="res-max" data-tooltip="SANCTION.ResourceMax">/ {{stepLabel r.max}}</span>{{/if}}
+          {{#if @root.editMode}}
+          <div class="steppers">
+            <button type="button" data-action="stepResource" data-key="{{r.key}}" data-delta="-1" data-tooltip="SANCTION.StepDown"><i class="fa-solid fa-caret-down"></i></button>
+            <button type="button" data-action="stepResource" data-key="{{r.key}}" data-delta="1" data-tooltip="SANCTION.StepUp"><i class="fa-solid fa-caret-up"></i></button>
+          </div>
+          {{/if}}
+        </div>
+        {{/each}}
+      </div>
+      <div class="row-buttons">
+        <button type="button" class="pill" data-action="takeAChance"><i class="fa-solid fa-coins"></i> {{localize "SANCTION.Roll.TakeAChance"}}</button>
+        {{#if editMode}}<button type="button" class="pill" data-action="restoreResources"><i class="fa-solid fa-hospital"></i> {{localize "SANCTION.Recover.Resources"}}</button>{{/if}}
+      </div>
+    </div>
+
+    <div class="block injuries-block">
+      <h3 class="block-title">{{localize "SANCTION.Injuries"}}</h3>
+      <div class="hits-row">
+        <span class="label">{{terms.hits}}</span>
+        <div class="hit-boxes">
+          {{#each hitBoxes as |b|}}
+          <button type="button" class="box {{#if b.filled}}filled{{/if}}" data-action="setHits" data-value="{{b.value}}">{{b.value}}</button>
+          {{/each}}
+        </div>
+        {{#if editMode}}
+        <span class="max">{{localize "SANCTION.Max"}} <input type="number" name="system.hits.max" value="{{system.hits.max}}" min="0" step="1"></span>
+        {{/if}}
+      </div>
+      <div class="consequences">
+        <div class="sub-title">
+          <span>{{terms.consequences}}</span>
+          {{#if editable}}<button type="button" class="icon" data-action="consequenceAdd" data-tooltip="SANCTION.Roll.ApplyConsequence"><i class="fa-solid fa-plus"></i></button>{{/if}}
+        </div>
+        {{#each consequences as |c|}}
+        <div class="consequence {{#unless c.lethal}}non-lethal{{/unless}} {{#if c.lingering}}lingering{{/if}}" data-item-id="{{c.id}}">
+          <a class="c-name" data-action="itemEdit">{{c.name}}</a>
+          <div class="pips">
+            {{#each c.pips as |p|}}<span class="pip {{#if p.filled}}filled{{/if}} {{#if p.hit}}hit{{/if}}" data-tooltip="{{#if p.hit}}SANCTION.Consequence.HitPip{{/if}}"></span>{{/each}}
+          </div>
+          {{#if @root.editable}}
+          <div class="controls">
+            <button type="button" data-action="consequenceStep" data-delta="-1"><i class="fa-solid fa-minus"></i></button>
+            <button type="button" data-action="consequenceStep" data-delta="1"><i class="fa-solid fa-plus"></i></button>
+            <button type="button" data-action="recover" data-kind="break" data-tooltip="SANCTION.Recover.break"><i class="fa-solid fa-bandage"></i></button>
+          </div>
+          {{/if}}
+        </div>
+        {{else}}
+        <p class="empty">{{localize "SANCTION.Consequence.None"}}</p>
+        {{/each}}
+      </div>
+      {{#if editable}}
+      <div class="row-buttons">
+        <button type="button" class="pill" data-action="recover" data-kind="sleep" data-tooltip="SANCTION.Recover.sleepHint"><i class="fa-solid fa-bed"></i> {{localize "SANCTION.Recover.sleep"}}</button>
+        <button type="button" class="pill" data-action="recover" data-kind="night" data-tooltip="SANCTION.Recover.nightHint"><i class="fa-solid fa-moon"></i> {{localize "SANCTION.Recover.night"}}</button>
+      </div>
+      {{/if}}
+    </div>
+  </div>
+
+  <div class="block lifepath-block">
+    <h3 class="block-title">{{terms.lifepath}} &amp; {{terms.abilities}}</h3>
+    <div class="lifepath-grid">
+      {{#each lifepath as |p|}}
+      <div class="lp-entry">
+        <div class="lp-table">{{suit p.suit}} {{p.tableLabel}}</div>
+        <div class="lp-name">{{p.name}}</div>
+        {{#if p.description}}<div class="lp-desc">{{p.description}}</div>{{/if}}
+      </div>
+      {{else}}
+      <p class="empty">{{localize "SANCTION.Lifepath.None"}}</p>
+      {{/each}}
+    </div>
+    <div class="ability-chips">
+      {{#each abilities as |a|}}
+      <span class="chip {{#if a.negative}}negative{{/if}}" data-item-id="{{a.id}}">
+        <a data-action="rollAbility" data-tooltip="SANCTION.Ability.RollWith">{{a.name}}{{#if a.resource}} <em>{{a.resource}}</em>{{/if}}</a>
+        {{#if @root.editMode}}
+        <a class="chip-ctl" data-action="itemEdit"><i class="fa-solid fa-pen"></i></a>
+        <a class="chip-ctl" data-action="itemDelete"><i class="fa-solid fa-xmark"></i></a>
+        {{/if}}
+      </span>
+      {{/each}}
+      {{#if editMode}}<button type="button" class="chip add" data-action="itemCreate" data-type="ability"><i class="fa-solid fa-plus"></i> {{terms.ability}}</button>{{/if}}
+    </div>
+  </div>
+</section>

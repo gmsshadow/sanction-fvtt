@@ -1,0 +1,19 @@
+{
+  "_id": "ZSWYeNJTKL1gA7JK",
+  "name": "Bluff",
+  "type": "ability",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "resource": "willpower",
+    "negative": false,
+    "source": "Shop Keeper",
+    "description": ""
+  },
+  "folder": "JfFnlOQLyMZ7xdn6",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!items!ZSWYeNJTKL1gA7JK"
+}

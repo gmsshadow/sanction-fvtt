@@ -1,0 +1,56 @@
+<div class="b-grid">
+  <div class="b-card">
+    <h4>{{d.identity.terms.hits}}</h4>
+    <div class="form-row three">
+      <label>{{localize "SANCTION.Builder.StartHits"}} <input type="number" name="harm.hits" value="{{d.harm.hits}}" min="1"></label>
+      <label>{{localize "SANCTION.Builder.HitsCap"}} <input type="number" name="harm.hitsCap" value="{{d.harm.hitsCap}}" min="0"></label>
+      <label class="checkbox">{{localize "SANCTION.Builder.Resistance"}} <input type="checkbox" name="harm.resistance" {{checked d.harm.resistance}}></label>
+    </div>
+    <p class="hint">{{localize "SANCTION.Builder.HitsCapHint"}}</p>
+    <label class="form-row">{{localize "SANCTION.Builder.FalterConsequence"}} <input type="text" name="harm.falterConsequence" value="{{d.harm.falterConsequence}}"></label>
+    <p class="hint">{{localize "SANCTION.Builder.FalterConsequenceHint"}}</p>
+  </div>
+  <div class="b-card">
+    <h4>{{localize "SANCTION.Builder.DefaultHR"}}</h4>
+    <label class="form-row">{{localize "SANCTION.Formula"}} <input type="text" name="harm.hitResolution.formula" value="{{d.harm.hitResolution.formula}}" class="short"></label>
+    <table class="b-table">
+      <thead><tr><th>{{localize "SANCTION.Builder.Range"}}</th><th></th><th>{{localize "SANCTION.NPC.Action"}}</th><th>{{localize "SANCTION.NPC.Effect"}}</th><th></th></tr></thead>
+      <tbody>
+      {{#each d.harm.hitResolution.rows as |r i|}}
+      <tr>
+        <td class="range"><input type="number" name="harm.hitResolution.rows.{{i}}.min" value="{{r.min}}">–<input type="number" name="harm.hitResolution.rows.{{i}}.max" value="{{r.max}}"></td>
+        <td class="short"><select name="harm.hitResolution.rows.{{i}}.suit">{{sanctionOptions @root.suitOptions r.suit}}</select></td>
+        <td><input type="text" name="harm.hitResolution.rows.{{i}}.action" value="{{r.action}}"></td>
+        <td><input type="text" name="harm.hitResolution.rows.{{i}}.effect" value="{{r.effect}}"></td>
+        <td class="ctl"><a data-action="remove" data-path="harm.hitResolution.rows" data-index="{{i}}"><i class="fa-solid fa-trash"></i></a></td>
+      </tr>
+      {{/each}}
+      </tbody>
+    </table>
+    <button type="button" class="pill" data-action="add" data-path="harm.hitResolution.rows"><i class="fa-solid fa-plus"></i> {{localize "SANCTION.NPC.AddRow"}}</button>
+  </div>
+</div>
+<div class="b-card">
+  <h4>{{localize "SANCTION.Builder.Consequences"}}</h4>
+  <table class="b-table">
+    <thead><tr><th>{{localize "SANCTION.Name"}}</th><th>{{localize "SANCTION.Consequence.LethalShort"}}</th><th>{{localize "SANCTION.Consequence.LingeringShort"}}</th><th>{{localize "SANCTION.Consequence.NoHitsShort"}}</th><th>{{localize "SANCTION.Description"}}</th><th></th></tr></thead>
+    <tbody>
+    {{#each d.harm.consequences as |c i|}}
+    <tr>
+      <td><input type="text" name="harm.consequences.{{i}}.name" value="{{c.name}}"></td>
+      <td class="check"><input type="checkbox" name="harm.consequences.{{i}}.lethal" {{checked c.lethal}}></td>
+      <td class="check"><input type="checkbox" name="harm.consequences.{{i}}.lingering" {{checked c.lingering}}></td>
+      <td class="check"><input type="checkbox" name="harm.consequences.{{i}}.noHits" {{checked c.noHits}}></td>
+      <td><input type="text" name="harm.consequences.{{i}}.description" value="{{c.description}}"></td>
+      <td class="ctl"><a data-action="remove" data-path="harm.consequences" data-index="{{i}}"><i class="fa-solid fa-trash"></i></a></td>
+    </tr>
+    {{/each}}
+    </tbody>
+  </table>
+  <button type="button" class="pill" data-action="add" data-path="harm.consequences"><i class="fa-solid fa-plus"></i> {{localize "SANCTION.Builder.AddConsequence"}}</button>
+</div>
+<div class="b-card">
+  <h4>{{localize "SANCTION.Builder.Hazards"}}</h4>
+  <textarea name="hazards" rows="4">{{d.hazards}}</textarea>
+  <p class="hint">{{localize "SANCTION.Builder.HazardsHint"}}</p>
+</div>

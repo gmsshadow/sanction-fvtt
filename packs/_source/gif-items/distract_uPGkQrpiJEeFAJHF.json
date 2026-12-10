@@ -1,0 +1,19 @@
+{
+  "_id": "uPGkQrpiJEeFAJHF",
+  "name": "Distract",
+  "type": "power",
+  "img": "icons/svg/sun.svg",
+  "system": {
+    "element": "cantrips",
+    "usesPerSession": 0,
+    "usesLeft": 0,
+    "description": "<p>A minor effect on a target in line of sight, lasting a Moment over a small area. Used as an Action with a moment of concentration. Describe the outcome like a Goal; the GM rules on the effect. Think small, but meaningful.</p>"
+  },
+  "folder": "hIiWggnR7tSWsq6z",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!items!uPGkQrpiJEeFAJHF"
+}

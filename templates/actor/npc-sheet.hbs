@@ -1,0 +1,120 @@
+<div class="npc-wrapper">
+  <header class="sheet-header sanction-header npc-header">
+    <img class="portrait" src="{{actor.img}}" data-action="editImage" data-edit="img" alt="{{actor.name}}">
+    <div class="identity">
+      <div class="title-row">
+        <input class="name" type="text" name="name" value="{{actor.name}}" {{disabled (not editable)}}>
+        <div class="header-controls">
+          {{#if editable}}
+          <button type="button" class="icon lock {{#if editMode}}unlocked{{/if}}" data-action="toggleEdit" data-tooltip="{{#if editMode}}SANCTION.PlayMode{{else}}SANCTION.EditMode{{/if}}"><i class="fa-solid {{#if editMode}}fa-lock-open{{else}}fa-lock{{/if}}"></i></button>
+          {{/if}}
+        </div>
+      </div>
+      <div class="rule"><span class="ring"><i></i><i></i><i></i></span></div>
+      <div class="stat-line">
+        <div class="stat">
+          <label>{{terms.hits}}</label>
+          <div class="hit-boxes">{{#each hitBoxes as |b|}}<button type="button" class="box {{#if b.filled}}filled{{/if}}" data-action="setHits" data-value="{{b.value}}">{{b.value}}</button>{{/each}}</div>
+          {{#if editMode}}<input type="number" name="system.hits.max" value="{{system.hits.max}}" min="0" data-tooltip="SANCTION.Max">{{/if}}
+        </div>
+        <div class="stat">
+          <label data-tooltip="SANCTION.NPC.PotencyHint">{{localize "SANCTION.NPC.Potency"}}</label>
+          {{#if editMode}}<input type="number" name="system.potency" value="{{system.potency}}" min="-6" max="6">{{else}}<span class="value">{{potencyText}}</span>{{/if}}
+        </div>
+        <div class="stat">
+          <label>{{localize "SANCTION.NPC.Resistance"}}</label>
+          {{#if editMode}}
+          <select name="system.resistance" data-dtype="Number">{{#each stepOptions as |o|}}<option value="{{o.value}}" {{#if o.selected}}selected{{/if}}>{{o.label}}</option>{{/each}}</select>
+          {{else}}
+          {{#if (gte system.resistance 0)}}<button type="button" class="mini-die shield" data-action="rollResistance">{{resistanceText}}</button>{{else}}<span class="value">{{resistanceText}}</span>{{/if}}
+          {{/if}}
+        </div>
+        <div class="stat">
+          <label>{{localize "SANCTION.NPC.Attacks"}}</label>
+          {{#if editMode}}<input type="number" name="system.attacks" value="{{system.attacks}}" min="0">{{else}}<span class="value">{{system.attacks}}</span>{{/if}}
+        </div>
+      </div>
+      {{#if editMode}}
+      <div class="meta-row">
+        <label>{{localize "SANCTION.NPC.PotencyNote"}}</label>
+        <input type="text" name="system.potencyNote" value="{{system.potencyNote}}">
+        <label>{{localize "SANCTION.NPC.Rating"}}</label>
+        <input type="number" name="system.rating" value="{{system.rating}}" min="0" max="12" class="short">
+        <button type="button" class="pill" data-action="applyAAT" data-tooltip="SANCTION.NPC.AATHint">{{localize "SANCTION.NPC.ApplyAAT"}}</button>
+      </div>
+      {{else if system.potencyNote}}
+      <div class="lifepath-summary">{{system.potencyNote}}</div>
+      {{/if}}
+    </div>
+  </header>
+
+  <div class="npc-body">
+    <div class="block">
+      <h3 class="block-title">{{localize "SANCTION.NPC.HitResolution"}}
+        <button type="button" class="pill accent" data-action="rollHR"><i class="fa-solid fa-dice"></i> {{system.hitResolution.formula}}</button>
+      </h3>
+      {{#if editMode}}
+      <label class="form-row">{{localize "SANCTION.Formula"}} <input type="text" name="system.hitResolution.formula" value="{{system.hitResolution.formula}}" class="short"></label>
+      {{/if}}
+      <table class="hr-table">
+        <thead><tr><th>{{localize "SANCTION.Roll.Roll"}}</th><th></th><th>{{localize "SANCTION.NPC.Action"}}</th><th>{{localize "SANCTION.NPC.Effect"}}</th>{{#if editMode}}<th></th>{{/if}}</tr></thead>
+        <tbody>
+        {{#each rows as |r|}}
+        <tr>
+          {{#if @root.editMode}}
+          <td class="range"><input type="number" data-hr-field="min" data-index="{{r.index}}" value="{{r.min}}">–<input type="number" data-hr-field="max" data-index="{{r.index}}" value="{{r.max}}"></td>
+          <td><select data-hr-field="suit" data-index="{{r.index}}">{{#each @root.suitOptions as |s|}}<option value="{{s.key}}" {{#if (eq s.key r.suit)}}selected{{/if}}>{{s.label}}</option>{{/each}}</select></td>
+          <td><input type="text" data-hr-field="action" data-index="{{r.index}}" value="{{r.action}}"></td>
+          <td><textarea data-hr-field="effect" data-index="{{r.index}}" rows="2">{{r.effect}}</textarea></td>
+          <td><a data-action="hrDelete" data-index="{{r.index}}"><i class="fa-solid fa-trash"></i></a></td>
+          {{else}}
+          <td class="range">{{r.range}}</td>
+          <td class="suit suit-{{r.suit}}">{{r.suitSymbol}}</td>
+          <td><strong>{{r.action}}</strong></td>
+          <td>{{r.effect}}</td>
+          {{/if}}
+        </tr>
+        {{/each}}
+        </tbody>
+      </table>
+      {{#if editMode}}<button type="button" class="pill" data-action="hrAdd"><i class="fa-solid fa-plus"></i> {{localize "SANCTION.NPC.AddRow"}}</button>{{/if}}
+    </div>
+
+    <div class="block">
+      <h3 class="block-title">{{localize "SANCTION.NPC.Specials"}}</h3>
+      <prose-mirror name="system.specials" value="{{system.specials}}" {{#unless editable}}disabled{{/unless}} toggled>{{{specialsHTML}}}</prose-mirror>
+    </div>
+
+    <div class="grid-2">
+      <div class="block">
+        <h3 class="block-title">{{localize "SANCTION.NPC.Disposition"}}
+          {{#if isGM}}<button type="button" class="pill" data-action="rollDisposition"><i class="fa-solid fa-dice-d10"></i> 3d10</button>{{/if}}
+        </h3>
+        <label class="form-row">{{localize "SANCTION.NPC.Reaction"}} <select name="system.disposition.reaction" {{disabled (not editable)}}>{{#each dispositionOptions.reaction as |o|}}<option {{#if (eq o @root.system.disposition.reaction)}}selected{{/if}}>{{o}}</option>{{/each}}</select></label>
+        <label class="form-row">{{localize "SANCTION.NPC.Attitude"}} <select name="system.disposition.attitude" {{disabled (not editable)}}>{{#each dispositionOptions.attitude as |o|}}<option {{#if (eq o @root.system.disposition.attitude)}}selected{{/if}}>{{o}}</option>{{/each}}</select></label>
+        <label class="form-row">{{localize "SANCTION.NPC.Manner"}} <select name="system.disposition.manner" {{disabled (not editable)}}>{{#each dispositionOptions.manner as |o|}}<option {{#if (eq o @root.system.disposition.manner)}}selected{{/if}}>{{o}}</option>{{/each}}</select></label>
+      </div>
+      <div class="block">
+        <h3 class="block-title">{{terms.consequences}}
+          {{#if editable}}<button type="button" class="icon" data-action="consequenceAdd"><i class="fa-solid fa-plus"></i></button>{{/if}}
+        </h3>
+        {{#each consequences as |c|}}
+        <div class="consequence" data-item-id="{{c.id}}">
+          <a class="c-name" data-action="itemEdit">{{c.name}}</a>
+          <div class="pips">{{#each c.pips as |p|}}<span class="pip {{#if p.filled}}filled{{/if}} {{#if p.hit}}hit{{/if}}"></span>{{/each}}</div>
+          {{#if @root.editable}}<div class="controls"><button type="button" data-action="consequenceStep" data-delta="-1"><i class="fa-solid fa-minus"></i></button><button type="button" data-action="consequenceStep" data-delta="1"><i class="fa-solid fa-plus"></i></button></div>{{/if}}
+        </div>
+        {{else}}<p class="empty">{{localize "SANCTION.Consequence.None"}}</p>{{/each}}
+      </div>
+    </div>
+
+    <div class="block">
+      <h3 class="block-title">{{localize "SANCTION.NPC.Marks"}}</h3>
+      <prose-mirror name="system.marks" value="{{system.marks}}" {{#unless editable}}disabled{{/unless}} toggled>{{{marksHTML}}}</prose-mirror>
+    </div>
+    <div class="block">
+      <h3 class="block-title">{{localize "SANCTION.Description"}}</h3>
+      <prose-mirror name="system.description" value="{{system.description}}" {{#unless editable}}disabled{{/unless}} toggled>{{{descriptionHTML}}}</prose-mirror>
+    </div>
+  </div>
+</div>

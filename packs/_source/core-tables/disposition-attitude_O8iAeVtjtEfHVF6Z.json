@@ -1,0 +1,88 @@
+{
+  "_id": "O8iAeVtjtEfHVF6Z",
+  "name": "Disposition: Attitude",
+  "img": "icons/svg/d20-grey.svg",
+  "formula": "1d10",
+  "replacement": true,
+  "displayRoll": true,
+  "description": "Deny or share (core p 31).",
+  "results": [
+    {
+      "_id": "CUe58T1MXqkCULam",
+      "type": "text",
+      "name": "Overwhelm",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        1,
+        1
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!O8iAeVtjtEfHVF6Z.CUe58T1MXqkCULam"
+    },
+    {
+      "_id": "kANwNQLgCSYQfcWw",
+      "type": "text",
+      "name": "Mislead",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        2,
+        3
+      ],
+      "weight": 2,
+      "drawn": false,
+      "_key": "!tables.results!O8iAeVtjtEfHVF6Z.kANwNQLgCSYQfcWw"
+    },
+    {
+      "_id": "DSa5EQrYtuU2PehI",
+      "type": "text",
+      "name": "Question",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        4,
+        7
+      ],
+      "weight": 4,
+      "drawn": false,
+      "_key": "!tables.results!O8iAeVtjtEfHVF6Z.DSa5EQrYtuU2PehI"
+    },
+    {
+      "_id": "opopkDgBcwApOSXq",
+      "type": "text",
+      "name": "Inform",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        8,
+        9
+      ],
+      "weight": 2,
+      "drawn": false,
+      "_key": "!tables.results!O8iAeVtjtEfHVF6Z.opopkDgBcwApOSXq"
+    },
+    {
+      "_id": "MVRZFVM3IMSobFSs",
+      "type": "text",
+      "name": "Trade",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        10,
+        10
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!O8iAeVtjtEfHVF6Z.MVRZFVM3IMSobFSs"
+    }
+  ],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!tables!O8iAeVtjtEfHVF6Z"
+}

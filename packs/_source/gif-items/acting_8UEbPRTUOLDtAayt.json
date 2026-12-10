@@ -1,0 +1,19 @@
+{
+  "_id": "8UEbPRTUOLDtAayt",
+  "name": "Acting",
+  "type": "ability",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "resource": "willpower",
+    "negative": false,
+    "source": "Job Seeking",
+    "description": ""
+  },
+  "folder": "JfFnlOQLyMZ7xdn6",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!items!8UEbPRTUOLDtAayt"
+}

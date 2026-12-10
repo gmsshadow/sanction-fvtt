@@ -1,0 +1,15 @@
+{
+  "_id": "d5nSE9yFXZXg1ryr",
+  "name": "Roll Disposition",
+  "type": "script",
+  "img": "icons/svg/eye.svg",
+  "command": "const actor = canvas.tokens?.controlled[0]?.actor ?? null;\ngame.sanction.rollDisposition(actor);",
+  "scope": "global",
+  "author": null,
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!macros!d5nSE9yFXZXg1ryr"
+}

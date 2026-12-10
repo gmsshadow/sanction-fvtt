@@ -1,0 +1,13 @@
+{
+  "_id": "WgVmfl2e8NdCGh7y",
+  "name": "Possessions",
+  "type": "Item",
+  "sorting": "m",
+  "color": "#5c2d14",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!folders!WgVmfl2e8NdCGh7y"
+}

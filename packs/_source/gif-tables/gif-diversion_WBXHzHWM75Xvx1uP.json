@@ -1,0 +1,74 @@
+{
+  "_id": "WBXHzHWM75Xvx1uP",
+  "name": ".GIF: Diversion ♥",
+  "img": "icons/svg/d20-grey.svg",
+  "formula": "1d4",
+  "replacement": true,
+  "displayRoll": true,
+  "description": "The struggle that put you on this path.",
+  "results": [
+    {
+      "_id": "TdH0TkbkB7FjNvEu",
+      "type": "text",
+      "name": "In Debt",
+      "description": "You got in over your head, buoyed up by reputation and notoriety. Now you work just to keep up with the interest.<br><em>Appraise, Carousing, Deception</em>",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        1,
+        1
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!WBXHzHWM75Xvx1uP.TdH0TkbkB7FjNvEu"
+    },
+    {
+      "_id": "NjVqj7kLEesqBf7I",
+      "type": "text",
+      "name": "Petty Crime",
+      "description": "Your fame got you in with the wrong crowd, people who led you astray and then hung you out to dry.<br><em>Burglary, Parkour, Streetwise</em>",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        2,
+        2
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!WBXHzHWM75Xvx1uP.NjVqj7kLEesqBf7I"
+    },
+    {
+      "_id": "KOuw7meKC1bYUqEs",
+      "type": "text",
+      "name": "Unrequited Love",
+      "description": "Your heart overruled your head, putting you in a difficult place. Now you seek escape as eagerly as you sought love.<br><em>Athletics, Infiltrate, Search (Tracking)</em>",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        3,
+        3
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!WBXHzHWM75Xvx1uP.KOuw7meKC1bYUqEs"
+    },
+    {
+      "_id": "CyvkVCrISFyDr0y5",
+      "type": "text",
+      "name": "Job Seeking",
+      "description": "You desperately needed the work.<br><em>Acting, Begging, Labouring</em>",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        4,
+        4
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!WBXHzHWM75Xvx1uP.CyvkVCrISFyDr0y5"
+    }
+  ],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!tables!WBXHzHWM75Xvx1uP"
+}

@@ -1,0 +1,88 @@
+{
+  "_id": "JhEEIW5E4qnD4SEu",
+  "name": "Disposition: Manner",
+  "img": "icons/svg/d20-grey.svg",
+  "formula": "1d10",
+  "replacement": true,
+  "displayRoll": true,
+  "description": "How they go about things (core p 31).",
+  "results": [
+    {
+      "_id": "V4T8zM8emPudSHUB",
+      "type": "text",
+      "name": "Hustling",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        1,
+        1
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!JhEEIW5E4qnD4SEu.V4T8zM8emPudSHUB"
+    },
+    {
+      "_id": "c3fivuKMSOYBm5KM",
+      "type": "text",
+      "name": "Challenging",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        2,
+        3
+      ],
+      "weight": 2,
+      "drawn": false,
+      "_key": "!tables.results!JhEEIW5E4qnD4SEu.c3fivuKMSOYBm5KM"
+    },
+    {
+      "_id": "ncqSy2wEaSK0ZMBD",
+      "type": "text",
+      "name": "Proportionate",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        4,
+        7
+      ],
+      "weight": 4,
+      "drawn": false,
+      "_key": "!tables.results!JhEEIW5E4qnD4SEu.ncqSy2wEaSK0ZMBD"
+    },
+    {
+      "_id": "Q4quhOZLaP25BkwP",
+      "type": "text",
+      "name": "Calculating",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        8,
+        9
+      ],
+      "weight": 2,
+      "drawn": false,
+      "_key": "!tables.results!JhEEIW5E4qnD4SEu.Q4quhOZLaP25BkwP"
+    },
+    {
+      "_id": "EDuloot8CmqrIgou",
+      "type": "text",
+      "name": "Scrutinising",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        10,
+        10
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!JhEEIW5E4qnD4SEu.EDuloot8CmqrIgou"
+    }
+  ],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!tables!JhEEIW5E4qnD4SEu"
+}

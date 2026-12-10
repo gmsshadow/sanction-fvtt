@@ -1,0 +1,102 @@
+{
+  "_id": "3kNXe2FiPsqmYJoD",
+  "name": ".GIF: ♥ Hireling possessions",
+  "img": "icons/svg/d20-grey.svg",
+  "formula": "1d6",
+  "replacement": true,
+  "displayRoll": true,
+  "description": "",
+  "results": [
+    {
+      "_id": "ytGIUfVWQPvPnbts",
+      "type": "text",
+      "name": "Marbles, bag: [1] glass, [2] steel, [3] clay [SD D8]",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        1,
+        1
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!3kNXe2FiPsqmYJoD.ytGIUfVWQPvPnbts"
+    },
+    {
+      "_id": "bCi4hXK781JRQHu1",
+      "type": "text",
+      "name": "Skillet, cast iron",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        2,
+        2
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!3kNXe2FiPsqmYJoD.bCi4hXK781JRQHu1"
+    },
+    {
+      "_id": "zFSyuLBjuKVkb8LC",
+      "type": "text",
+      "name": "Mugs, pewter (d4)",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        3,
+        3
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!3kNXe2FiPsqmYJoD.zFSyuLBjuKVkb8LC"
+    },
+    {
+      "_id": "5iYNEGTrFz8BNFBv",
+      "type": "text",
+      "name": "Cask, small: [1] Dried fruit, [2] Salted meat, [3] Hard tack [SD D6]",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        4,
+        4
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!3kNXe2FiPsqmYJoD.5iYNEGTrFz8BNFBv"
+    },
+    {
+      "_id": "yF224iOHC4cdRdbQ",
+      "type": "text",
+      "name": "Rope, coil, silk (4d6 feet)",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        5,
+        5
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!3kNXe2FiPsqmYJoD.yF224iOHC4cdRdbQ"
+    },
+    {
+      "_id": "1C6dZ2kFRQ2A9Yjx",
+      "type": "text",
+      "name": "Lantern: [1-2] Standard, [3] Bullseye",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        6,
+        6
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!3kNXe2FiPsqmYJoD.1C6dZ2kFRQ2A9Yjx"
+    }
+  ],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!tables!3kNXe2FiPsqmYJoD"
+}

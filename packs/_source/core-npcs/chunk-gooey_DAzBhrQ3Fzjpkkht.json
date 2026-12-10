@@ -1,0 +1,73 @@
+{
+  "_id": "DAzBhrQ3Fzjpkkht",
+  "name": "Chunk, Gooey",
+  "type": "npc",
+  "img": "icons/svg/acid.svg",
+  "system": {
+    "hits": {
+      "value": 5,
+      "max": 5
+    },
+    "potency": -1,
+    "potencyNote": "",
+    "resistance": -1,
+    "rating": 4,
+    "attacks": 1,
+    "disposition": {
+      "reaction": "Neutral",
+      "attitude": "Question",
+      "manner": "Proportionate"
+    },
+    "hitResolution": {
+      "formula": "1d8",
+      "rows": [
+        {
+          "min": 1,
+          "max": 2,
+          "suit": "hearts",
+          "action": "Melt",
+          "effect": "Oozes across [1] flesh, [2] weapon, [3] armour or [4] gear: Corroded."
+        },
+        {
+          "min": 3,
+          "max": 4,
+          "suit": "clubs",
+          "action": "Bludgeon",
+          "effect": "Crushed and Corroded."
+        },
+        {
+          "min": 5,
+          "max": 6,
+          "suit": "diamonds",
+          "action": "Carve",
+          "effect": "1 Hit, plus Crushed and Corroded."
+        },
+        {
+          "min": 7,
+          "max": 8,
+          "suit": "spades",
+          "action": "Engulf",
+          "effect": "2 Hits. PHY CH, F: trapped and dissolving, 1 Hit a Moment then -1 Physical a Moment; E: Corroded. Step Down PHY CH to escape."
+        }
+      ]
+    },
+    "description": "<p>Near-transparent organisms that dissolve organic debris with powerful acids, stretching to fill any space.</p>",
+    "specials": "<p><strong>Insensate:</strong> Immune to burning, cold, disease, charm and drowning.</p><p><strong>Ooze:</strong> Squeezes through tight spaces at half walking speed; Potency 2 in Challenges to spot it if hidden.</p><p><strong>Corrode:</strong> Three Corroded destroys gear, reduces weapon damage by 1 Hit and Steps Down armour Resistance. A fifth destroys weapons and armour.</p>",
+    "marks": ""
+  },
+  "prototypeToken": {
+    "name": "Chunk, Gooey",
+    "actorLink": false,
+    "disposition": -1,
+    "texture": {
+      "src": "icons/svg/acid.svg"
+    }
+  },
+  "items": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!actors!DAzBhrQ3Fzjpkkht"
+}

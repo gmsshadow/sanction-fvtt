@@ -1,0 +1,19 @@
+{
+  "_id": "iWvf7iVjBU1RvT7L",
+  "name": "Sleight-of-Hand",
+  "type": "ability",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "resource": "willpower",
+    "negative": false,
+    "source": "Rogue",
+    "description": ""
+  },
+  "folder": "JfFnlOQLyMZ7xdn6",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!items!iWvf7iVjBU1RvT7L"
+}

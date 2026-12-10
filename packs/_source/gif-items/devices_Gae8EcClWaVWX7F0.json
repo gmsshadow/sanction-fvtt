@@ -1,0 +1,19 @@
+{
+  "_id": "Gae8EcClWaVWX7F0",
+  "name": "Devices",
+  "type": "ability",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "resource": "mental",
+    "negative": false,
+    "source": "Rogue",
+    "description": ""
+  },
+  "folder": "JfFnlOQLyMZ7xdn6",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!items!Gae8EcClWaVWX7F0"
+}

@@ -1,0 +1,108 @@
+<div class="creator-wrapper">
+  <nav class="builder-nav creator-nav">
+    <div class="builder-brand"><span class="ring"><i></i><i></i><i></i></span> {{terms.character}}</div>
+    <ol>
+      {{#each steps as |s|}}
+      <li class="{{#if s.active}}active{{/if}} {{#if s.done}}done{{/if}}"><a data-action="goto" data-step="{{@index}}"><span class="n">{{s.n}}</span> {{s.label}}</a></li>
+      {{/each}}
+    </ol>
+  </nav>
+  <section class="creator-step builder-step">
+    {{#if (eq stepId "lifepath")}}
+    <header class="step-header">
+      <h2>{{terms.lifepath}}</h2>
+      <p class="hint">{{localize "SANCTION.Creator.LifepathHint"}}</p>
+      {{#if allowRandom}}<button type="button" class="pill accent" data-action="rollAll"><i class="fa-solid fa-dice"></i> {{localize "SANCTION.Creator.LeaveToLuck"}}</button>{{/if}}
+    </header>
+    {{#each tables as |t|}}
+    <div class="b-card">
+      <h4>{{suit t.suit}} {{t.label}} <small>{{t.formula}}</small>
+        {{#if @root.allowRandom}}<button type="button" class="pill small" data-action="rollTable" data-table="{{t.key}}"><i class="fa-solid fa-dice"></i> {{localize "SANCTION.Roll.Roll"}}</button>{{/if}}
+        {{#if t.rolled}}<span class="rolled">{{localize "SANCTION.Creator.Rolled" n=t.rolled}}</span>{{/if}}
+      </h4>
+      {{#if t.description}}<p class="hint">{{t.description}}</p>{{/if}}
+      <div class="entry-cards">
+        {{#each t.entries as |e|}}
+        <a class="entry-card {{#if e.selected}}selected{{/if}}" data-action="pick" data-table="{{t.key}}" data-entry="{{e.id}}">
+          <span class="range">{{e.range}}</span>
+          <strong>{{e.name}}</strong>
+          {{#if e.description}}<span class="desc">{{e.description}}</span>{{/if}}
+          {{#if e.abilities.length}}<em class="abilities">{{sanctionJoin e.abilities ", "}}</em>{{/if}}
+        </a>
+        {{/each}}
+      </div>
+    </div>
+    {{/each}}
+    {{/if}}
+
+    {{#if (eq stepId "resources")}}
+    <header class="step-header"><h2>{{localize "SANCTION.Resources"}}</h2><p class="hint">{{methodHint}}</p></header>
+    <div class="resource-ring large">
+      {{#each resources as |r|}}
+      <div class="resource">
+        <div class="die-circle"><span class="die">{{r.die}}</span></div>
+        <span class="res-label">{{r.label}}</span>
+        {{#if @root.usesPoints}}
+        <div class="steppers">
+          <button type="button" data-action="point" data-key="{{r.key}}" data-delta="-1" {{disabled (not r.canDown)}}><i class="fa-solid fa-caret-down"></i></button>
+          <button type="button" data-action="point" data-key="{{r.key}}" data-delta="1" {{disabled (not r.canUp)}}><i class="fa-solid fa-caret-up"></i></button>
+        </div>
+        {{/if}}
+        <p class="hint">{{r.description}}</p>
+      </div>
+      {{/each}}
+    </div>
+    {{#if usesPoints}}<p class="points-left">{{localize "SANCTION.Creator.StepsLeft" n=pointsLeft}}</p>{{/if}}
+    {{/if}}
+
+    {{#if (eq stepId "abilities")}}
+    <header class="step-header"><h2>{{terms.abilities}}</h2><p class="hint">{{localize "SANCTION.Creator.AbilitiesHint" n=abilityPicks term=terms.abilities}}</p></header>
+    <p class="points-left">{{abilitiesChosen}} / {{abilityPicks}}</p>
+    <div class="ability-chips large">
+      {{#each abilities as |a|}}
+      <a class="chip {{#if a.checked}}selected{{/if}}" data-action="toggleAbility" data-name="{{a.name}}" data-tooltip="{{a.table}}: {{a.source}}">{{a.name}}</a>
+      {{else}}<p class="empty">{{localize "SANCTION.Creator.PickLifepathFirst"}}</p>{{/each}}
+    </div>
+    {{/if}}
+
+    {{#if (eq stepId "gear")}}
+    <header class="step-header"><h2>{{terms.gear}}</h2><p class="hint">{{localize "SANCTION.Creator.GearHint"}}</p></header>
+    {{#if gearTable}}
+    <div class="b-card">
+      <h4>{{gearTable.label}} <small>{{gearTable.formula}}</small> <button type="button" class="pill small accent" data-action="rollGear"><i class="fa-solid fa-dice"></i> {{localize "SANCTION.Roll.Roll"}}</button></h4>
+      <ol class="gear-table">{{#each gearTable.rows as |r|}}<li value="{{r.min}}">{{r.name}}{{#if (gte r.supply 0)}} <em>[SD {{stepLabel r.supply}}]</em>{{/if}}</li>{{/each}}</ol>
+    </div>
+    {{/if}}
+    <div class="b-card">
+      <h4>{{localize "SANCTION.Creator.YourGear"}}</h4>
+      <ul class="gear-picked">
+        {{#each gear as |g|}}<li>{{g.name}}{{#if (gte g.supply 0)}} <em>[SD {{stepLabel g.supply}}]</em>{{/if}} <a data-action="removeGear" data-index="{{@index}}"><i class="fa-solid fa-xmark"></i></a></li>{{/each}}
+        {{#each entryGear as |g|}}<li>{{g}}</li>{{/each}}
+      </ul>
+      {{#if commonGear}}<p><strong>{{localize "SANCTION.Gear.Common"}}:</strong> {{commonGear}}</p>{{/if}}
+    </div>
+    {{/if}}
+
+    {{#if (eq stepId "details")}}
+    <header class="step-header"><h2>{{localize "SANCTION.Creator.Step.details"}}</h2></header>
+    <div class="b-card">
+      <label class="form-row">{{localize "SANCTION.Name"}} <input type="text" data-field="name" value="{{state.name}}"></label>
+      <label class="form-row">{{localize "SANCTION.Player"}} <input type="text" data-field="player" value="{{state.player}}"></label>
+      <label class="form-row">{{localize "SANCTION.Pronouns"}} <input type="text" data-field="pronouns" value="{{state.pronouns}}"></label>
+      <p><strong>{{terms.hits}}:</strong> {{hits}}</p>
+    </div>
+    {{#if problems.length}}
+    <div class="b-card"><ul class="problems">{{#each problems as |p|}}<li><i class="fa-solid fa-triangle-exclamation"></i> {{p}}</li>{{/each}}</ul></div>
+    {{/if}}
+    {{/if}}
+  </section>
+  <footer class="builder-footer">
+    <button type="button" class="pill" data-action="prev" {{disabled isFirst}}><i class="fa-solid fa-arrow-left"></i> {{localize "SANCTION.Builder.Back"}}</button>
+    <span></span>
+    {{#if isLast}}
+    <button type="button" class="pill accent" data-action="finish"><i class="fa-solid fa-check"></i> {{localize "SANCTION.Creator.Finish"}}</button>
+    {{else}}
+    <button type="button" class="pill accent" data-action="next">{{localize "SANCTION.Builder.Next"}} <i class="fa-solid fa-arrow-right"></i></button>
+    {{/if}}
+  </footer>
+</div>

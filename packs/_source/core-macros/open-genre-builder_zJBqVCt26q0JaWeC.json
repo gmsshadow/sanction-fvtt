@@ -1,0 +1,15 @@
+{
+  "_id": "zJBqVCt26q0JaWeC",
+  "name": "Open Genre Builder",
+  "type": "script",
+  "img": "icons/svg/book.svg",
+  "command": "game.sanction.openGenreBuilder();",
+  "scope": "global",
+  "author": null,
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!macros!zJBqVCt26q0JaWeC"
+}

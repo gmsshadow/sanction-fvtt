@@ -1,0 +1,13 @@
+{
+  "_id": "hIiWggnR7tSWsq6z",
+  "name": "Cantrips",
+  "type": "Item",
+  "sorting": "m",
+  "color": "#5c2d14",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!folders!hIiWggnR7tSWsq6z"
+}

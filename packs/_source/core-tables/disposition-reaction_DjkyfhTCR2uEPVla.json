@@ -1,0 +1,88 @@
+{
+  "_id": "DjkyfhTCR2uEPVla",
+  "name": "Disposition: Reaction",
+  "img": "icons/svg/d20-grey.svg",
+  "formula": "1d10",
+  "replacement": true,
+  "displayRoll": true,
+  "description": "Fight or flight (core p 31).",
+  "results": [
+    {
+      "_id": "aWyfO8wKPkR6PfPw",
+      "type": "text",
+      "name": "Hostile",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        1,
+        1
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!DjkyfhTCR2uEPVla.aWyfO8wKPkR6PfPw"
+    },
+    {
+      "_id": "npb6tXPyEgLxXIZ5",
+      "type": "text",
+      "name": "Inhospitable",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        2,
+        3
+      ],
+      "weight": 2,
+      "drawn": false,
+      "_key": "!tables.results!DjkyfhTCR2uEPVla.npb6tXPyEgLxXIZ5"
+    },
+    {
+      "_id": "arLPaUTE9OzNfGAo",
+      "type": "text",
+      "name": "Neutral",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        4,
+        7
+      ],
+      "weight": 4,
+      "drawn": false,
+      "_key": "!tables.results!DjkyfhTCR2uEPVla.arLPaUTE9OzNfGAo"
+    },
+    {
+      "_id": "mb4B7QCetpRvs5oO",
+      "type": "text",
+      "name": "Amiable",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        8,
+        9
+      ],
+      "weight": 2,
+      "drawn": false,
+      "_key": "!tables.results!DjkyfhTCR2uEPVla.mb4B7QCetpRvs5oO"
+    },
+    {
+      "_id": "k0rOdTSAytOf6PEH",
+      "type": "text",
+      "name": "Friendly",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        10,
+        10
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!DjkyfhTCR2uEPVla.k0rOdTSAytOf6PEH"
+    }
+  ],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!tables!DjkyfhTCR2uEPVla"
+}

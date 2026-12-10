@@ -1,0 +1,73 @@
+{
+  "_id": "SoDmgm3KfQXbq26l",
+  "name": "Vampire",
+  "type": "npc",
+  "img": "icons/svg/blood.svg",
+  "system": {
+    "hits": {
+      "value": 7,
+      "max": 7
+    },
+    "potency": -2,
+    "potencyNote": "",
+    "resistance": 1,
+    "rating": 6,
+    "attacks": 2,
+    "disposition": {
+      "reaction": "Neutral",
+      "attitude": "Question",
+      "manner": "Proportionate"
+    },
+    "hitResolution": {
+      "formula": "1d8",
+      "rows": [
+        {
+          "min": 1,
+          "max": 2,
+          "suit": "hearts",
+          "action": "Charmed",
+          "effect": "Potency 3 WILL CH, F: defends the Vampire or consents to Feeding next turn; cannot act against it until harmed."
+        },
+        {
+          "min": 3,
+          "max": 4,
+          "suit": "clubs",
+          "action": "Feeding",
+          "effect": "1 Hit, then Take a Chance: [1-2] 2x Bleeding; [3-4] 1x Bleeding."
+        },
+        {
+          "min": 5,
+          "max": 6,
+          "suit": "diamonds",
+          "action": "Onslaught",
+          "effect": "2 Hits, plus 2x Bleeding."
+        },
+        {
+          "min": 7,
+          "max": 8,
+          "suit": "spades",
+          "action": "Shadow Rend",
+          "effect": "2 Hits, plus 1D3+1 Bleeding. Becomes mist and cannot be attacked until its next Moment."
+        }
+      ]
+    },
+    "description": "<p>Aristocratic immortals sustained by the blood of the living.</p>",
+    "specials": "<p><strong>Mist Form:</strong> Changing to or from mist takes an action. Squeezes through tight spaces; Potency 4 in Challenges to spot if hidden.</p><p><strong>Haste:</strong> Takes 4 Actions a Moment, up to 2 of them attacks.</p>",
+    "marks": ""
+  },
+  "prototypeToken": {
+    "name": "Vampire",
+    "actorLink": false,
+    "disposition": -1,
+    "texture": {
+      "src": "icons/svg/blood.svg"
+    }
+  },
+  "items": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!actors!SoDmgm3KfQXbq26l"
+}

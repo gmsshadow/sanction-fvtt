@@ -1,0 +1,130 @@
+{
+  "_id": "EWimNHqsYZ9o7yll",
+  "name": "Disease Symptoms",
+  "img": "icons/svg/d20-grey.svg",
+  "formula": "1d8",
+  "replacement": true,
+  "displayRoll": true,
+  "description": "Roll twice for a new disease (core p 38).",
+  "results": [
+    {
+      "_id": "XA0DQx2OFJPf5DXk",
+      "type": "text",
+      "name": "Burning Up",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        1,
+        1
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!EWimNHqsYZ9o7yll.XA0DQx2OFJPf5DXk"
+    },
+    {
+      "_id": "1TFfRFBwWOrKAIez",
+      "type": "text",
+      "name": "Tired",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        2,
+        2
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!EWimNHqsYZ9o7yll.1TFfRFBwWOrKAIez"
+    },
+    {
+      "_id": "QSQWg6bFVhl2UjlQ",
+      "type": "text",
+      "name": "Queasy",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        3,
+        3
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!EWimNHqsYZ9o7yll.QSQWg6bFVhl2UjlQ"
+    },
+    {
+      "_id": "nLjDvOGIrhDirbdO",
+      "type": "text",
+      "name": "Coughing",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        4,
+        4
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!EWimNHqsYZ9o7yll.nLjDvOGIrhDirbdO"
+    },
+    {
+      "_id": "OcWoBAwazRpwNR6n",
+      "type": "text",
+      "name": "Congested",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        5,
+        5
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!EWimNHqsYZ9o7yll.OcWoBAwazRpwNR6n"
+    },
+    {
+      "_id": "QrtPBMrtVrsJHKLP",
+      "type": "text",
+      "name": "Bowel Issue",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        6,
+        6
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!EWimNHqsYZ9o7yll.QrtPBMrtVrsJHKLP"
+    },
+    {
+      "_id": "Nd6nwfx9baYc9M7p",
+      "type": "text",
+      "name": "Aching",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        7,
+        7
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!EWimNHqsYZ9o7yll.Nd6nwfx9baYc9M7p"
+    },
+    {
+      "_id": "zjU6PYCARdaYCboY",
+      "type": "text",
+      "name": "Swellings",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        8,
+        8
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!EWimNHqsYZ9o7yll.zjU6PYCARdaYCboY"
+    }
+  ],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!tables!EWimNHqsYZ9o7yll"
+}

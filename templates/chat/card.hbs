@@ -1,0 +1,33 @@
+<div class="sanction-card outcome-{{outcome}}">
+  <header class="card-header">
+    <h3>{{title}}</h3>
+    {{#if subtitle}}<div class="subtitle">{{subtitle}}</div>{{/if}}
+  </header>
+  {{#if die}}
+  <div class="card-die">
+    {{#if baseDie}}{{#if (ne baseDie die)}}<span class="base">{{baseDie}}</span><i class="fa-solid fa-arrow-right"></i>{{/if}}{{/if}}
+    <span class="die">{{die}}</span>
+    {{#if total}}<span class="total">{{total}}</span>{{/if}}
+  </div>
+  {{/if}}
+  {{#if outcomeLabel}}<div class="card-outcome">{{outcomeLabel}}</div>{{/if}}
+  {{#if sources.length}}
+  <ul class="card-sources">
+    {{#each sources as |s|}}<li class="{{#if s.up}}up{{else}}down{{/if}}">{{#if s.up}}&#9650;{{else}}&#9660;{{/if}}{{abs s.steps}} {{s.label}}</li>{{/each}}
+  </ul>
+  {{/if}}
+  {{#if capped}}<p class="card-note">{{localize "SANCTION.Roll.CappedNote"}}</p>{{/if}}
+  {{#if consequence}}<p class="card-consequence"><strong>{{localize "SANCTION.Roll.Consequence"}}:</strong> {{consequence}}</p>{{/if}}
+  {{#if lines.length}}<ul class="card-lines">{{#each lines as |l|}}<li>{{{l}}}</li>{{/each}}</ul>{{/if}}
+  {{#if note}}<p class="card-note">{{note}}</p>{{/if}}
+  {{#if hint}}<p class="card-hint">{{hint}}</p>{{/if}}
+  {{#if buttons.length}}
+  <div class="card-buttons">
+    {{#each buttons as |b|}}
+    <button type="button" data-sanction-action="{{b.action}}" {{#if b.gm}}data-gm="1"{{/if}} {{#each b.data as |v k|}}data-{{k}}="{{v}}" {{/each}}>
+      {{#if b.icon}}<i class="{{b.icon}}"></i>{{/if}} {{b.label}}
+    </button>
+    {{/each}}
+  </div>
+  {{/if}}
+</div>

@@ -1,0 +1,69 @@
+{
+  "id": "sanction",
+  "title": "Sanction",
+  "description": "Universal rules for challenge-driven games. A modular Foundry VTT system for Sanction by Just Crunch Games: build your own Genre Setup in a step-by-step builder, then play.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371"
+  },
+  "authors": [
+    { "name": "gmsshadow", "url": "https://github.com/gmsshadow" }
+  ],
+  "esmodules": ["module/sanction.mjs"],
+  "styles": ["styles/sanction.css"],
+  "languages": [
+    { "lang": "en", "name": "English", "path": "lang/en.json" }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": { "htmlFields": ["details.biography", "details.notes"] },
+      "npc": { "htmlFields": ["description", "specials", "marks"] },
+      "party": { "htmlFields": ["notes"] }
+    },
+    "Item": {
+      "genre": { "htmlFields": ["identity.pitch"] },
+      "ability": { "htmlFields": ["description"] },
+      "gear": { "htmlFields": ["description"] },
+      "consequence": { "htmlFields": ["description"] },
+      "power": { "htmlFields": ["description"] }
+    }
+  },
+  "packs": [
+    { "name": "genres", "label": "Genre Setups", "path": "packs/genres", "type": "Item", "system": "sanction", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "core-npcs", "label": "Sample Threats", "path": "packs/core-npcs", "type": "Actor", "system": "sanction", "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" } },
+    { "name": "core-tables", "label": "GM Tools Tables", "path": "packs/core-tables", "type": "RollTable", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "core-macros", "label": "Sanction Macros", "path": "packs/core-macros", "type": "Macro", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "core-rules", "label": "Rules Reference", "path": "packs/core-rules", "type": "JournalEntry", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "gif-items", "label": ".GIF: Abilities, Gear and Cantrips", "path": "packs/gif-items", "type": "Item", "system": "sanction", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "gif-tables", "label": ".GIF: Tables", "path": "packs/gif-tables", "type": "RollTable", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "gif-journal", "label": ".GIF: Genre Guide", "path": "packs/gif-journal", "type": "JournalEntry", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } }
+  ],
+  "packFolders": [
+    {
+      "name": "Sanction Core",
+      "sorting": "m",
+      "color": "#7f1416",
+      "packs": ["genres", "core-rules", "core-tables", "core-npcs", "core-macros"]
+    },
+    {
+      "name": ".GIF Example Genre",
+      "sorting": "m",
+      "color": "#2f7f7c",
+      "packs": ["gif-journal", "gif-items", "gif-tables"]
+    }
+  ],
+  "media": [
+    { "type": "cover", "url": "systems/sanction/assets/sanction-cover.webp" },
+    { "type": "setup", "url": "systems/sanction/assets/sanction-cover.webp", "thumbnail": "systems/sanction/assets/sanction-cover-thumb.webp" }
+  ],
+  "background": "systems/sanction/assets/sanction-cover.webp",
+  "grid": { "distance": 1, "units": "m", "diagonals": 0 },
+  "primaryTokenAttribute": "hits",
+  "url": "https://github.com/gmsshadow/sanction-fvtt",
+  "manifest": "https://github.com/gmsshadow/sanction-fvtt/releases/latest/download/system.json",
+  "download": "https://github.com/gmsshadow/sanction-fvtt/releases/download/v0.1.0/sanction.zip",
+  "license": "LICENSE.md",
+  "readme": "README.md",
+  "flags": {}
+}

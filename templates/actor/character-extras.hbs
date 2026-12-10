@@ -1,0 +1,102 @@
+<section class="tab extras {{tab.cssClass}}" data-group="primary" data-tab="extras">
+  {{#if fortune.enabled}}
+  <div class="block fortune-block">
+    <h3 class="block-title">{{fortune.name}}</h3>
+    {{#if fortune.tally}}
+    <div class="counter-row">
+      {{#if editable}}<button type="button" class="icon" data-action="fortuneStep" data-delta="-1"><i class="fa-solid fa-minus"></i></button>{{/if}}
+      <span class="big-number">{{fortune.value}}</span>
+      {{#if editable}}<button type="button" class="icon" data-action="fortuneStep" data-delta="1"><i class="fa-solid fa-plus"></i></button>{{/if}}
+      <span class="hint">{{localize "SANCTION.Fortune.TallyHint"}}</span>
+    </div>
+    {{else}}
+    <p class="hint">{{#if fortune.party}}{{localize "SANCTION.Fortune.PoolHint"}} <strong>{{fortune.party.name}}: {{fortune.party.system.fortune.value}}</strong>{{else}}{{localize "SANCTION.Fortune.NoParty"}}{{/if}}</p>
+    {{/if}}
+  </div>
+  {{/if}}
+
+  {{#each elements as |el|}}
+  <div class="block element element-{{el.type}}" data-element="{{el.key}}">
+    <h3 class="block-title">{{el.label}} <small>{{el.typeLabel}}</small></h3>
+    {{#if el.description}}<p class="hint">{{el.description}}</p>{{/if}}
+
+    {{#if (or (eq el.type "pool") (eq el.type "counter"))}}
+    <div class="counter-row">
+      {{#if el.boxes}}
+      <div class="track-boxes">
+        {{#each el.boxes as |b|}}<button type="button" class="box {{#if b.filled}}filled{{/if}}" data-action="elementValue" data-value="{{b.value}}">{{b.value}}</button>{{/each}}
+      </div>
+      {{else}}
+      {{#if @root.editable}}<button type="button" class="icon" data-action="elementValue" data-delta="-1"><i class="fa-solid fa-minus"></i></button>{{/if}}
+      <span class="big-number">{{el.state.value}}</span>
+      {{#if @root.editable}}<button type="button" class="icon" data-action="elementValue" data-delta="1"><i class="fa-solid fa-plus"></i></button>{{/if}}
+      {{/if}}
+    </div>
+    {{#if el.thresholdsText.length}}
+    <ul class="thresholds">{{#each el.thresholds as |t|}}<li class="{{#if (gte ../state.value t.value)}}reached{{/if}}"><strong>{{t.value}}</strong> {{t.effect}}</li>{{/each}}</ul>
+    {{/if}}
+    {{/if}}
+
+    {{#if (eq el.type "trackDie")}}
+    <div class="counter-row">
+      <button type="button" class="die-circle small" data-action="rollTrack"><span class="die">{{el.die}}</span></button>
+      {{#if @root.editMode}}
+      <div class="steppers">
+        <button type="button" data-action="elementDie" data-delta="-1"><i class="fa-solid fa-caret-down"></i></button>
+        <button type="button" data-action="elementDie" data-delta="1"><i class="fa-solid fa-caret-up"></i></button>
+      </div>
+      {{/if}}
+    </div>
+    {{#if el.outcomes.length}}
+    <ul class="outcomes">{{#each el.outcomes as |o|}}<li><strong>{{o.min}}{{#if (ne o.min o.max)}}–{{o.max}}{{/if}}</strong> {{o.name}} {{o.description}}</li>{{/each}}</ul>
+    {{/if}}
+    {{/if}}
+
+    {{#if (eq el.type "pairedTest")}}
+    <table class="pairs">
+      <thead><tr><th></th><th>{{localize "SANCTION.Element.Die"}}</th><th></th><th>{{localize "SANCTION.Element.Target"}}</th><th></th></tr></thead>
+      <tbody>
+      {{#each el.pairRows as |p|}}
+      <tr>
+        <td><strong>{{p.name}}</strong></td>
+        <td><button type="button" class="mini-die" data-action="rollPaired" data-index="{{p.index}}">{{p.die}}</button>
+          {{#if @root.editMode}}<a data-action="pairStep" data-field="step" data-index="{{p.index}}" data-delta="-1"><i class="fa-solid fa-caret-down"></i></a><a data-action="pairStep" data-field="step" data-index="{{p.index}}" data-delta="1"><i class="fa-solid fa-caret-up"></i></a>{{/if}}</td>
+        <td>{{p.pairName}}</td>
+        <td><span class="big-number small">{{p.target}}</span>
+          {{#if @root.editMode}}<a data-action="pairStep" data-field="target" data-index="{{p.index}}" data-delta="-1"><i class="fa-solid fa-minus"></i></a><a data-action="pairStep" data-field="target" data-index="{{p.index}}" data-delta="1"><i class="fa-solid fa-plus"></i></a>{{/if}}</td>
+        <td class="hint">{{p.note}}</td>
+      </tr>
+      {{/each}}
+      </tbody>
+    </table>
+    {{/if}}
+
+    {{#if (eq el.type "powerList")}}
+    <ol class="item-list powers">
+      {{#each el.powers as |p|}}
+      <li class="item" data-item-id="{{p.id}}">
+        <a class="name" data-action="itemUse">{{p.name}}</a>
+        <span class="uses">{{p.usesLeft}} / {{p.uses}}</span>
+        <span class="controls"><a data-action="itemEdit"><i class="fa-solid fa-pen"></i></a>{{#if @root.editable}}<a data-action="itemDelete"><i class="fa-solid fa-trash"></i></a>{{/if}}</span>
+      </li>
+      {{else}}<li class="empty">{{localize "SANCTION.Power.None"}}</li>{{/each}}
+    </ol>
+    {{#if @root.editable}}
+    <div class="row-buttons">
+      <button type="button" class="pill" data-action="gainPower" {{#if el.gated}}data-tooltip="{{localize 'SANCTION.Power.Gated' ability=el.abilityGate}}"{{/if}}><i class="fa-solid fa-dice"></i> {{localize "SANCTION.Power.Roll"}}</button>
+      <button type="button" class="pill" data-action="itemCreate" data-type="power"><i class="fa-solid fa-plus"></i> {{localize "SANCTION.Power.Add"}}</button>
+    </div>
+    {{/if}}
+    {{/if}}
+  </div>
+  {{else}}
+  {{#unless fortune.enabled}}<p class="empty">{{localize "SANCTION.Element.None"}}</p>{{/unless}}
+  {{/each}}
+
+  {{#if editable}}
+  <div class="row-buttons end">
+    <button type="button" class="pill" data-action="refresh" data-cadence="session"><i class="fa-solid fa-rotate"></i> {{localize "SANCTION.Refresh.session"}}</button>
+    <button type="button" class="pill" data-action="refresh" data-cadence="adventure"><i class="fa-solid fa-flag-checkered"></i> {{localize "SANCTION.Refresh.adventure"}}</button>
+  </div>
+  {{/if}}
+</section>

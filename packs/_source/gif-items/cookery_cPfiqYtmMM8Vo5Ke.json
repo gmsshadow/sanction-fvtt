@@ -1,0 +1,19 @@
+{
+  "_id": "cPfiqYtmMM8Vo5Ke",
+  "name": "Cookery",
+  "type": "ability",
+  "img": "icons/svg/aura.svg",
+  "system": {
+    "resource": "willpower",
+    "negative": false,
+    "source": "Hireling",
+    "description": ""
+  },
+  "folder": "JfFnlOQLyMZ7xdn6",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!items!cPfiqYtmMM8Vo5Ke"
+}

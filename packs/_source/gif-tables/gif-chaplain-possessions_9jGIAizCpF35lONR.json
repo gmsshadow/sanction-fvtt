@@ -1,0 +1,102 @@
+{
+  "_id": "9jGIAizCpF35lONR",
+  "name": ".GIF: ♣ Chaplain possessions",
+  "img": "icons/svg/d20-grey.svg",
+  "formula": "1d6",
+  "replacement": true,
+  "displayRoll": true,
+  "description": "",
+  "results": [
+    {
+      "_id": "pg1PAfHeffsFRJKK",
+      "type": "text",
+      "name": "Censer, ceramic, and incense",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        1,
+        1
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!9jGIAizCpF35lONR.pg1PAfHeffsFRJKK"
+    },
+    {
+      "_id": "2aGoKZ7gP9hi0eS7",
+      "type": "text",
+      "name": "Sacred bone: [1] Knuckle, [2] Toe, [3] Shin",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        2,
+        2
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!9jGIAizCpF35lONR.2aGoKZ7gP9hi0eS7"
+    },
+    {
+      "_id": "Qj2Y0laTBRaCjFO4",
+      "type": "text",
+      "name": "Pouch: [1] Wolfsbane, [2] Garlic bulbs, [3] Salt",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        3,
+        3
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!9jGIAizCpF35lONR.Qj2Y0laTBRaCjFO4"
+    },
+    {
+      "_id": "cKGerSIOXiVfVI5o",
+      "type": "text",
+      "name": "Flask: [1] Oil, [2] Wine, [3] Holy Water",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        4,
+        4
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!9jGIAizCpF35lONR.cKGerSIOXiVfVI5o"
+    },
+    {
+      "_id": "TtcHUzKiD4GlVwj9",
+      "type": "text",
+      "name": "Holy Symbol",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        5,
+        5
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!9jGIAizCpF35lONR.TtcHUzKiD4GlVwj9"
+    },
+    {
+      "_id": "UIBXVYxsA145PTkb",
+      "type": "text",
+      "name": "Instrument: [1] whistle, [2] bell, [3] lyre",
+      "description": "",
+      "img": "icons/svg/d20-black.svg",
+      "range": [
+        6,
+        6
+      ],
+      "weight": 1,
+      "drawn": false,
+      "_key": "!tables.results!9jGIAizCpF35lONR.UIBXVYxsA145PTkb"
+    }
+  ],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!tables!9jGIAizCpF35lONR"
+}

@@ -1,0 +1,73 @@
+{
+  "_id": "2B6sswCwOSVZzGcG",
+  "name": "Statue, Animated",
+  "type": "npc",
+  "img": "icons/svg/statue.svg",
+  "system": {
+    "hits": {
+      "value": 6,
+      "max": 6
+    },
+    "potency": -1,
+    "potencyNote": "",
+    "resistance": 2,
+    "rating": 5,
+    "attacks": 1,
+    "disposition": {
+      "reaction": "Neutral",
+      "attitude": "Question",
+      "manner": "Proportionate"
+    },
+    "hitResolution": {
+      "formula": "1d8",
+      "rows": [
+        {
+          "min": 1,
+          "max": 2,
+          "suit": "hearts",
+          "action": "Immovable",
+          "effect": "Stops moving. Attacks against it are Stepped Down 1 until its next Moment."
+        },
+        {
+          "min": 3,
+          "max": 4,
+          "suit": "clubs",
+          "action": "Maul",
+          "effect": "1 Hit. PHY CH, F: knocked back D4+1 metres; E: only 1 metre."
+        },
+        {
+          "min": 5,
+          "max": 6,
+          "suit": "diamonds",
+          "action": "Slam",
+          "effect": "2 Hits, plus Crushed if the defence roll was odd."
+        },
+        {
+          "min": 7,
+          "max": 8,
+          "suit": "spades",
+          "action": "Stomp",
+          "effect": "2 Hits. PHY CH, F: knocked prone and Crushed; E: knocked prone."
+        }
+      ]
+    },
+    "description": "<p>Timeless guardians given momentary purpose by enchantment, untroubled by empathy or doubt.</p>",
+    "specials": "<p><strong>Insensate:</strong> Immune to burning, cold, disease, charm, drowning and similar mortal weaknesses.</p><p><strong>Unyielding:</strong> Non-magical weapons that strike it, and armour that stops its blows, gain Dulled. A third Dulled reduces weapon damage by 1 Hit or Steps Down armour Resistance; a fifth breaks the item.</p>",
+    "marks": ""
+  },
+  "prototypeToken": {
+    "name": "Statue, Animated",
+    "actorLink": false,
+    "disposition": -1,
+    "texture": {
+      "src": "icons/svg/statue.svg"
+    }
+  },
+  "items": [],
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!actors!2B6sswCwOSVZzGcG"
+}

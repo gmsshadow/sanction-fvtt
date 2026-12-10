@@ -1,0 +1,74 @@
+<section class="item-body">
+  {{#if is_genre}}
+  <div class="block genre-summary">
+    {{#if isActive}}<p class="status active-genre"><i class="fa-solid fa-circle-check"></i> {{localize "SANCTION.Genre.IsActive"}}</p>{{/if}}
+    <div class="pitch">{{{pitchHTML}}}</div>
+    <dl class="summary">
+      <dt>{{localize "SANCTION.Resources"}}</dt><dd>{{summary.resources}} <em>({{summary.method}})</em></dd>
+      <dt>{{genre.identity.terms.hits}}</dt><dd>{{summary.hits}}</dd>
+      <dt>{{localize "SANCTION.Builder.Step.lifepath"}}</dt><dd>{{summary.tables}} &middot; {{summary.abilities}} {{localize "SANCTION.Abilities"}}</dd>
+      <dt>{{localize "SANCTION.Builder.Step.elements"}}</dt><dd>{{#if summary.elements}}{{summary.elements}}{{else}}&mdash;{{/if}}</dd>
+      <dt>{{localize "SANCTION.Fortune.Fortune"}}</dt><dd>{{summary.fortune}}</dd>
+      <dt>{{localize "SANCTION.Builder.Step.advancement"}}</dt><dd>{{summary.advancement}}</dd>
+    </dl>
+    {{#if isGM}}
+    <div class="row-buttons">
+      <button type="button" class="pill accent" data-action="openBuilder"><i class="fa-solid fa-screwdriver-wrench"></i> {{localize "SANCTION.Builder.Open"}}</button>
+      {{#unless isActive}}<button type="button" class="pill" data-action="activate"><i class="fa-solid fa-power-off"></i> {{localize "SANCTION.Genre.Activate"}}</button>{{/unless}}
+    </div>
+    {{/if}}
+  </div>
+  {{else}}
+  <div class="block fields">
+    {{#if is_ability}}
+    <label class="form-row">{{localize "SANCTION.Ability.Resource"}}
+      <select name="system.resource" {{disabled (not editable)}}>{{#each resourceOptions as |o|}}<option value="{{o.key}}" {{#if (eq o.key ../system.resource)}}selected{{/if}}>{{o.label}}</option>{{/each}}</select></label>
+    <label class="form-row checkbox">{{localize "SANCTION.Ability.Negative"}} <input type="checkbox" name="system.negative" {{checked system.negative}} {{disabled (not editable)}}></label>
+    <label class="form-row">{{localize "SANCTION.Ability.Source"}} <input type="text" name="system.source" value="{{system.source}}" {{disabled (not editable)}}></label>
+    {{/if}}
+
+    {{#if is_gear}}
+    <label class="form-row">{{localize "SANCTION.Gear.Qty"}} <input type="number" name="system.quantity" value="{{system.quantity}}" min="0" {{disabled (not editable)}}></label>
+    <label class="form-row checkbox">{{localize "SANCTION.Gear.HasSupply"}} <input type="checkbox" name="system.hasSupply" {{checked system.hasSupply}} {{disabled (not editable)}}></label>
+    {{#if system.hasSupply}}
+    <label class="form-row">{{localize "SANCTION.Gear.SupplyDie"}}
+      <select name="system.supply" {{disabled (not editable)}}>{{#each stepOptions as |o|}}<option value="{{o.value}}" {{#if (eq o.value ../system.supply)}}selected{{/if}}>{{o.label}}</option>{{/each}}</select>
+      <button type="button" class="pill" data-action="use"><i class="fa-solid fa-dice"></i></button></label>
+    {{/if}}
+    <label class="form-row checkbox">{{localize "SANCTION.Gear.HasResistance"}} <input type="checkbox" name="system.hasResistance" {{checked system.hasResistance}} {{disabled (not editable)}}></label>
+    {{#if system.hasResistance}}
+    <label class="form-row">{{localize "SANCTION.Gear.Resistance"}}
+      <select name="system.resistance" {{disabled (not editable)}}>{{#each stepOptions as |o|}}{{#if (gte o.value 0)}}<option value="{{o.value}}" {{#if (eq o.value ../system.resistance)}}selected{{/if}}>{{o.label}}</option>{{/if}}{{/each}}</select></label>
+    <label class="form-row checkbox">{{localize "SANCTION.Gear.Equipped"}} <input type="checkbox" name="system.equipped" {{checked system.equipped}} {{disabled (not editable)}}></label>
+    {{/if}}
+    <label class="form-row checkbox">{{localize "SANCTION.Gear.Weapon"}} <input type="checkbox" name="system.weapon" {{checked system.weapon}} {{disabled (not editable)}}></label>
+    {{#if system.weapon}}
+    <label class="form-row">{{localize "SANCTION.Gear.Damage"}} <input type="number" name="system.damage" value="{{system.damage}}" min="0" {{disabled (not editable)}}></label>
+    <label class="form-row">{{localize "SANCTION.Gear.Piercing"}} <input type="number" name="system.piercing" value="{{system.piercing}}" min="0" {{disabled (not editable)}}></label>
+    {{/if}}
+    <label class="form-row">{{localize "SANCTION.Gear.Bonus"}} <input type="number" name="system.bonus" value="{{system.bonus}}" min="-4" max="4" {{disabled (not editable)}}></label>
+    {{/if}}
+
+    {{#if is_consequence}}
+    <label class="form-row">{{localize "SANCTION.Consequence.Count"}} <input type="number" name="system.count" value="{{system.count}}" min="0" {{disabled (not editable)}}></label>
+    <p class="hint">{{localize "SANCTION.Consequence.HitsCaused" hits=hitsCaused}}</p>
+    <label class="form-row checkbox">{{localize "SANCTION.Consequence.Lethal"}} <input type="checkbox" name="system.lethal" {{checked system.lethal}} {{disabled (not editable)}}></label>
+    <label class="form-row checkbox">{{localize "SANCTION.Consequence.Lingering"}} <input type="checkbox" name="system.lingering" {{checked system.lingering}} {{disabled (not editable)}}></label>
+    <label class="form-row checkbox">{{localize "SANCTION.Consequence.NoHits"}} <input type="checkbox" name="system.noHits" {{checked system.noHits}} {{disabled (not editable)}}></label>
+    <label class="form-row">{{localize "SANCTION.Consequence.StepDown"}} <input type="number" name="system.stepDown" value="{{system.stepDown}}" min="0" max="4" {{disabled (not editable)}}></label>
+    <label class="form-row">{{localize "SANCTION.Consequence.Recovery"}} <input type="text" name="system.recovery" value="{{system.recovery}}" {{disabled (not editable)}}></label>
+    {{/if}}
+
+    {{#if is_power}}
+    <label class="form-row">{{localize "SANCTION.Power.Element"}}
+      <select name="system.element" {{disabled (not editable)}}>{{#each elementOptions as |o|}}<option value="{{o.key}}" {{#if (eq o.key ../system.element)}}selected{{/if}}>{{o.label}}</option>{{/each}}</select></label>
+    <label class="form-row">{{localize "SANCTION.Power.UsesPerSession"}} <input type="number" name="system.usesPerSession" value="{{system.usesPerSession}}" min="0" {{disabled (not editable)}}></label>
+    <label class="form-row">{{localize "SANCTION.Power.UsesLeft"}} <input type="number" name="system.usesLeft" value="{{system.usesLeft}}" min="0" {{disabled (not editable)}}></label>
+    {{/if}}
+  </div>
+  <div class="block">
+    <h3 class="block-title">{{localize "SANCTION.Description"}}</h3>
+    <prose-mirror name="system.description" value="{{system.description}}" {{#unless editable}}disabled{{/unless}} toggled>{{{descriptionHTML}}}</prose-mirror>
+  </div>
+  {{/if}}
+</section>

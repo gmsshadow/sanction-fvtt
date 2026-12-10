@@ -1,0 +1,22 @@
+{
+  "_id": "VnXW7rgAovahjZFT",
+  "name": "Sanction Core (Blank Setup)",
+  "type": "genre",
+  "img": "systems/sanction/assets/sanction-cover-thumb.webp",
+  "system": {
+    "identity": {
+      "pitch": "<p>The plain Sanction core rules: Physical, Mental and Willpower, 3 Hits, D4 plus three Steps to assign, and empty Past, Diversion and Influence tables. Open it in the Genre Builder and make it your own.</p>"
+    }
+  },
+  "flags": {
+    "sanction": {
+      "genreId": "core"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sanction",
+    "systemVersion": "0.1.0"
+  },
+  "_key": "!items!VnXW7rgAovahjZFT"
+}

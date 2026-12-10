@@ -1,0 +1,28 @@
+<header class="sheet-header sanction-header">
+  <img class="portrait" src="{{actor.img}}" data-action="editImage" data-edit="img" alt="{{actor.name}}">
+  <div class="identity">
+    <div class="title-row">
+      <input class="name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'SANCTION.Name'}}" {{disabled (not editable)}}>
+      <div class="header-controls">
+        {{#if needsCreation}}
+        <button type="button" class="pill accent" data-action="openCreator" data-tooltip="SANCTION.Creator.Open"><i class="fa-solid fa-wand-magic-sparkles"></i> {{localize "SANCTION.Creator.Create"}}</button>
+        {{/if}}
+        {{#if editable}}
+        <button type="button" class="icon lock {{#if editMode}}unlocked{{/if}}" data-action="toggleEdit" data-tooltip="{{#if editMode}}SANCTION.PlayMode{{else}}SANCTION.EditMode{{/if}}">
+          <i class="fa-solid {{#if editMode}}fa-lock-open{{else}}fa-lock{{/if}}"></i>
+        </button>
+        {{/if}}
+      </div>
+    </div>
+    <div class="rule"><span class="ring"><i></i><i></i><i></i></span></div>
+    <div class="meta-row">
+      <label>{{localize "SANCTION.Player"}}</label>
+      <input type="text" name="system.details.player" value="{{system.details.player}}" {{disabled (not editable)}}>
+      <label>{{localize "SANCTION.Pronouns"}}</label>
+      <input type="text" name="system.details.pronouns" value="{{system.details.pronouns}}" {{disabled (not editable)}}>
+    </div>
+    {{#if lifepathSummary}}<div class="lifepath-summary">{{lifepathSummary}}</div>{{/if}}
+    {{#if system.dead}}<div class="status dead">{{localize "SANCTION.Harm.Dead"}}</div>
+    {{else if system.outOfAction}}<div class="status ooa">{{localize "SANCTION.Harm.OutOfActionShort"}}</div>{{/if}}
+  </div>
+</header>

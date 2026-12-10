@@ -1,0 +1,47 @@
+<div class="roll-dialog-body">
+  <div class="preview {{#if callToFail}}call-to-fail{{/if}}">
+    <div class="die-circle"><span class="die">{{baseDie}}</span></div>
+    <i class="fa-solid fa-arrow-right"></i>
+    <div class="die-circle final"><span class="die">{{finalDie}}</span></div>
+    <div class="net">{{#if net}}{{numberFormat net sign=true}} {{localize "SANCTION.Steps"}}{{/if}}{{#if capped}} <em>({{localize "SANCTION.Roll.Capped"}})</em>{{/if}}</div>
+  </div>
+  {{#if callToFail}}<p class="warning">{{localize "SANCTION.Roll.CallToFailWarning"}}</p>{{/if}}
+
+  <div class="form-row two">
+    <label>{{localize "SANCTION.Resource"}}
+      <select name="resourceKey">{{#each resources as |r|}}<option value="{{r.key}}" {{#if r.selected}}selected{{/if}}>{{r.label}} ({{r.die}})</option>{{/each}}</select>
+    </label>
+    <label>{{localize "SANCTION.Roll.KindLabel"}}
+      <select name="kind">{{#each kinds as |k|}}<option value="{{k.key}}" {{#if k.selected}}selected{{/if}}>{{k.label}}</option>{{/each}}</select>
+    </label>
+  </div>
+  {{#if target}}<p class="hint"><i class="fa-solid fa-crosshairs"></i> {{target.name}}</p>{{/if}}
+
+  <div class="sources">
+    {{#each groups as |g|}}
+    <fieldset>
+      <legend>{{g.label}}</legend>
+      {{#each g.items as |s|}}
+      <label class="source {{#if (lt s.steps 0)}}down{{else}}up{{/if}}">
+        <input type="checkbox" data-source="{{s.id}}" {{checked s.checked}}>
+        <span class="s-label">{{s.label}}{{#if s.hint}} <em>{{s.hint}}</em>{{/if}}</span>
+        <span class="s-steps">{{s.stepText}}</span>
+      </label>
+      {{/each}}
+    </fieldset>
+    {{/each}}
+  </div>
+
+  <label class="form-row">{{localize "SANCTION.Roll.Situation"}}
+    <input type="number" name="situation" value="{{state.situation}}" min="-6" max="6" step="1">
+  </label>
+  <label class="form-row">{{localize "SANCTION.Roll.Consequence"}}
+    <input type="text" name="consequence" value="{{state.consequence}}" list="sanction-roll-consequences" placeholder="{{localize 'SANCTION.Roll.ConsequencePlaceholder'}}">
+    <datalist id="sanction-roll-consequences">{{#each consequences as |c|}}<option value="{{c.name}}">{{/each}}</datalist>
+  </label>
+  <footer class="form-footer">
+    <button type="submit" class="pill accent">
+      {{#if callToFail}}<i class="fa-solid fa-skull"></i> {{localize "SANCTION.Roll.CallToFail"}}{{else}}<i class="fa-solid fa-dice"></i> {{localize "SANCTION.Roll.Roll"}} {{finalDie}}{{/if}}
+    </button>
+  </footer>
+</div>
