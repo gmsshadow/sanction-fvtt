@@ -11,7 +11,7 @@ Sanction is modular, so this system ships the core mechanics as code and puts ev
 ## Install
 
 **From a release (once published):** in Foundry's *Install System* dialog, paste
-`https://github.com/gmsshadow/sanction-fvtt/releases/latest/download/system.json`
+`https://github.com/gmsshadow/sanction-fvtt/releases/latest/download/system.json](https://raw.githubusercontent.com/gmsshadow/sanction-fvtt/refs/heads/main/system.json`
 
 **From the repository:** clone it into `Data/systems/sanction`. The built compendium packs are committed, so it runs as-is.
 
