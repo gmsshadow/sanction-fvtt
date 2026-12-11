@@ -61,7 +61,7 @@
   "grid": { "distance": 1, "units": "m", "diagonals": 0 },
   "primaryTokenAttribute": "hits",
   "url": "https://github.com/gmsshadow/sanction-fvtt",
-  "manifest": "https://github.com/gmsshadow/sanction-fvtt/releases/latest/download/system.json",
+  "manifest": "https://raw.githubusercontent.com/gmsshadow/sanction-fvtt/refs/heads/main/system.json",
   "download": "https://github.com/gmsshadow/sanction-fvtt/releases/download/v0.2.0/sanction.zip",
   "license": "LICENSE.md",
   "readme": "README.md",
