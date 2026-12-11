@@ -25,7 +25,7 @@
   <div class="card-buttons">
     {{#each buttons as |b|}}
     <button type="button" data-sanction-action="{{b.action}}" {{#if b.gm}}data-gm="1"{{/if}} {{#each b.data as |v k|}}data-{{k}}="{{v}}" {{/each}}>
-      {{#if b.icon}}<i class="{{b.icon}}"></i>{{/if}} {{b.label}}
+      {{#if b.icon}}<i class="{{b.icon}}"></i>{{/if}}<span class="label">{{b.label}}</span>
     </button>
     {{/each}}
   </div>

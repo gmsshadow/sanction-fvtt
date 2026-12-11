@@ -441,7 +441,20 @@
 .sanction-card .card-consequence, .sanction-card .card-note, .sanction-card .card-hint { margin: 0.2rem 0.6rem; font-size: 0.8rem; }
 .sanction-card .card-hint { color: var(--sanction-muted); font-style: italic; }
 .sanction-card .card-buttons { display: flex; flex-wrap: wrap; gap: 0.3rem; padding: 0.4rem 0.6rem 0.6rem; }
-.sanction-card .card-buttons button { flex: 1 1 45%; font-size: 0.75rem; line-height: 1.2; padding: 0.3rem; border-radius: 999px; border: 1px solid var(--sanction-primary); background: #fff; color: var(--sanction-primary); font-family: var(--sanction-heading); text-transform: uppercase; letter-spacing: 0.04em; }
+/* Foundry fixes .chat-message button at one input-height tall; let card buttons grow instead.
+   Each button sizes to its label: short ones pair up two per row, long ones take a full row,
+   and anything still too long wraps between words (never mid-word). */
+.sanction-card .card-buttons button {
+  flex: 1 1 auto; min-width: calc(50% - 0.15rem); max-width: 100%;
+  height: auto; min-height: 1.9rem; padding: 0.3rem 0.7rem;
+  display: flex; align-items: center; justify-content: center; gap: 0.35rem;
+  font-size: 0.72rem; line-height: 1.15; text-align: center;
+  white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none;
+  border-radius: 0.95rem; border: 1px solid var(--sanction-primary); background: #fff; color: var(--sanction-primary);
+  font-family: var(--sanction-heading); text-transform: uppercase; letter-spacing: 0.03em;
+}
+.sanction-card .card-buttons button > i { flex: none; }
+.sanction-card .card-buttons button > .label { min-width: 0; }
 .sanction-card .card-buttons button:hover { background: var(--sanction-primary); color: #fff; }
 .sanction-card.resolved .card-buttons { display: none; }
 
